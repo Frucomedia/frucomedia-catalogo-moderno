@@ -70,7 +70,7 @@ msgid "Sizes"
 msgstr "Tallas"
 
 msgid "Add to cart · choose your size"
-msgstr "Añadir · elige tu talla"
+msgstr "Elige tu talla"
 
 msgid "Alignment:"
 msgstr "Alineación:"

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.1.1
+- Añadir rápido: el evento `added_to_cart` lleva el ID del producto, así Google Analytics for WooCommerce registra el `add_to_cart` (antes lo descartaba).
+- Título del panel en español y catalán: «Elige tu talla» / «Tria la teva talla».
+
 ## 1.1.0
 - **Añadir rápido** (tipo Shopify / Nude Project): en productos variables con color y talla, al pasar el ratón por la tarjeta salen las tallas encima de la foto y se añade al carrito con un clic (en móvil, con un botón «+»). Toma el color del cuadrito por el que se pasa; las tallas agotadas salen tachadas. Abre el carrito lateral de Frucomedia Carrito Moderno si está activo y respeta «Redirigir al carrito tras añadir».
 - Opción para **ocultar «Seleccionar opciones»** de los productos variables en el listado.

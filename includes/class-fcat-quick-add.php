@@ -188,7 +188,7 @@ class FCAT_Quick_Add {
 		}
 		$names = isset( $data['names'] ) ? $data['names'] : array();
 		return sprintf(
-			'<div class="fcat-qa" data-map="%1$s" data-names="%7$s" data-color="%2$s" data-url="%3$s"><button type="button" class="fcat-qa__toggle" aria-expanded="false" aria-label="%4$s"><span aria-hidden="true">+</span></button><div class="fcat-qa__panel" role="group" aria-label="%5$s"><p class="fcat-qa__title"><span class="fcat-qa__color"></span>%6$s</p><div class="fcat-qa__sizes"></div><p class="fcat-qa__msg" role="status" aria-live="polite"></p></div></div>',
+			'<div class="fcat-qa" data-map="%1$s" data-names="%7$s" data-color="%2$s" data-url="%3$s" data-product="%8$d"><button type="button" class="fcat-qa__toggle" aria-expanded="false" aria-label="%4$s"><span aria-hidden="true">+</span></button><div class="fcat-qa__panel" role="group" aria-label="%5$s"><p class="fcat-qa__title"><span class="fcat-qa__color"></span>%6$s</p><div class="fcat-qa__sizes"></div><p class="fcat-qa__msg" role="status" aria-live="polite"></p></div></div>',
 			esc_attr( wp_json_encode( $map ) ),
 			esc_attr( $data['default'] ),
 			esc_url( $product->get_permalink() ),
@@ -196,7 +196,8 @@ class FCAT_Quick_Add {
 			esc_attr( sprintf( __( 'Quick add: choose a size of %s', 'frucomedia-catalogo-moderno' ), $product->get_name() ) ),
 			esc_attr__( 'Sizes', 'frucomedia-catalogo-moderno' ),
 			esc_html__( 'Add to cart · choose your size', 'frucomedia-catalogo-moderno' ),
-			esc_attr( wp_json_encode( $names ) )
+			esc_attr( wp_json_encode( $names ) ),
+			$product->get_id()
 		);
 	}
 

@@ -5,7 +5,7 @@ return array(
 	'language' => 'ca',
 	'plural-forms' => 'nplurals=2; plural=n != 1;',
 	'messages' => array(
-		'Add to cart · choose your size' => 'Afegeix · tria la teva talla',
+		'Add to cart · choose your size' => 'Tria la teva talla',
 		'Added to cart' => 'Afegit a la cistella',
 		'Alignment:' => 'Alineació:',
 		'Attribute:' => 'Atribut:',

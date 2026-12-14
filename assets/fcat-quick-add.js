@@ -107,7 +107,9 @@
 					$.each(data.fragments, function (key, value) { $(key).replaceWith(value); });
 				}
 				// Botón suelto (fuera de la página): así WooCommerce no añade su enlace «Ver carrito» entre las tallas.
-				$(document.body).trigger('added_to_cart', [data.fragments, data.cart_hash, $(document.createElement('a'))]);
+				// Lleva el ID del producto para que Google Analytics for WooCommerce registre el add_to_cart.
+				var ghost = $(document.createElement('a')).attr({ 'data-product_id': qa.getAttribute('data-product') || '', 'data-quantity': '1' });
+				$(document.body).trigger('added_to_cart', [data.fragments, data.cart_hash, ghost]);
 			}
 			if (cfg.cartUrl) { window.location.href = cfg.cartUrl; return; }
 			msg(qa, cfg.added || '');

@@ -5,7 +5,7 @@ return array(
 	'language' => 'es_ES',
 	'plural-forms' => 'nplurals=2; plural=n != 1;',
 	'messages' => array(
-		'Add to cart · choose your size' => 'Añadir · elige tu talla',
+		'Add to cart · choose your size' => 'Elige tu talla',
 		'Added to cart' => 'Añadido al carrito',
 		'Alignment:' => 'Alineación:',
 		'Attribute:' => 'Atributo:',
