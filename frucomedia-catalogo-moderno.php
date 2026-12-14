@@ -1,0 +1,103 @@
+<?php
+/**
+ * Plugin Name:       Frucomedia Catálogo Moderno
+ * Plugin URI:        https://github.com/Frucomedia/frucomedia-catalogo-moderno
+ * Description:       Mejoras del catálogo de WooCommerce: colores disponibles de cada producto en la tienda y las categorías, con la foto de cada color al pasar el ratón.
+ * Version:           1.0.0
+ * Author:            Frucomedia
+ * Author URI:        https://www.frucomedia.com
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
+ * WC requires at least: 7.0
+ * WC tested up to:   11.3
+ * Text Domain:       frucomedia-catalogo-moderno
+ * Domain Path:       /languages
+ * Update URI:        https://github.com/Frucomedia/frucomedia-catalogo-moderno
+ * License:           GPLv2 or later
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'FCAT_VERSION', '1.0.0' );
+// Repositorio de GitHub del que se descargan las actualizaciones («usuario/repositorio»).
+if ( ! defined( 'FCAT_GITHUB_REPO' ) ) {
+	define( 'FCAT_GITHUB_REPO', 'Frucomedia/frucomedia-catalogo-moderno' );
+}
+define( 'FCAT_FILE', __FILE__ );
+define( 'FCAT_DIR', plugin_dir_path( __FILE__ ) );
+define( 'FCAT_URL', plugin_dir_url( __FILE__ ) );
+
+// Compatibilidad declarada con HPOS y con los bloques de carrito/checkout (el plugin no toca pedidos ni el checkout).
+add_action(
+	'before_woocommerce_init',
+	static function () {
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', FCAT_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', FCAT_FILE, true );
+		}
+	}
+);
+
+/**
+ * Traducciones incluidas (español y catalán). Un .mo propio en wp-content/languages/plugins/ (p. ej. de Loco Translate) manda.
+ */
+add_action(
+	'init',
+	static function () {
+		$domain = 'frucomedia-catalogo-moderno';
+		$locale = determine_locale();
+		$custom = WP_LANG_DIR . '/plugins/' . $domain . '-' . $locale . '.mo';
+		if ( is_readable( $custom ) ) {
+			load_textdomain( $domain, $custom, $locale );
+		}
+		$lang       = strtolower( strtok( $locale, '_' ) );
+		$candidates = array( $locale );
+		if ( 'es' === $lang ) {
+			$candidates[] = 'es_ES';
+		} elseif ( 'ca' === $lang ) {
+			$candidates[] = 'ca';
+		}
+		foreach ( array_unique( $candidates ) as $candidate ) {
+			$file = FCAT_DIR . 'languages/' . $domain . '-' . $candidate . '.mo';
+			if ( is_readable( $file ) ) {
+				load_textdomain( $domain, $file, $candidate );
+				break;
+			}
+		}
+	},
+	5
+);
+
+// Actualizaciones desde GitHub (aviso en Plugins como cualquier otro plugin).
+require_once FCAT_DIR . 'includes/class-fcat-updater.php';
+FCAT_Updater::init();
+
+add_action(
+	'plugins_loaded',
+	static function () {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action(
+				'admin_notices',
+				static function () {
+					if ( current_user_can( 'activate_plugins' ) ) {
+						echo '<div class="notice notice-error"><p>' . esc_html__( 'Frucomedia Catálogo Moderno requires WooCommerce to be active.', 'frucomedia-catalogo-moderno' ) . '</p></div>';
+					}
+				}
+			);
+			return;
+		}
+		require_once FCAT_DIR . 'includes/class-fcat-settings.php';
+		require_once FCAT_DIR . 'includes/class-fcat-swatches.php';
+		FCAT_Settings::init();
+		FCAT_Swatches::init();
+	}
+);
+
+add_filter(
+	'plugin_action_links_' . plugin_basename( __FILE__ ),
+	static function ( $links ) {
+		$url = admin_url( 'admin.php?page=fcat-catalogo-moderno' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'woocommerce' ) . '</a>' );
+		return $links;
+	}
+);

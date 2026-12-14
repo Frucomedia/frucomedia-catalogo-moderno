@@ -1,0 +1,38 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Frucomedia Catálogo Moderno\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Attribute:"
+msgstr ""
+
+msgid "Available colours"
+msgstr ""
+
+msgid "Colours in the product list"
+msgstr ""
+
+msgid "Each colour links to the product with that colour already chosen; on computers, hovering it shows the photo of that colour. In Elementor Loop templates use the [fcat_colores] shortcode."
+msgstr ""
+
+msgid "Frucomedia Catálogo Moderno requires WooCommerce to be active."
+msgstr ""
+
+msgid "If you use WP Rocket, WP Fastest Cache or another cache, clear it after saving."
+msgstr ""
+
+msgid "Maximum shown:"
+msgstr ""
+
+msgid "Modern Catalog"
+msgstr ""
+
+msgid "Only colours with stock"
+msgstr ""
+
+msgid "Show the available colours under each variable product in the shop and categories"
+msgstr ""
+
+msgid "Uses the image or colour of each attribute term (compatible with Variation Swatches); if a term has none, its name is shown."
+msgstr ""

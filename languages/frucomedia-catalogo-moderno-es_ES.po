@@ -1,0 +1,40 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Frucomedia Catálogo Moderno\n"
+"Language: es_ES\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Attribute:"
+msgstr "Atributo:"
+
+msgid "Available colours"
+msgstr "Colores disponibles"
+
+msgid "Colours in the product list"
+msgstr "Colores en el listado"
+
+msgid "Each colour links to the product with that colour already chosen; on computers, hovering it shows the photo of that colour. In Elementor Loop templates use the [fcat_colores] shortcode."
+msgstr "Cada color enlaza a la ficha con ese color ya elegido; en ordenador, al pasar el ratón se ve la foto de ese color. En las plantillas Loop de Elementor usa el shortcode [fcat_colores]."
+
+msgid "Frucomedia Catálogo Moderno requires WooCommerce to be active."
+msgstr "Frucomedia Catálogo Moderno necesita WooCommerce activo."
+
+msgid "If you use WP Rocket, WP Fastest Cache or another cache, clear it after saving."
+msgstr "Si usas WP Rocket, WP Fastest Cache u otra caché, vacíala después de guardar."
+
+msgid "Maximum shown:"
+msgstr "Máximo visibles:"
+
+msgid "Modern Catalog"
+msgstr "Catálogo moderno"
+
+msgid "Only colours with stock"
+msgstr "Solo los colores con stock"
+
+msgid "Show the available colours under each variable product in the shop and categories"
+msgstr "Mostrar los colores disponibles debajo de cada producto variable en la tienda y las categorías"
+
+msgid "Uses the image or colour of each attribute term (compatible with Variation Swatches); if a term has none, its name is shown."
+msgstr "Usa la imagen o el color de cada término del atributo (compatible con Variation Swatches); si no tiene, se muestra su nombre."

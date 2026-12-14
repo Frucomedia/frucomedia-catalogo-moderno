@@ -1,0 +1,86 @@
+/* Frucomedia Catálogo Moderno · Colores en el listado: cambia la foto del producto al pasar por un color. */
+(function () {
+	'use strict';
+
+	// Solo con ratón: en pantallas táctiles el toque va directo a la ficha con el color elegido.
+	if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) { return; }
+
+	var CARD = 'li.product, .e-loop-item, .product';
+	// Por orden de preferencia: la imagen principal de la tarjeta, nunca un icono o una etiqueta.
+	var IMGS = ['img.attachment-woocommerce_thumbnail', 'img.wp-post-image', '.woocommerce-LoopProduct-link img', '.elementor-widget-image img', 'img'];
+
+	function cardImage(el) {
+		var card = el.closest(CARD);
+		if (!card) { return null; }
+		for (var i = 0; i < IMGS.length; i++) {
+			var img = card.querySelector(IMGS[i]);
+			if (img) { return img; }
+		}
+		return null;
+	}
+
+	// Imagen aún sin cargar por un lazy-load (a3 Lazy Load, WP Rocket…): no se toca.
+	function isPending(img) {
+		return img.classList.contains('lazy-hidden') || img.classList.contains('lazyload') ||
+			((img.hasAttribute('data-src') || img.hasAttribute('data-lazy-src')) && !img.complete);
+	}
+
+	function sources(img) {
+		var pic = img.parentNode && img.parentNode.tagName === 'PICTURE' ? img.parentNode : null;
+		return pic ? pic.querySelectorAll('source') : [];
+	}
+
+	function save(img) {
+		if (img.hasAttribute('data-fcat-src')) { return; }
+		img.setAttribute('data-fcat-src', img.getAttribute('src') || '');
+		img.setAttribute('data-fcat-srcset', img.getAttribute('srcset') || '');
+		img.setAttribute('data-fcat-sizes', img.getAttribute('sizes') || '');
+		var s = sources(img);
+		for (var i = 0; i < s.length; i++) { s[i].setAttribute('data-fcat-srcset', s[i].getAttribute('srcset') || ''); }
+	}
+
+	function setAttr(el, name, val) {
+		if (val) { el.setAttribute(name, val); } else { el.removeAttribute(name); }
+	}
+
+	function setActive(box, sw) {
+		var group = box.querySelectorAll('.fcat-swatch');
+		for (var i = 0; i < group.length; i++) { group[i].classList.toggle('is-active', group[i] === sw); }
+	}
+
+	function restore(box) {
+		var img = cardImage(box);
+		setActive(box, null);
+		if (!img || !img.hasAttribute('data-fcat-src')) { return; }
+		var s = sources(img);
+		for (var i = 0; i < s.length; i++) { setAttr(s[i], 'srcset', s[i].getAttribute('data-fcat-srcset')); }
+		setAttr(img, 'srcset', img.getAttribute('data-fcat-srcset'));
+		setAttr(img, 'sizes', img.getAttribute('data-fcat-sizes'));
+		img.setAttribute('src', img.getAttribute('data-fcat-src'));
+	}
+
+	function swap(sw) {
+		var box = sw.closest('.fcat-swatches');
+		var src = sw.getAttribute('data-img');
+		var img = cardImage(sw);
+		if (!img || isPending(img)) { return; }
+		if (!src) { restore(box); setActive(box, sw); return; }
+		save(img);
+		// Con <picture> (WebP) mandan los <source>: se vacían mientras se ve el color.
+		var s = sources(img);
+		for (var i = 0; i < s.length; i++) { s[i].removeAttribute('srcset'); }
+		setAttr(img, 'srcset', sw.getAttribute('data-srcset'));
+		setAttr(img, 'sizes', sw.getAttribute('data-sizes') || img.getAttribute('data-fcat-sizes'));
+		img.setAttribute('src', src);
+		setActive(box, sw);
+	}
+
+	document.addEventListener('mouseover', function (e) {
+		var sw = e.target.closest && e.target.closest('.fcat-swatch');
+		if (sw) { swap(sw); }
+	});
+	document.addEventListener('mouseout', function (e) {
+		var box = e.target.closest && e.target.closest('.fcat-swatches');
+		if (box && !(e.relatedTarget && box.contains(e.relatedTarget))) { restore(box); }
+	});
+}());
