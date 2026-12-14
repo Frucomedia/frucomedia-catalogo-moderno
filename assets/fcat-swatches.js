@@ -79,8 +79,13 @@
 		var sw = e.target.closest && e.target.closest('.fcat-swatch');
 		if (sw) { swap(sw); }
 	});
+	// La foto del color se mantiene mientras el ratón siga en la tarjeta (para poder elegir talla con «Añadir rápido»)
+	// y vuelve a la original al salir de ella.
 	document.addEventListener('mouseout', function (e) {
-		var box = e.target.closest && e.target.closest('.fcat-swatches');
-		if (box && !(e.relatedTarget && box.contains(e.relatedTarget))) { restore(box); }
+		if (!e.target.closest) { return; }
+		var card = e.target.closest(CARD);
+		if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) { return; }
+		var boxes = card.querySelectorAll('.fcat-swatches');
+		for (var i = 0; i < boxes.length; i++) { restore(boxes[i]); }
 	});
 }());

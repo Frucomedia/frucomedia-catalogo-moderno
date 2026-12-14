@@ -15,14 +15,24 @@ msgstr "Colors disponibles"
 msgid "Colours in the product list"
 msgstr "Colors al llistat"
 
-msgid "Each colour links to the product with that colour already chosen; on computers, hovering it shows the photo of that colour. In Elementor Loop templates use the [fcat_colores] shortcode."
-msgstr "Cada color enllaça a la fitxa amb aquest color ja triat; a l'ordinador, en passar-hi el ratolí es veu la foto d'aquest color. A les plantilles Loop d'Elementor fes servir el shortcode [fcat_colores]."
+msgid ""
+"Each colour links to the product with that colour already chosen; on "
+"computers, hovering it shows the photo of that colour. In Elementor Loop "
+"templates use the [fcat_colores] shortcode."
+msgstr ""
+"Cada color enllaça a la fitxa amb aquest color ja triat; a l'ordinador, en "
+"passar-hi el ratolí es veu la foto d'aquest color. A les plantilles Loop "
+"d'Elementor fes servir el shortcode [fcat_colores]."
 
 msgid "Frucomedia Catálogo Moderno requires WooCommerce to be active."
 msgstr "Frucomedia Catálogo Moderno necessita WooCommerce actiu."
 
-msgid "If you use WP Rocket, WP Fastest Cache or another cache, clear it after saving."
-msgstr "Si fas servir WP Rocket, WP Fastest Cache o una altra memòria cau, buida-la després de desar."
+msgid ""
+"If you use WP Rocket, WP Fastest Cache or another cache, clear it after "
+"saving."
+msgstr ""
+"Si fas servir WP Rocket, WP Fastest Cache o una altra memòria cau, buida-la "
+"després de desar."
 
 msgid "Maximum shown:"
 msgstr "Màxim visibles:"
@@ -33,8 +43,74 @@ msgstr "Catàleg modern"
 msgid "Only colours with stock"
 msgstr "Només els colors amb estoc"
 
-msgid "Show the available colours under each variable product in the shop and categories"
-msgstr "Mostrar els colors disponibles sota cada producte variable a la botiga i les categories"
+msgid ""
+"Show the available colours under each variable product in the shop and "
+"categories"
+msgstr ""
+"Mostrar els colors disponibles sota cada producte variable a la botiga i les"
+" categories"
 
-msgid "Uses the image or colour of each attribute term (compatible with Variation Swatches); if a term has none, its name is shown."
-msgstr "Fa servir la imatge o el color de cada terme de l'atribut (compatible amb Variation Swatches); si no en té, se'n mostra el nom."
+msgid ""
+"Uses the image or colour of each attribute term (compatible with Variation "
+"Swatches); if a term has none, its name is shown."
+msgstr ""
+"Fa servir la imatge o el color de cada terme de l'atribut (compatible amb "
+"Variation Swatches); si no en té, se'n mostra el nom."
+
+msgid "Added to cart"
+msgstr "Afegit a la cistella"
+
+msgid "It could not be added. Opening the product…"
+msgstr "No s'ha pogut afegir. Obrint el producte…"
+
+msgid "Sold out"
+msgstr "Esgotat"
+
+msgid "Sizes"
+msgstr "Talles"
+
+msgid "Add to cart · choose your size"
+msgstr "Afegeix · tria la teva talla"
+
+msgid "Alignment:"
+msgstr "Alineació:"
+
+msgid "Left"
+msgstr "Esquerra"
+
+msgid "Centred"
+msgstr "Centrats"
+
+msgid "Quick add"
+msgstr "Afegir ràpid"
+
+msgid ""
+"Show the sizes over the photo when hovering a product and add it to the cart"
+" with one click"
+msgstr ""
+"Mostrar les talles sobre la foto en passar el ratolí per un producte i "
+"afegir-lo a la cistella amb un clic"
+
+msgid ""
+"Only in variable products that vary by colour and size. The colour is the "
+"one hovered in the colour squares (or the first one with stock). On touch "
+"screens it opens with a \"+\" button on the photo."
+msgstr ""
+"Només en productes variables amb color i talla. El color és el del quadret "
+"per on es passa (o el primer amb estoc). A les pantalles tàctils s'obre amb "
+"un botó «+» sobre la foto."
+
+msgid "Size attribute:"
+msgstr "Atribut de talla:"
+
+msgid "— None —"
+msgstr "— Cap —"
+
+msgid ""
+"Hide the \"Select options\" button of variable products in the product list"
+msgstr ""
+"Amagar el botó «Selecciona les opcions» dels productes variables al llistat"
+
+#, php-format
+msgid "Quick add: choose a size of %s"
+msgstr "Afegir ràpid: tria una talla de %s"

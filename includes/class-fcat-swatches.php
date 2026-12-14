@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 class FCAT_Swatches {
 
-	const CACHE_PREFIX = 'fcat_sw_';
+	const CACHE_PREFIX = 'fcat_sw2_';
 	const CACHE_TTL    = DAY_IN_SECONDS;
 
 	public static function init() {
@@ -51,6 +51,9 @@ class FCAT_Swatches {
 			return;
 		}
 		wp_enqueue_style( 'fcat-swatches', FCAT_URL . 'assets/fcat-swatches.css', array(), FCAT_VERSION );
+		if ( 'center' === FCAT_Settings::get( 'swatches_align' ) ) {
+			wp_add_inline_style( 'fcat-swatches', ':root{--fcat-sw-align:center}' );
+		}
 		wp_enqueue_script( 'fcat-swatches', FCAT_URL . 'assets/fcat-swatches.js', array(), FCAT_VERSION, true );
 	}
 
@@ -143,6 +146,7 @@ class FCAT_Swatches {
 			$term = $order[ $slug ];
 			$img_id = $found[ $slug ];
 			$row    = array(
+				'slug'   => $slug,
 				'name'   => $term->name,
 				'url'    => add_query_arg( $attr_key, rawurlencode( $slug ), $product->get_permalink() ),
 				'img'    => '',
@@ -197,7 +201,7 @@ class FCAT_Swatches {
 			}
 			$class = 'fcat-swatch' . ( $style ? '' : ' fcat-swatch--text' );
 			$html .= sprintf(
-				'<a class="%1$s" href="%2$s" title="%3$s" aria-label="%3$s"%4$s%5$s%6$s%8$s>%7$s</a>',
+				'<a class="%1$s" href="%2$s" title="%3$s" aria-label="%3$s" data-slug="%9$s"%4$s%5$s%6$s%8$s>%7$s</a>',
 				esc_attr( $class ),
 				esc_url( $row['url'] ),
 				esc_attr( $row['name'] ),
@@ -205,7 +209,8 @@ class FCAT_Swatches {
 				$row['img'] ? ' data-img="' . esc_url( $row['img'] ) . '"' : '',
 				$row['srcset'] ? ' data-srcset="' . esc_attr( $row['srcset'] ) . '"' : '',
 				$style ? '' : esc_html( $row['name'] ),
-				$row['sizes'] ? ' data-sizes="' . esc_attr( $row['sizes'] ) . '"' : ''
+				$row['sizes'] ? ' data-sizes="' . esc_attr( $row['sizes'] ) . '"' : '',
+				esc_attr( isset( $row['slug'] ) ? $row['slug'] : '' )
 			);
 		}
 		if ( $total > $max ) {
@@ -220,6 +225,9 @@ class FCAT_Swatches {
 			$product_id = $product_id->get_id();
 		}
 		delete_transient( self::key( absint( $product_id ) ) );
+		if ( class_exists( 'FCAT_Quick_Add' ) ) {
+			delete_transient( FCAT_Quick_Add::key( absint( $product_id ) ) );
+		}
 	}
 
 	public static function flush_variation( $variation_id ) {
@@ -234,15 +242,20 @@ class FCAT_Swatches {
 
 	/** Cambios en los términos del atributo configurado (nombre, slug, borrado). */
 	public static function flush_term( $term_id, $tt_id = 0, $taxonomy = '' ) {
-		if ( $taxonomy && $taxonomy === self::taxonomy() ) {
+		if ( $taxonomy && self::is_watched( $taxonomy ) ) {
 			self::flush_all();
 		}
+	}
+
+	/** Atributos cuyos cambios afectan a la caché: el de color y el de talla (Añadir rápido). */
+	private static function is_watched( $taxonomy ) {
+		return $taxonomy === self::taxonomy() || $taxonomy === (string) FCAT_Settings::get( 'size_attr' );
 	}
 
 	/** Cambios en la imagen, el color o el orden de un término del atributo. */
 	public static function flush_term_meta( $meta_id, $term_id ) {
 		$term = get_term( (int) $term_id );
-		if ( $term && ! is_wp_error( $term ) && $term->taxonomy === self::taxonomy() ) {
+		if ( $term && ! is_wp_error( $term ) && self::is_watched( $term->taxonomy ) ) {
 			self::flush_all();
 		}
 	}

@@ -4,4 +4,6 @@ delete_option( 'fcat_settings' );
 delete_option( 'fcat_sw_ver' );
 global $wpdb;
 // Caché de «Colores en el listado».
-$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_fcat\\_sw\\_%' OR option_name LIKE '\\_transient\\_timeout\\_fcat\\_sw\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+foreach ( array( 'fcat\\_sw\\_', 'fcat\\_sw2\\_', 'fcat\\_qa\\_' ) as $prefix ) {
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_{$prefix}%' OR option_name LIKE '\\_transient\\_timeout\\_{$prefix}%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+}

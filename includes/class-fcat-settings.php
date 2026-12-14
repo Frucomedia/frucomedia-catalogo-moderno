@@ -18,6 +18,10 @@ class FCAT_Settings {
 			'swatches_attr'  => 'pa_color',
 			'swatches_stock' => 1,
 			'swatches_max'   => 6,
+			'swatches_align' => 'left',
+			'quick_add'      => 0,
+			'size_attr'      => 'pa_talla',
+			'hide_loop_button' => 0,
 		);
 	}
 
@@ -73,12 +77,15 @@ class FCAT_Settings {
 	public static function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : array();
 		$out   = array();
-		foreach ( array( 'swatches', 'swatches_stock' ) as $b ) {
+		foreach ( array( 'swatches', 'swatches_stock', 'quick_add', 'hide_loop_button' ) as $b ) {
 			$out[ $b ] = empty( $input[ $b ] ) ? 0 : 1;
 		}
 		$attr                 = isset( $input['swatches_attr'] ) ? (string) wp_unslash( $input['swatches_attr'] ) : 'pa_color';
 		$out['swatches_attr'] = array_key_exists( $attr, self::attribute_taxonomies() ) ? $attr : 'pa_color';
 		$out['swatches_max']  = isset( $input['swatches_max'] ) ? max( 1, min( 20, absint( $input['swatches_max'] ) ) ) : 6;
+		$out['swatches_align'] = ( isset( $input['swatches_align'] ) && 'center' === $input['swatches_align'] ) ? 'center' : 'left';
+		$size                  = isset( $input['size_attr'] ) ? (string) wp_unslash( $input['size_attr'] ) : '';
+		$out['size_attr']      = array_key_exists( $size, self::attribute_taxonomies() ) ? $size : '';
 		self::$cache          = null;
 		return $out;
 	}
@@ -121,6 +128,29 @@ class FCAT_Settings {
 								<input type="number" min="1" max="20" id="fcat-max" class="small-text" name="<?php echo esc_attr( $o ); ?>[swatches_max]" value="<?php echo esc_attr( self::get( 'swatches_max' ) ); ?>">
 							</p>
 							<p class="description"><?php esc_html_e( 'Uses the image or colour of each attribute term (compatible with Variation Swatches); if a term has none, its name is shown.', 'frucomedia-catalogo-moderno' ); ?></p>
+							<p style="margin-top:10px">
+								<label for="fcat-align"><?php esc_html_e( 'Alignment:', 'frucomedia-catalogo-moderno' ); ?></label>
+								<select id="fcat-align" name="<?php echo esc_attr( $o ); ?>[swatches_align]">
+									<option value="left" <?php selected( self::get( 'swatches_align' ), 'left' ); ?>><?php esc_html_e( 'Left', 'frucomedia-catalogo-moderno' ); ?></option>
+									<option value="center" <?php selected( self::get( 'swatches_align' ), 'center' ); ?>><?php esc_html_e( 'Centred', 'frucomedia-catalogo-moderno' ); ?></option>
+								</select>
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Quick add', 'frucomedia-catalogo-moderno' ); ?></th>
+						<td>
+							<?php self::checkbox( 'quick_add', __( 'Show the sizes over the photo when hovering a product and add it to the cart with one click', 'frucomedia-catalogo-moderno' ), __( 'Only in variable products that vary by colour and size. The colour is the one hovered in the colour squares (or the first one with stock). On touch screens it opens with a "+" button on the photo.', 'frucomedia-catalogo-moderno' ) ); ?>
+							<p style="margin-top:10px">
+								<label for="fcat-size"><?php esc_html_e( 'Size attribute:', 'frucomedia-catalogo-moderno' ); ?></label>
+								<select id="fcat-size" name="<?php echo esc_attr( $o ); ?>[size_attr]">
+									<option value=""><?php esc_html_e( '— None —', 'frucomedia-catalogo-moderno' ); ?></option>
+									<?php foreach ( self::attribute_taxonomies() as $slug => $label ) : ?>
+										<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( self::get( 'size_attr' ), $slug ); ?>><?php echo esc_html( $label ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</p>
+							<p style="margin-top:10px"><?php self::checkbox( 'hide_loop_button', __( 'Hide the "Select options" button of variable products in the product list', 'frucomedia-catalogo-moderno' ) ); ?></p>
 						</td>
 					</tr>
 				</table>

@@ -13,13 +13,18 @@ msgstr ""
 msgid "Colours in the product list"
 msgstr ""
 
-msgid "Each colour links to the product with that colour already chosen; on computers, hovering it shows the photo of that colour. In Elementor Loop templates use the [fcat_colores] shortcode."
+msgid ""
+"Each colour links to the product with that colour already chosen; on "
+"computers, hovering it shows the photo of that colour. In Elementor Loop "
+"templates use the [fcat_colores] shortcode."
 msgstr ""
 
 msgid "Frucomedia Catálogo Moderno requires WooCommerce to be active."
 msgstr ""
 
-msgid "If you use WP Rocket, WP Fastest Cache or another cache, clear it after saving."
+msgid ""
+"If you use WP Rocket, WP Fastest Cache or another cache, clear it after "
+"saving."
 msgstr ""
 
 msgid "Maximum shown:"
@@ -31,8 +36,65 @@ msgstr ""
 msgid "Only colours with stock"
 msgstr ""
 
-msgid "Show the available colours under each variable product in the shop and categories"
+msgid ""
+"Show the available colours under each variable product in the shop and "
+"categories"
 msgstr ""
 
-msgid "Uses the image or colour of each attribute term (compatible with Variation Swatches); if a term has none, its name is shown."
+msgid ""
+"Uses the image or colour of each attribute term (compatible with Variation "
+"Swatches); if a term has none, its name is shown."
+msgstr ""
+
+msgid "Added to cart"
+msgstr ""
+
+msgid "It could not be added. Opening the product…"
+msgstr ""
+
+msgid "Sold out"
+msgstr ""
+
+msgid "Sizes"
+msgstr ""
+
+msgid "Add to cart · choose your size"
+msgstr ""
+
+msgid "Alignment:"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Centred"
+msgstr ""
+
+msgid "Quick add"
+msgstr ""
+
+msgid ""
+"Show the sizes over the photo when hovering a product and add it to the cart"
+" with one click"
+msgstr ""
+
+msgid ""
+"Only in variable products that vary by colour and size. The colour is the "
+"one hovered in the colour squares (or the first one with stock). On touch "
+"screens it opens with a \"+\" button on the photo."
+msgstr ""
+
+msgid "Size attribute:"
+msgstr ""
+
+msgid "— None —"
+msgstr ""
+
+msgid ""
+"Hide the \"Select options\" button of variable products in the product list"
+msgstr ""
+
+#. translators: %s: product name
+#, php-format
+msgid "Quick add: choose a size of %s"
 msgstr ""

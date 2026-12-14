@@ -15,14 +15,24 @@ msgstr "Colores disponibles"
 msgid "Colours in the product list"
 msgstr "Colores en el listado"
 
-msgid "Each colour links to the product with that colour already chosen; on computers, hovering it shows the photo of that colour. In Elementor Loop templates use the [fcat_colores] shortcode."
-msgstr "Cada color enlaza a la ficha con ese color ya elegido; en ordenador, al pasar el ratón se ve la foto de ese color. En las plantillas Loop de Elementor usa el shortcode [fcat_colores]."
+msgid ""
+"Each colour links to the product with that colour already chosen; on "
+"computers, hovering it shows the photo of that colour. In Elementor Loop "
+"templates use the [fcat_colores] shortcode."
+msgstr ""
+"Cada color enlaza a la ficha con ese color ya elegido; en ordenador, al "
+"pasar el ratón se ve la foto de ese color. En las plantillas Loop de "
+"Elementor usa el shortcode [fcat_colores]."
 
 msgid "Frucomedia Catálogo Moderno requires WooCommerce to be active."
 msgstr "Frucomedia Catálogo Moderno necesita WooCommerce activo."
 
-msgid "If you use WP Rocket, WP Fastest Cache or another cache, clear it after saving."
-msgstr "Si usas WP Rocket, WP Fastest Cache u otra caché, vacíala después de guardar."
+msgid ""
+"If you use WP Rocket, WP Fastest Cache or another cache, clear it after "
+"saving."
+msgstr ""
+"Si usas WP Rocket, WP Fastest Cache u otra caché, vacíala después de "
+"guardar."
 
 msgid "Maximum shown:"
 msgstr "Máximo visibles:"
@@ -33,8 +43,75 @@ msgstr "Catálogo moderno"
 msgid "Only colours with stock"
 msgstr "Solo los colores con stock"
 
-msgid "Show the available colours under each variable product in the shop and categories"
-msgstr "Mostrar los colores disponibles debajo de cada producto variable en la tienda y las categorías"
+msgid ""
+"Show the available colours under each variable product in the shop and "
+"categories"
+msgstr ""
+"Mostrar los colores disponibles debajo de cada producto variable en la "
+"tienda y las categorías"
 
-msgid "Uses the image or colour of each attribute term (compatible with Variation Swatches); if a term has none, its name is shown."
-msgstr "Usa la imagen o el color de cada término del atributo (compatible con Variation Swatches); si no tiene, se muestra su nombre."
+msgid ""
+"Uses the image or colour of each attribute term (compatible with Variation "
+"Swatches); if a term has none, its name is shown."
+msgstr ""
+"Usa la imagen o el color de cada término del atributo (compatible con "
+"Variation Swatches); si no tiene, se muestra su nombre."
+
+msgid "Added to cart"
+msgstr "Añadido al carrito"
+
+msgid "It could not be added. Opening the product…"
+msgstr "No se ha podido añadir. Abriendo el producto…"
+
+msgid "Sold out"
+msgstr "Agotado"
+
+msgid "Sizes"
+msgstr "Tallas"
+
+msgid "Add to cart · choose your size"
+msgstr "Añadir · elige tu talla"
+
+msgid "Alignment:"
+msgstr "Alineación:"
+
+msgid "Left"
+msgstr "Izquierda"
+
+msgid "Centred"
+msgstr "Centrados"
+
+msgid "Quick add"
+msgstr "Añadir rápido"
+
+msgid ""
+"Show the sizes over the photo when hovering a product and add it to the cart"
+" with one click"
+msgstr ""
+"Mostrar las tallas sobre la foto al pasar el ratón por un producto y "
+"añadirlo al carrito con un clic"
+
+msgid ""
+"Only in variable products that vary by colour and size. The colour is the "
+"one hovered in the colour squares (or the first one with stock). On touch "
+"screens it opens with a \"+\" button on the photo."
+msgstr ""
+"Solo en productos variables con color y talla. El color es el del cuadrito "
+"por el que se pasa (o el primero con stock). En pantallas táctiles se abre "
+"con un botón «+» sobre la foto."
+
+msgid "Size attribute:"
+msgstr "Atributo de talla:"
+
+msgid "— None —"
+msgstr "— Ninguno —"
+
+msgid ""
+"Hide the \"Select options\" button of variable products in the product list"
+msgstr ""
+"Ocultar el botón «Seleccionar opciones» de los productos variables en el "
+"listado"
+
+#, php-format
+msgid "Quick add: choose a size of %s"
+msgstr "Añadir rápido: elige una talla de %s"
