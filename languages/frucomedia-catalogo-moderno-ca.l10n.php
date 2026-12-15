@@ -96,11 +96,11 @@ return array(
 		'Automatic (photo if it has one, otherwise text)' => 'Automàtic (foto si en té, si no text)',
 		'Text link' => 'Enllaç de text',
 		'Highlighted button' => 'Botó destacat',
-		'Second text of the button (optional):' => 'Segon text del botó (opcional):',
 		'Mega menu photo' => 'Foto del mega menú',
 		'More from the collection' => 'Més de la col·lecció',
 		'Full photo' => 'Foto a sang',
 		'Set it up in Appearance → Menus: tick "Open as a mega menu" in a main item and choose a photo, or "Highlighted button", in its sub-items. By default the mobile menu of the theme is not changed.' => 'Es configura a Aparença → Menús: marca "Obrir com a mega menú" en un element principal i tria una foto, o "Botó destacat", als seus subelements. Per defecte, el menú mòbil del tema no canvia.',
 		'Also in the mobile menu (photos sliding sideways and the highlighted button)' => 'També al menú mòbil (fotos que llisquen en horitzontal i el botó destacat)',
+		'Second text, under the photo or in the button (optional):' => 'Segon text, sota la foto o al botó (opcional):',
 	),
 );

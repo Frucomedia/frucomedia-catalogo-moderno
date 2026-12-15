@@ -86,7 +86,7 @@ class FCAT_Megamenu {
 			echo '</select></label></p>';
 			printf(
 				'<p style="margin:0"><label>%1$s <input type="text" class="regular-text" style="width:14em" name="%2$s[note]" value="%3$s"></label></p>',
-				esc_html__( 'Second text of the button (optional):', 'frucomedia-catalogo-moderno' ),
+				esc_html__( 'Second text, under the photo or in the button (optional):', 'frucomedia-catalogo-moderno' ),
 				esc_attr( $name ),
 				esc_attr( (string) get_post_meta( $item_id, self::META_NOTE, true ) )
 			);
@@ -232,17 +232,19 @@ class FCAT_Megamenu {
 				'class'    => $full ? 'is-full' : 'is-product',
 			)
 		);
+		$note   = (string) get_post_meta( $item->ID, self::META_NOTE, true );
 		$format = 'fcat-mmm__card' === $class
 			// Móvil: sin <ul>/<li>, porque el tema oculta todas las listas anidadas de su menú móvil.
-			? '<a class="%1$s"%2$s><span class="%1$s__ph" style="background-color:%3$s">%4$s</span><span class="%1$s__lbl">%5$s</span></a>'
-			: '<li class="%1$s"><a%2$s><span class="%1$s__ph" style="background-color:%3$s">%4$s</span><span class="%1$s__lbl">%5$s</span></a></li>';
+			? '<a class="%1$s"%2$s><span class="%1$s__ph" style="background-color:%3$s">%4$s</span><span class="%1$s__lbl">%5$s</span>%6$s</a>'
+			: '<li class="%1$s"><a%2$s><span class="%1$s__ph" style="background-color:%3$s">%4$s</span><span class="%1$s__lbl">%5$s</span>%6$s</a></li>';
 		return sprintf(
 			$format,
 			esc_attr( $class ),
 			self::link_attrs( $item ),
 			esc_attr( $tone ),
 			$img,
-			esc_html( wp_strip_all_tags( $item->title ) )
+			esc_html( wp_strip_all_tags( $item->title ) ),
+			'' !== $note ? '<span class="' . esc_attr( $class ) . '__note">' . esc_html( $note ) . '</span>' : ''
 		);
 	}
 
@@ -269,31 +271,55 @@ class FCAT_Megamenu {
 			$parent                           = $menu['parent'];
 			list( $cards, $links, $buttons ) = self::split( $menu['children'] );
 
-			// Panel de ordenador.
-			printf( '<div class="fcat-mm" data-fcat-mm="%1$d"><div class="fcat-mm__in">', (int) $parent->ID );
-			if ( $cards ) {
-				printf( '<ul class="fcat-mm__cards" style="--fcat-mm-n:%d">', (int) min( 6, count( $cards ) ) );
-				foreach ( $cards as $i => $card ) {
-					echo self::card( $card[0], $card[1], $i, 'fcat-mm__card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en card().
+			// Panel de ordenador. Con pocas fotos (1 a 3) va en formato editorial: los subelementos en grande a la
+			// izquierda y las fotos, del mismo tamaño, a la derecha. Con más fotos, rejilla de fotos y enlaces al lado.
+			$editorial = $cards && count( $cards ) <= 3;
+			printf( '<div class="fcat-mm%2$s" data-fcat-mm="%1$d"><div class="fcat-mm__in">', (int) $parent->ID, $editorial ? ' fcat-mm--ed' : '' );
+			if ( $editorial ) {
+				echo '<div class="fcat-mm__side fcat-mm__side--ed">';
+				echo '<p class="fcat-mm__kicker">' . esc_html( wp_strip_all_tags( $parent->title ) ) . '</p>';
+				echo '<ul class="fcat-mm__links fcat-mm__links--big">';
+				foreach ( $menu['children'] as $item ) {
+					if ( 'button' === get_post_meta( $item->ID, self::META_TYPE, true ) ) {
+						continue;
+					}
+					echo '<li><a' . self::link_attrs( $item ) . '>' . esc_html( wp_strip_all_tags( $item->title ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- link_attrs() escapa.
 				}
 				echo '</ul>';
-			}
-			if ( $links || $buttons ) {
-				echo '<div class="fcat-mm__side">';
-				if ( $links ) {
-					if ( $cards ) {
-						echo '<p class="fcat-mm__kicker">' . esc_html__( 'More from the collection', 'frucomedia-catalogo-moderno' ) . '</p>';
-					}
-					echo '<ul class="fcat-mm__links">';
-					foreach ( $links as $item ) {
-						echo '<li><a' . self::link_attrs( $item ) . '>' . esc_html( wp_strip_all_tags( $item->title ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- link_attrs() escapa.
-					}
-					echo '</ul>';
-				}
 				foreach ( $buttons as $item ) {
 					echo self::button( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en button().
 				}
 				echo '</div>';
+				printf( '<ul class="fcat-mm__cards" style="--fcat-mm-n:%d">', (int) count( $cards ) );
+				foreach ( $cards as $i => $card ) {
+					echo self::card( $card[0], $card[1], $i, 'fcat-mm__card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en card().
+				}
+				echo '</ul>';
+			} else {
+				if ( $cards ) {
+					printf( '<ul class="fcat-mm__cards" style="--fcat-mm-n:%d">', (int) min( 6, count( $cards ) ) );
+					foreach ( $cards as $i => $card ) {
+						echo self::card( $card[0], $card[1], $i, 'fcat-mm__card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en card().
+					}
+					echo '</ul>';
+				}
+				if ( $links || $buttons ) {
+					echo '<div class="fcat-mm__side">';
+					if ( $links ) {
+						if ( $cards ) {
+							echo '<p class="fcat-mm__kicker">' . esc_html__( 'More from the collection', 'frucomedia-catalogo-moderno' ) . '</p>';
+						}
+						echo '<ul class="fcat-mm__links">';
+						foreach ( $links as $item ) {
+							echo '<li><a' . self::link_attrs( $item ) . '>' . esc_html( wp_strip_all_tags( $item->title ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- link_attrs() escapa.
+						}
+						echo '</ul>';
+					}
+					foreach ( $buttons as $item ) {
+						echo self::button( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en button().
+					}
+					echo '</div>';
+				}
 			}
 			echo '</div></div>';
 
@@ -372,6 +398,12 @@ class FCAT_Megamenu {
 		. '.fcat-mm__btn+.fcat-mm__btn{margin-top:10px}'
 		. '.fcat-mm__btn:hover,.fcat-mm__btn:focus-visible{background:#1b7c80}'
 		. '.fcat-mm__btn-n{font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none}'
+		// Formato editorial (pocas fotos).
+		. '.fcat-mm--ed .fcat-mm__in{grid-template-columns:minmax(0,1fr) auto}'
+		. '.fcat-mm--ed .fcat-mm__cards{grid-template-columns:repeat(var(--fcat-mm-n,2),240px);gap:24px}'
+		. '.fcat-mm .fcat-mm__side--ed{border-left:0;padding-left:0;max-width:520px}'
+		. '.fcat-mm .fcat-mm__links--big a{padding:16px 0!important;font-size:26px!important;line-height:1.2!important;font-weight:600!important;letter-spacing:-.01em!important}'
+		. '.fcat-mm__card__note{display:block;margin-top:6px;font-family:Raleway,sans-serif;font-size:14px;line-height:1.35;font-weight:500;letter-spacing:0;text-transform:none;color:#555b61}'
 		. '.fcat-mm-ov{position:fixed;left:0;right:0;bottom:0;top:var(--fcat-mm-top,90px);z-index:1090;background:rgba(29,33,37,.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}'
 		. 'li.fcat-mm-on.fcat-mm-open>.fcat-mm-ov{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}'
 		. '.fcat-mmm{display:none}'
@@ -384,6 +416,7 @@ class FCAT_Megamenu {
 		. '.fcat-mmm .fcat-mmm__cards{margin:0;padding:12px 0 14px;display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}'
 		. '.fcat-mmm__cards::-webkit-scrollbar{display:none}'
 		. '.fcat-mmm .fcat-mmm__card{display:block!important;flex:0 0 128px;margin:0!important;padding:0!important;border:0!important;line-height:inherit!important;height:auto!important;scroll-snap-align:start;text-decoration:none}'
+		. '.fcat-mmm__card__note{display:block;margin-top:4px;font-size:11px;line-height:1.3;text-transform:none;letter-spacing:0}'
 		. '.fcat-mmm__card__lbl{display:block;margin-top:9px;font-family:Raleway,sans-serif;font-size:11px;line-height:1.3;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:normal}'
 		. '.fcat-mmm .fcat-mm__btn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 14px;padding:15px 18px!important;background:#23969a;color:#fff!important;border:0!important;line-height:1.3!important;height:auto!important;font-family:Raleway,sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}'
 		. '.fcat-mmm .fcat-mm__btn-n{font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none}'
