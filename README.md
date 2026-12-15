@@ -8,7 +8,7 @@ Requisitos: WordPress 6.0+, WooCommerce 7.0+, PHP 7.4+.
 Opción en **WooCommerce → Catálogo moderno** (desactivada por defecto). Debajo de cada producto variable de la tienda, las categorías, las búsquedas y los widgets «Productos» y «Archivo de productos» de Elementor salen los colores disponibles como cuadritos:
 - Usa la imagen o el color de cada término del atributo (metas `product_attribute_image` y `product_attribute_color`, las mismas que Variation Swatches). Si no tiene, muestra el nombre.
 - Cada color enlaza a la ficha con ese color ya elegido (`?attribute_pa_color=…`).
-- En ordenador, al pasar el ratón por un color se ve la foto de esa variación. En móvil el toque va directo a la ficha.
+- En ordenador, al pasar el ratón por un color se ve la foto de esa variación. En móvil, el primer toque en un color cambia la foto y el segundo abre la ficha con ese color.
 - Opciones: atributo (por defecto «Color»), solo colores con stock y máximo visible (+N para el resto).
 - Solo variaciones publicadas y con precio, como en la ficha. Las variaciones «cualquier color» se ignoran.
 - Plantillas Loop de Elementor: shortcode `[fcat_colores]` (o `[fcat_colores id="123"]`).

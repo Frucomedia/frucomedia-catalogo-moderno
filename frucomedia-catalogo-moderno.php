@@ -3,7 +3,7 @@
  * Plugin Name:       Frucomedia Catálogo Moderno
  * Plugin URI:        https://github.com/Frucomedia/frucomedia-catalogo-moderno
  * Description:       Mejoras del catálogo de WooCommerce: colores disponibles de cada producto en la tienda y las categorías (con la foto de cada color al pasar el ratón), añadir al carrito eligiendo la talla sobre la foto, y un diseño de listado a ancho completo con filtros propios y fotos verticales con fondo de color.
- * Version:           1.2.1
+ * Version:           1.2.2
  * Author:            Frucomedia
  * Author URI:        https://www.frucomedia.com
  * Requires at least: 6.0
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FCAT_VERSION', '1.2.1' );
+define( 'FCAT_VERSION', '1.2.2' );
 // Repositorio de GitHub del que se descargan las actualizaciones («usuario/repositorio»).
 if ( ! defined( 'FCAT_GITHUB_REPO' ) ) {
 	define( 'FCAT_GITHUB_REPO', 'Frucomedia/frucomedia-catalogo-moderno' );
@@ -68,9 +68,27 @@ add_action(
 	5
 );
 
+/**
+ * ¿Están todos los archivos del plugin? Mientras WordPress actualiza un plugin borra la carpeta
+ * y la vuelve a descomprimir: una petición que llegue justo en ese segundo encontraría el archivo
+ * principal sin las clases y daría un error fatal. En ese caso el plugin se salta esa petición.
+ *
+ * @param string[] $files Rutas relativas a la carpeta del plugin.
+ */
+function fcat_files_ready( array $files ) {
+	foreach ( $files as $file ) {
+		if ( ! is_readable( FCAT_DIR . $file ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
 // Actualizaciones desde GitHub (aviso en Plugins como cualquier otro plugin).
-require_once FCAT_DIR . 'includes/class-fcat-updater.php';
-FCAT_Updater::init();
+if ( fcat_files_ready( array( 'includes/class-fcat-updater.php' ) ) ) {
+	require_once FCAT_DIR . 'includes/class-fcat-updater.php';
+	FCAT_Updater::init();
+}
 
 add_action(
 	'plugins_loaded',
@@ -86,11 +104,19 @@ add_action(
 			);
 			return;
 		}
-		require_once FCAT_DIR . 'includes/class-fcat-settings.php';
-		require_once FCAT_DIR . 'includes/class-fcat-swatches.php';
-		require_once FCAT_DIR . 'includes/class-fcat-quick-add.php';
-		require_once FCAT_DIR . 'includes/class-fcat-tiles.php';
-		require_once FCAT_DIR . 'includes/class-fcat-layout.php';
+		$classes = array(
+			'includes/class-fcat-settings.php',
+			'includes/class-fcat-swatches.php',
+			'includes/class-fcat-quick-add.php',
+			'includes/class-fcat-tiles.php',
+			'includes/class-fcat-layout.php',
+		);
+		if ( ! fcat_files_ready( $classes ) ) {
+			return;
+		}
+		foreach ( $classes as $file ) {
+			require_once FCAT_DIR . $file;
+		}
 		FCAT_Settings::init();
 		FCAT_Swatches::init();
 		FCAT_Quick_Add::init();

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.2.2
+- Móvil: al tocar un color en la tienda o en una categoría cambia la foto del producto a ese color. Un segundo toque en el mismo color abre la ficha con ese color elegido.
+- Si una visita llega justo mientras WordPress actualiza el plugin (con la carpeta a medio copiar), el plugin se salta esa petición en lugar de dar un error fatal.
+
 ## 1.2.1
 - La barra de Filtrar, categorías y Ordenar se coloca bien debajo de la cabecera fija del tema cuando esta entra o sale con animación (antes podía quedar tapada por la cabecera hasta volver a hacer scroll).
 - Móvil: el menú Ordenar ocupa todo el ancho.
