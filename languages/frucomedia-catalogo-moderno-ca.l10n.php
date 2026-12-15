@@ -80,5 +80,10 @@ return array(
 		'Vertical photos with background' => 'Fotos verticals amb fons',
 		'You are not allowed to do this.' => 'No tens permís per fer això.',
 		'— None —' => '— Cap —',
+		'SEO and product feeds' => 'SEO i feeds de producte',
+		'Improve the product data for Google, Merchant Center and social networks' => 'Millorar les dades dels productes per a Google, Merchant Center i les xarxes socials',
+		'Adds the brand to the product structured data and to Google Merchant Center, removes the duplicated WooCommerce breadcrumbs when Yoast SEO is active, marks product pages as products when shared (price and availability) and gives Merchant Center an availability date for products on backorder.' => 'Afegeix la marca a les dades estructurades del producte i a Google Merchant Center, treu les molles de pa duplicades de WooCommerce quan Yoast SEO és actiu, marca les fitxes com a producte en compartir-les (preu i disponibilitat) i dona a Merchant Center una data de disponibilitat per als productes en reserva.',
+		'Brand:' => 'Marca:',
+		'Days until products on backorder are available:' => 'Dies fins que estan disponibles els productes en reserva:',
 	),
 );

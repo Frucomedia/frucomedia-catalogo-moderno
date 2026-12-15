@@ -273,3 +273,28 @@ msgstr ""
 
 msgid "Breadcrumbs"
 msgstr ""
+
+#: includes/class-fcat-settings.php
+msgid "SEO and product feeds"
+msgstr ""
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Improve the product data for Google, Merchant Center and social networks"
+msgstr ""
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Adds the brand to the product structured data and to Google Merchant Center,"
+" removes the duplicated WooCommerce breadcrumbs when Yoast SEO is active, "
+"marks product pages as products when shared (price and availability) and "
+"gives Merchant Center an availability date for products on backorder."
+msgstr ""
+
+#: includes/class-fcat-settings.php
+msgid "Brand:"
+msgstr ""
+
+#: includes/class-fcat-settings.php
+msgid "Days until products on backorder are available:"
+msgstr ""

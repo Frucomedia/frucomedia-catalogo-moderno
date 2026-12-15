@@ -315,3 +315,35 @@ msgstr ""
 
 msgid "Breadcrumbs"
 msgstr "Migas de pan"
+
+#: includes/class-fcat-settings.php
+msgid "SEO and product feeds"
+msgstr "SEO y feeds de producto"
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Improve the product data for Google, Merchant Center and social networks"
+msgstr ""
+"Mejorar los datos de los productos para Google, Merchant Center y las redes "
+"sociales"
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Adds the brand to the product structured data and to Google Merchant Center,"
+" removes the duplicated WooCommerce breadcrumbs when Yoast SEO is active, "
+"marks product pages as products when shared (price and availability) and "
+"gives Merchant Center an availability date for products on backorder."
+msgstr ""
+"Añade la marca a los datos estructurados del producto y a Google Merchant "
+"Center, quita las migas de pan duplicadas de WooCommerce cuando Yoast SEO "
+"está activo, marca las fichas como producto al compartirlas (precio y "
+"disponibilidad) y da a Merchant Center una fecha de disponibilidad para los "
+"productos en reserva."
+
+#: includes/class-fcat-settings.php
+msgid "Brand:"
+msgstr "Marca:"
+
+#: includes/class-fcat-settings.php
+msgid "Days until products on backorder are available:"
+msgstr "Días hasta que están disponibles los productos en reserva:"

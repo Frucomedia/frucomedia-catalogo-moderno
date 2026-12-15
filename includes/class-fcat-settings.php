@@ -31,6 +31,9 @@ class FCAT_Settings {
 			'filter_sale'      => 1,
 			'tiles'            => 0,
 			'product_head'     => 0,
+			'seo'              => 0,
+			'seo_brand'        => '',
+			'seo_backorder_days' => 15,
 			'tones'            => '#f2ede4,#ebebe9,#f7f4ee,#ffffff',
 		);
 	}
@@ -112,7 +115,7 @@ class FCAT_Settings {
 		$out['swatches_align'] = ( isset( $input['swatches_align'] ) && 'center' === $input['swatches_align'] ) ? 'center' : 'left';
 		$size                  = isset( $input['size_attr'] ) ? (string) wp_unslash( $input['size_attr'] ) : '';
 		$out['size_attr']      = array_key_exists( $size, self::attribute_taxonomies() ) ? $size : '';
-		foreach ( array( 'filters', 'filter_tags', 'filter_sale', 'tiles', 'product_head' ) as $b ) {
+		foreach ( array( 'filters', 'filter_tags', 'filter_sale', 'tiles', 'product_head', 'seo' ) as $b ) {
 			$out[ $b ] = empty( $input[ $b ] ) ? 0 : 1;
 		}
 		$layout        = isset( $input['layout'] ) ? (string) $input['layout'] : 'off';
@@ -120,6 +123,8 @@ class FCAT_Settings {
 		$out['title_h'] = isset( $input['title_h'] ) ? max( 0, min( 600, absint( $input['title_h'] ) ) ) : 0;
 		$attrs          = isset( $input['filter_attrs'] ) && is_array( $input['filter_attrs'] ) ? array_map( 'strval', array_filter( wp_unslash( $input['filter_attrs'] ), 'is_scalar' ) ) : array();
 		$out['filter_attrs']      = array_values( array_intersect( $attrs, array_keys( self::attribute_taxonomies() ) ) );
+		$out['seo_brand']          = isset( $input['seo_brand'] ) ? sanitize_text_field( wp_unslash( $input['seo_brand'] ) ) : '';
+		$out['seo_backorder_days'] = isset( $input['seo_backorder_days'] ) ? max( 1, min( 365, absint( $input['seo_backorder_days'] ) ) ) : 15;
 		$out['filter_tags_label'] = isset( $input['filter_tags_label'] ) ? sanitize_text_field( wp_unslash( $input['filter_tags_label'] ) ) : '';
 		$tones = array();
 		for ( $i = 0; $i < 4; $i++ ) {
@@ -235,6 +240,20 @@ class FCAT_Settings {
 						<th scope="row"><?php esc_html_e( 'Product page', 'frucomedia-catalogo-moderno' ); ?></th>
 						<td>
 							<?php self::checkbox( 'product_head', __( 'Product name as the only title, with the breadcrumbs inside the product', 'frucomedia-catalogo-moderno' ), __( 'Removes the theme title band ("Shop") from product pages, so the page has a single H1 with the product name, and shows the breadcrumbs above the product. Works with the Bridge theme.', 'frucomedia-catalogo-moderno' ) ); ?>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'SEO and product feeds', 'frucomedia-catalogo-moderno' ); ?></th>
+						<td>
+							<?php self::checkbox( 'seo', __( 'Improve the product data for Google, Merchant Center and social networks', 'frucomedia-catalogo-moderno' ), __( 'Adds the brand to the product structured data and to Google Merchant Center, removes the duplicated WooCommerce breadcrumbs when Yoast SEO is active, marks product pages as products when shared (price and availability) and gives Merchant Center an availability date for products on backorder.', 'frucomedia-catalogo-moderno' ) ); ?>
+							<p style="margin-top:10px">
+								<label for="fcat-seo-brand"><?php esc_html_e( 'Brand:', 'frucomedia-catalogo-moderno' ); ?></label>
+								<input type="text" id="fcat-seo-brand" class="regular-text" style="width:16em" placeholder="<?php echo esc_attr( wp_strip_all_tags( get_bloginfo( 'name' ) ) ); ?>" name="<?php echo esc_attr( $o ); ?>[seo_brand]" value="<?php echo esc_attr( self::get( 'seo_brand' ) ); ?>">
+							</p>
+							<p>
+								<label for="fcat-seo-days"><?php esc_html_e( 'Days until products on backorder are available:', 'frucomedia-catalogo-moderno' ); ?></label>
+								<input type="number" min="1" max="365" id="fcat-seo-days" class="small-text" name="<?php echo esc_attr( $o ); ?>[seo_backorder_days]" value="<?php echo esc_attr( self::get( 'seo_backorder_days' ) ); ?>">
+							</p>
 						</td>
 					</tr>
 					<tr>

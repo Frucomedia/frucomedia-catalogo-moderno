@@ -80,5 +80,10 @@ return array(
 		'Vertical photos with background' => 'Fotos verticales con fondo',
 		'You are not allowed to do this.' => 'No tienes permiso para hacer esto.',
 		'— None —' => '— Ninguno —',
+		'SEO and product feeds' => 'SEO y feeds de producto',
+		'Improve the product data for Google, Merchant Center and social networks' => 'Mejorar los datos de los productos para Google, Merchant Center y las redes sociales',
+		'Adds the brand to the product structured data and to Google Merchant Center, removes the duplicated WooCommerce breadcrumbs when Yoast SEO is active, marks product pages as products when shared (price and availability) and gives Merchant Center an availability date for products on backorder.' => 'Añade la marca a los datos estructurados del producto y a Google Merchant Center, quita las migas de pan duplicadas de WooCommerce cuando Yoast SEO está activo, marca las fichas como producto al compartirlas (precio y disponibilidad) y da a Merchant Center una fecha de disponibilidad para los productos en reserva.',
+		'Brand:' => 'Marca:',
+		'Days until products on backorder are available:' => 'Días hasta que están disponibles los productos en reserva:',
 	),
 );
