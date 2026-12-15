@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.3.2
+- Ficha de producto: la franja de título de Bridge se quita del HTML de la ficha (Bridge no hacía caso del ajuste por página en las fichas), así que solo queda el H1 del nombre del producto.
+
 ## 1.3.1
 - Misma versión que la 1.3.0 (ficha de producto), con el número de versión corregido: la 1.3.0 se publicó con 1.2.5 en el código y no generó el ZIP.
 
