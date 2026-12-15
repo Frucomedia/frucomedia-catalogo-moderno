@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.4.4
+- Mega menú editorial: las fotos tienen el mismo tamaño que en un panel de cinco fotos (los paneles quedan igual de altos) y los enlaces usan la misma letra que los enlaces de texto del resto de paneles.
+
 ## 1.4.3
 - Mega menú en formato editorial cuando un elemento tiene de 1 a 3 fotos (por ejemplo El Proyecto): los subelementos en grande a la izquierda y las fotos, todas del mismo tamaño (4:5), a la derecha.
 - Las fotos pueden llevar un segundo texto debajo (el campo "Segundo texto" del elemento del menú).
