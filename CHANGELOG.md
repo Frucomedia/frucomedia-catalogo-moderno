@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.2.4
+- Móvil: «Añadir rápido» (+) muestra y añade de verdad las tallas del color elegido. En la 1.2.2 el navegador simulaba «salir de la tarjeta» tras el toque y volvía al color por defecto, así que se añadía al carrito el color equivocado.
+
 ## 1.2.3
 - Móvil: después de tocar un color, tocar la foto o el nombre del producto abre la ficha con ese color (antes abría el color por defecto).
 

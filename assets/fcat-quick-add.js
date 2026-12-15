@@ -142,7 +142,10 @@
 		if (sw && sw.getAttribute('data-slug')) { render(qa, sw.getAttribute('data-slug')); }
 	});
 
+	// En táctil el navegador simula «salir de la tarjeta» tras cada toque: se ignora para no perder el color elegido.
+	var canHover = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
 	document.addEventListener('mouseout', function (e) {
+		if (!canHover) { return; }
 		var card = e.target.closest && cardOf(e.target);
 		if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) { return; }
 		var qa = card.querySelector('.fcat-qa');
