@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.3.0
+- **Ficha de producto** (opción nueva): el nombre del producto es el único H1 de la página. Con el tema Bridge se quita la franja de título de la tienda ("Tienda", otro H1) en las fichas y las migas de pan pasan encima del producto.
+
 ## 1.2.5
 - Diseño del listado compatible con el marcado estándar de WooCommerce (Elementor Pro, Hello, Storefront): líneas finas entre productos y márgenes interiores del nombre y el precio, como con el tema de Pataliebres.
 - Panel de filtros: el fondo oscuro semitransparente ya no lo tapan los estilos globales de botón de Elementor o del tema.

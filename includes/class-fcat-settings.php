@@ -30,6 +30,7 @@ class FCAT_Settings {
 			'filter_tags_label' => '',
 			'filter_sale'      => 1,
 			'tiles'            => 0,
+			'product_head'     => 0,
 			'tones'            => '#f2ede4,#ebebe9,#f7f4ee,#ffffff',
 		);
 	}
@@ -111,7 +112,7 @@ class FCAT_Settings {
 		$out['swatches_align'] = ( isset( $input['swatches_align'] ) && 'center' === $input['swatches_align'] ) ? 'center' : 'left';
 		$size                  = isset( $input['size_attr'] ) ? (string) wp_unslash( $input['size_attr'] ) : '';
 		$out['size_attr']      = array_key_exists( $size, self::attribute_taxonomies() ) ? $size : '';
-		foreach ( array( 'filters', 'filter_tags', 'filter_sale', 'tiles' ) as $b ) {
+		foreach ( array( 'filters', 'filter_tags', 'filter_sale', 'tiles', 'product_head' ) as $b ) {
 			$out[ $b ] = empty( $input[ $b ] ) ? 0 : 1;
 		}
 		$layout        = isset( $input['layout'] ) ? (string) $input['layout'] : 'off';
@@ -228,6 +229,12 @@ class FCAT_Settings {
 							&nbsp; <label for="fcat-tags-label"><?php esc_html_e( 'Title:', 'frucomedia-catalogo-moderno' ); ?></label>
 							<input type="text" id="fcat-tags-label" class="regular-text" style="width:14em" placeholder="<?php esc_attr_e( 'Collection', 'frucomedia-catalogo-moderno' ); ?>" name="<?php echo esc_attr( $o ); ?>[filter_tags_label]" value="<?php echo esc_attr( self::get( 'filter_tags_label' ) ); ?>"></p>
 							<p><?php self::checkbox( 'filter_sale', __( 'Filter "On sale"', 'frucomedia-catalogo-moderno' ) ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Product page', 'frucomedia-catalogo-moderno' ); ?></th>
+						<td>
+							<?php self::checkbox( 'product_head', __( 'Product name as the only title, with the breadcrumbs inside the product', 'frucomedia-catalogo-moderno' ), __( 'Removes the theme title band ("Shop") from product pages, so the page has a single H1 with the product name, and shows the breadcrumbs above the product. Works with the Bridge theme.', 'frucomedia-catalogo-moderno' ) ); ?>
 						</td>
 					</tr>
 					<tr>

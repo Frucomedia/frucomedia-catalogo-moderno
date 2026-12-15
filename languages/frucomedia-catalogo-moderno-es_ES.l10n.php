@@ -5,6 +5,10 @@ return array(
 	'language' => 'es_ES',
 	'plural-forms' => 'nplurals=2; plural=n != 1;',
 	'messages' => array(
+		'Product page' => 'Ficha de producto',
+		'Product name as the only title, with the breadcrumbs inside the product' => 'El nombre del producto como único título, con las migas de pan dentro de la ficha',
+		'Removes the theme title band ("Shop") from product pages, so the page has a single H1 with the product name, and shows the breadcrumbs above the product. Works with the Bridge theme.' => 'Quita de las fichas la franja de título del tema ("Tienda"), para que la página tenga un solo H1 con el nombre del producto, y muestra las migas de pan encima del producto. Funciona con el tema Bridge.',
+		'Breadcrumbs' => 'Migas de pan',
 		'A copy of each photo is made with the white background removed (shadows are kept); the original files are not changed. Photos with their own background (models, scenes) fill the whole box. Light garments always go on the last colour. In each product you can choose another colour or "Full photo".' => 'Se hace una copia de cada foto sin el fondo blanco (las sombras se mantienen); los archivos originales no se tocan. Las fotos con fondo propio (modelos, ambiente) ocupan toda la caja. Las prendas claras van siempre sobre el último color. En cada producto puedes elegir otro color o "Foto a sangre".',
 		'Add to cart · choose your size' => 'Elige tu talla',
 		'Added to cart' => 'Añadido al carrito',

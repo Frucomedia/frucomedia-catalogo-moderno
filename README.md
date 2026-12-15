@@ -51,3 +51,6 @@ Las webs consultan este repositorio cada 6 horas. Cuando hay una versión nueva 
 
 ## Idiomas
 Textos en inglés en el código, con traducciones de español (`es_ES`, vale para cualquier `es_*`) y catalán (`ca`) en `languages/`.
+
+## Ficha de producto
+Opción "El nombre del producto como único título": con el tema Bridge quita de las fichas la franja de título de la tienda (otro H1, "Tienda") y pone las migas de pan de WooCommerce encima del producto.
