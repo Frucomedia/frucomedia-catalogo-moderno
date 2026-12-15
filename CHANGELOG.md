@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.3.1
+- Misma versión que la 1.3.0 (ficha de producto), con el número de versión corregido: la 1.3.0 se publicó con 1.2.5 en el código y no generó el ZIP.
+
 ## 1.3.0
 - **Ficha de producto** (opción nueva): el nombre del producto es el único H1 de la página. Con el tema Bridge se quita la franja de título de la tienda ("Tienda", otro H1) en las fichas y las migas de pan pasan encima del producto.
 
