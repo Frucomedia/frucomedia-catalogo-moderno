@@ -268,10 +268,9 @@ class FCAT_Megamenu {
 		foreach ( $menus as $menu ) {
 			$parent                           = $menu['parent'];
 			list( $cards, $links, $buttons ) = self::split( $menu['children'] );
-			$label                            = trim( wp_strip_all_tags( $parent->title ), " .\t\n" );
 
 			// Panel de ordenador.
-			printf( '<div class="fcat-mm" data-fcat-mm="%1$d" role="region" aria-label="%2$s"><div class="fcat-mm__in">', (int) $parent->ID, esc_attr( $label ) );
+			printf( '<div class="fcat-mm" data-fcat-mm="%1$d"><div class="fcat-mm__in">', (int) $parent->ID );
 			if ( $cards ) {
 				printf( '<ul class="fcat-mm__cards" style="--fcat-mm-n:%d">', (int) min( 6, count( $cards ) ) );
 				foreach ( $cards as $i => $card ) {
@@ -342,8 +341,9 @@ class FCAT_Megamenu {
 		// Ordenador.
 		. '@media (min-width:1001px){'
 		. 'li.fcat-mm-on>.second{display:none!important}'
-		. '.fcat-mm{position:fixed;left:0;right:0;top:var(--fcat-mm-top,90px);z-index:1100;background:#fff;box-shadow:0 24px 40px rgba(29,33,37,.12);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;text-align:left;cursor:default}'
-		. '.fcat-mm:before{content:"";position:absolute;left:0;right:0;top:-40px;height:40px}'
+		// Selector con más peso que los estilos genéricos de otras hojas (p. ej. [role=region] del editor de bloques).
+		. 'li.fcat-mm-on>.fcat-mm{position:fixed;left:0;right:0;top:var(--fcat-mm-top,90px);z-index:1100;background:#fff;box-shadow:0 24px 40px rgba(29,33,37,.12);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;text-align:left;cursor:default}'
+		. 'li.fcat-mm-on>.fcat-mm:before{content:"";position:absolute;left:0;right:0;top:-40px;height:40px}'
 		. 'li.fcat-mm-on.fcat-mm-open>.fcat-mm{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease,visibility 0s}'
 		. '.fcat-mm__in{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px;padding:32px 40px 36px;max-height:calc(100vh - var(--fcat-mm-top,90px));overflow:auto;box-sizing:border-box}'
 		. '.fcat-mm__in>:only-child{grid-column:1/-1}'

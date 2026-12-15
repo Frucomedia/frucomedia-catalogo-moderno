@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.4.1
+- Mega menú: el panel se abría dentro de la cabecera en lugar de flotar debajo cuando la página carga los estilos del editor de bloques (su regla [role=region] le cambiaba la posición). El panel ya no usa ese rol y su regla tiene más peso.
+
 ## 1.4.0
 - **SEO y feeds de producto** (opción nueva, WooCommerce → Catálogo moderno):
   - Marca del producto en los datos estructurados y en Google Merchant Center (el nombre del sitio, o la que se escriba en el ajuste).
