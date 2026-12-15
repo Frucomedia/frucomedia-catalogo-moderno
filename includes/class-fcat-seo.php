@@ -23,7 +23,7 @@ class FCAT_SEO {
 			return;
 		}
 		add_action( 'wp', array( __CLASS__, 'dedupe_breadcrumbs' ), 20 );
-		add_filter( 'woocommerce_structured_data_product', array( __CLASS__, 'product_schema' ), 20, 2 );
+		add_filter( 'woocommerce_structured_data_product', array( __CLASS__, 'product_schema' ), 30, 2 );
 		add_filter( 'wpseo_opengraph_type', array( __CLASS__, 'og_type' ), 20 );
 		add_action( 'wpseo_head', array( __CLASS__, 'og_product_tags' ), 40 );
 		add_filter( 'woocommerce_gla_product_attribute_values', array( __CLASS__, 'gla_attributes' ), 20, 3 );
@@ -75,7 +75,10 @@ class FCAT_SEO {
 			}
 		}
 		if ( isset( $markup['description'] ) && is_string( $markup['description'] ) ) {
-			$markup['description'] = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $markup['description'] ) ) );
+			$clean = preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $markup['description'] ) );
+			if ( is_string( $clean ) ) {
+				$markup['description'] = trim( $clean );
+			}
 		}
 		if ( ! empty( $markup['offers'] ) && is_array( $markup['offers'] ) ) {
 			foreach ( $markup['offers'] as $i => $offer ) {
@@ -94,10 +97,14 @@ class FCAT_SEO {
 	/** Etiquetas Open Graph de producto (las lee Meta al compartir o etiquetar). */
 	public static function og_product_tags() {
 		$product = self::current_product();
-		if ( ! $product ) {
+		if ( ! $product || ( class_exists( 'WPSEO_Options' ) && ! WPSEO_Options::get( 'opengraph' ) ) ) {
 			return;
 		}
-		$price = $product->is_type( 'variable' ) ? $product->get_variation_price( 'min', true ) : wc_get_price_to_display( $product );
+		if ( $product->is_type( 'variable' ) ) {
+			$price = $product->get_variation_price( 'min', true );
+		} else {
+			$price = '' !== (string) $product->get_price() ? wc_get_price_to_display( $product ) : '';
+		}
 		$map   = array(
 			'instock'     => 'in stock',
 			'outofstock'  => 'out of stock',
@@ -132,23 +139,26 @@ class FCAT_SEO {
 		if ( ! is_object( $adapter ) ) {
 			return $attributes;
 		}
+		// is_callable y no method_exists: el adaptador de la Merchant API resuelve los getX() con __call.
 		$get = static function ( $method ) use ( $adapter ) {
-			return method_exists( $adapter, $method ) ? $adapter->$method() : null;
+			return is_callable( array( $adapter, $method ) ) ? $adapter->$method() : null;
 		};
 		// Reserva: Google exige una fecha de disponibilidad. Se calcula desde hoy con el plazo de fabricación.
-		$availability = (string) $get( 'getAvailability' );
-		if ( in_array( $availability, array( 'backorder', 'preorder' ), true ) && empty( $get( 'getAvailabilityDate' ) ) && ! isset( $attributes['availabilityDate'] ) ) {
+		// La fecha cambia una vez al día (no cada segundo) para que Google for WooCommerce no vuelva a subir
+		// el producto en cada sincronización.
+		$availability = isset( $attributes['availability'] ) && is_string( $attributes['availability'] ) ? $attributes['availability'] : (string) $get( 'getAvailability' );
+		if ( in_array( strtolower( $availability ), array( 'backorder', 'preorder' ), true ) && empty( $get( 'getAvailabilityDate' ) ) && empty( $attributes['availabilityDate'] ) ) {
 			$days                           = max( 1, min( 365, absint( FCAT_Settings::get( 'seo_backorder_days' ) ) ) );
-			$attributes['availabilityDate'] = gmdate( 'Y-m-d\TH:i:s\Z', time() + $days * DAY_IN_SECONDS );
+			$attributes['availabilityDate'] = gmdate( 'Y-m-d\T00:00:00\Z', strtotime( 'today midnight UTC' ) + $days * DAY_IN_SECONDS );
 		}
-		if ( empty( $get( 'getBrand' ) ) && ! isset( $attributes['brand'] ) ) {
+		if ( is_callable( array( $adapter, 'getBrand' ) ) && empty( $get( 'getBrand' ) ) && ! isset( $attributes['brand'] ) ) {
 			$brand = self::brand();
 			if ( '' !== $brand ) {
 				$attributes['brand'] = $brand;
 			}
 		}
 		// Marca propia sin GTIN ni MPN: se declara para que Google no lo marque como dato que falta.
-		if ( method_exists( $adapter, 'getGtin' ) && method_exists( $adapter, 'getMpn' ) && empty( $adapter->getGtin() ) && empty( $adapter->getMpn() ) && ! isset( $attributes['identifierExists'] ) ) {
+		if ( is_callable( array( $adapter, 'getGtin' ) ) && is_callable( array( $adapter, 'getMpn' ) ) && empty( $get( 'getGtin' ) ) && empty( $get( 'getMpn' ) ) && ! isset( $attributes['identifierExists'] ) ) {
 			$attributes['identifierExists'] = false;
 		}
 		return $attributes;
