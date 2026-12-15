@@ -87,7 +87,6 @@ return array(
 		'Days until products on backorder are available:' => 'Dies fins que estan disponibles els productes en reserva:',
 		'Mega menu' => 'Mega menú',
 		'Full-width panel with photos:' => 'Panell a tota l\'amplada amb fotos:',
-		'Set it up in Appearance → Menus: tick "Open as a mega menu" in a main item and choose a photo, or "Highlighted button", in its sub-items. On mobile, the photos slide sideways inside the menu.' => 'Es configura a Aparença → Menús: marca "Obrir com a mega menú" en un element principal i tria una foto, o "Botó destacat", als seus subelements. Al mòbil, les fotos llisquen en horitzontal dins del menú.',
 		'Open as a mega menu (full width, with the photos of the sub-items)' => 'Obrir com a mega menú (a tota l\'amplada, amb les fotos dels subelements)',
 		'Choose photo' => 'Triar foto',
 		'Remove' => 'Treure',
@@ -101,5 +100,7 @@ return array(
 		'Mega menu photo' => 'Foto del mega menú',
 		'More from the collection' => 'Més de la col·lecció',
 		'Full photo' => 'Foto a sang',
+		'Set it up in Appearance → Menus: tick "Open as a mega menu" in a main item and choose a photo, or "Highlighted button", in its sub-items. By default the mobile menu of the theme is not changed.' => 'Es configura a Aparença → Menús: marca "Obrir com a mega menú" en un element principal i tria una foto, o "Botó destacat", als seus subelements. Per defecte, el menú mòbil del tema no canvia.',
+		'Also in the mobile menu (photos sliding sideways and the highlighted button)' => 'També al menú mòbil (fotos que llisquen en horitzontal i el botó destacat)',
 	),
 );

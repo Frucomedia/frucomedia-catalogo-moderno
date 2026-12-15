@@ -357,17 +357,6 @@ msgid "Full-width panel with photos:"
 msgstr "Panel a todo el ancho con fotos:"
 
 #: includes/class-fcat-megamenu.php
-msgid ""
-"Set it up in Appearance → Menus: tick \"Open as a mega menu\" in a main item"
-" and choose a photo, or \"Highlighted button\", in its sub-items. On mobile,"
-" the photos slide sideways inside the menu."
-msgstr ""
-"Se configura en Apariencia → Menús: marca \"Abrir como mega menú\" en un "
-"elemento principal y elige una foto, o \"Botón destacado\", en sus "
-"subelementos. En el móvil, las fotos se deslizan en horizontal dentro del "
-"menú."
-
-#: includes/class-fcat-megamenu.php
 msgid "Open as a mega menu (full width, with the photos of the sub-items)"
 msgstr ""
 "Abrir como mega menú (a todo el ancho, con las fotos de los subelementos)"
@@ -419,3 +408,20 @@ msgstr "Más de la colección"
 #: includes/class-fcat-megamenu.php
 msgid "Full photo"
 msgstr "Foto a sangre"
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Set it up in Appearance → Menus: tick \"Open as a mega menu\" in a main item"
+" and choose a photo, or \"Highlighted button\", in its sub-items. By default"
+" the mobile menu of the theme is not changed."
+msgstr ""
+"Se configura en Apariencia → Menús: marca \"Abrir como mega menú\" en un "
+"elemento principal y elige una foto, o \"Botón destacado\", en sus "
+"subelementos. Por defecto, el menú móvil del tema no cambia."
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Also in the mobile menu (photos sliding sideways and the highlighted button)"
+msgstr ""
+"También en el menú móvil (fotos que se deslizan en horizontal y el botón "
+"destacado)"

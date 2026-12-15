@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.4.2
+- Mega menú: en el móvil ya no cambia el menú del tema (vuelve a ser la lista de texto de siempre). Se puede activar con la casilla "También en el menú móvil".
+
 ## 1.4.1
 - Mega menú: el panel se abría dentro de la cabecera en lugar de flotar debajo cuando la página carga los estilos del editor de bloques (su regla [role=region] le cambiaba la posición). El panel ya no usa ese rol y su regla tiene más peso.
 
