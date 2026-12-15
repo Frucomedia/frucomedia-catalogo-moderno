@@ -110,6 +110,7 @@ add_action(
 			'includes/class-fcat-quick-add.php',
 			'includes/class-fcat-tiles.php',
 			'includes/class-fcat-layout.php',
+			'includes/class-fcat-product.php',
 		);
 		if ( ! fcat_files_ready( $classes ) ) {
 			return;
@@ -122,6 +123,7 @@ add_action(
 		FCAT_Quick_Add::init();
 		FCAT_Tiles::init();
 		FCAT_Layout::init();
+		FCAT_Product::init();
 	}
 );
 

@@ -5,6 +5,10 @@ return array(
 	'language' => 'ca',
 	'plural-forms' => 'nplurals=2; plural=n != 1;',
 	'messages' => array(
+		'Product page' => 'Fitxa de producte',
+		'Product name as the only title, with the breadcrumbs inside the product' => 'El nom del producte com a únic títol, amb les molles de pa dins de la fitxa',
+		'Removes the theme title band ("Shop") from product pages, so the page has a single H1 with the product name, and shows the breadcrumbs above the product. Works with the Bridge theme.' => 'Treu de les fitxes la franja de títol del tema ("Botiga"), perquè la pàgina tingui un sol H1 amb el nom del producte, i mostra les molles de pa a sobre del producte. Funciona amb el tema Bridge.',
+		'Breadcrumbs' => 'Molles de pa',
 		'A copy of each photo is made with the white background removed (shadows are kept); the original files are not changed. Photos with their own background (models, scenes) fill the whole box. Light garments always go on the last colour. In each product you can choose another colour or "Full photo".' => 'Es fa una còpia de cada foto sense el fons blanc (les ombres es mantenen); els fitxers originals no es toquen. Les fotos amb fons propi (models, ambient) ocupen tota la caixa. Les peces clares van sempre sobre l\'últim color. A cada producte pots triar un altre color o "Foto a sang".',
 		'Add to cart · choose your size' => 'Tria la teva talla',
 		'Added to cart' => 'Afegit a la cistella',
