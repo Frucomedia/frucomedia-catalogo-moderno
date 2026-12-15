@@ -117,7 +117,7 @@ class FCAT_Settings {
 		$layout        = isset( $input['layout'] ) ? (string) $input['layout'] : 'off';
 		$out['layout'] = in_array( $layout, array( 'off', 'admins', 'all' ), true ) ? $layout : 'off';
 		$out['title_h'] = isset( $input['title_h'] ) ? max( 0, min( 600, absint( $input['title_h'] ) ) ) : 0;
-		$attrs          = isset( $input['filter_attrs'] ) && is_array( $input['filter_attrs'] ) ? array_map( 'strval', wp_unslash( $input['filter_attrs'] ) ) : array();
+		$attrs          = isset( $input['filter_attrs'] ) && is_array( $input['filter_attrs'] ) ? array_map( 'strval', array_filter( wp_unslash( $input['filter_attrs'] ), 'is_scalar' ) ) : array();
 		$out['filter_attrs']      = array_values( array_intersect( $attrs, array_keys( self::attribute_taxonomies() ) ) );
 		$out['filter_tags_label'] = isset( $input['filter_tags_label'] ) ? sanitize_text_field( wp_unslash( $input['filter_tags_label'] ) ) : '';
 		$tones = array();

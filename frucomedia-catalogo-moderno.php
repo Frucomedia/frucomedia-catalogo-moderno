@@ -89,9 +89,13 @@ add_action(
 		require_once FCAT_DIR . 'includes/class-fcat-settings.php';
 		require_once FCAT_DIR . 'includes/class-fcat-swatches.php';
 		require_once FCAT_DIR . 'includes/class-fcat-quick-add.php';
+		require_once FCAT_DIR . 'includes/class-fcat-tiles.php';
+		require_once FCAT_DIR . 'includes/class-fcat-layout.php';
 		FCAT_Settings::init();
 		FCAT_Swatches::init();
 		FCAT_Quick_Add::init();
+		FCAT_Tiles::init();
+		FCAT_Layout::init();
 	}
 );
 

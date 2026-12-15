@@ -44,14 +44,14 @@ class FCAT_Tiles {
 		if ( ! $attachment_id ) {
 			return null;
 		}
+		// En la tienda no se mira el disco: si la foto cambia, la copia se borra al actualizarse sus datos (source_changed).
 		$m = get_post_meta( $attachment_id, self::META, true );
-		if ( is_array( $m ) && isset( $m['v'] ) && (int) $m['v'] === self::ALGO && ( $m['sig'] ?? '' ) === self::signature( $attachment_id ) ) {
+		if ( is_array( $m ) && isset( $m['v'] ) && (int) $m['v'] === self::ALGO ) {
 			if ( 'tile' === $m['type'] ) {
-				$up = wp_get_upload_dir();
-				if ( empty( $m['file'] ) || ! file_exists( trailingslashit( $up['basedir'] ) . $m['file'] ) ) {
-					self::queue( $attachment_id );
-					return null;
+				if ( empty( $m['file'] ) ) {
+					return array( 'type' => 'photo' );
 				}
+				$up       = wp_get_upload_dir();
 				$m['url'] = trailingslashit( $up['baseurl'] ) . $m['file'];
 			}
 			return $m;
@@ -102,31 +102,36 @@ class FCAT_Tiles {
 	}
 
 	/**
-	 * Color de fondo de una tarjeta. En automático se alternan los 3 primeros: con 4 columnas (ordenador) y 2 (móvil)
-	 * nunca se repite el mismo color al lado ni encima. Las prendas claras van siempre sobre el último (blanco).
+	 * Color de fondo de una tarjeta. En automático se alternan los 4 desplazando uno por fila: con 4 columnas (ordenador)
+	 * y 2 (móvil) nunca se repite el mismo color al lado ni encima. Las prendas claras van siempre sobre el 4º (blanco).
 	 */
 	public static function tone_for( $setting, $pos, $light ) {
 		$tones = FCAT_Settings::tones();
-		if ( is_int( $setting ) ) {
-			return $tones[ $setting ];
-		}
+		// Una prenda clara sin su fondo blanco se confundiría con cualquier otro color: siempre sobre el blanco.
 		if ( $light ) {
 			return $tones[3];
 		}
-		return $tones[ absint( $pos ) % 3 ];
+		if ( is_int( $setting ) ) {
+			return $tones[ $setting ];
+		}
+		$pos = absint( $pos );
+		return $tones[ ( $pos + intdiv( $pos, 4 ) ) % 4 ];
 	}
 
 	/** <img> de una copia, con el color de fondo detrás. */
-	public static function img_html( $tile, $attachment_id, $tone, $class, $eager = false, $decorative = false ) {
+	public static function img_html( $tile, $attachment_id, $tone, $class, $eager = false, $decorative = false, $fallback_alt = '' ) {
 		$alt = $decorative ? '' : trim( wp_strip_all_tags( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) );
+		if ( '' === $alt && ! $decorative ) {
+			$alt = (string) $fallback_alt;
+		}
 		return sprintf(
 			'<img src="%1$s" width="%2$d" height="%3$d" class="%4$s" alt="%5$s" decoding="async"%6$s%7$s style="background-color:%8$s">',
 			esc_url( $tile['url'] ),
 			(int) $tile['w'],
 			(int) $tile['h'],
-			esc_attr( $class ),
+			esc_attr( $class . ( $eager ? ' skip-lazy' : '' ) ),
 			esc_attr( $alt ),
-			$eager ? '' : ' loading="lazy"',
+			$eager ? ' data-no-lazy="1" fetchpriority="high"' : ' loading="lazy"',
 			$decorative ? ' aria-hidden="true"' : '',
 			esc_attr( $tone )
 		);
@@ -148,7 +153,7 @@ class FCAT_Tiles {
 				if ( empty( $s['file'] ) || empty( $s['width'] ) || empty( $s['height'] ) ) {
 					continue;
 				}
-				$min = min( (int) $s['width'], (int) $s['height'] );
+				$min = max( (int) $s['width'], (int) $s['height'] ); // Lado mayor: la copia mide SIZE por su lado mayor.
 				// Solo tamaños sin recortar (misma proporción que el original).
 				if ( ! empty( $meta['width'] ) && ! empty( $meta['height'] ) && abs( $s['width'] / $s['height'] - $meta['width'] / $meta['height'] ) > 0.02 ) {
 					continue;
@@ -168,7 +173,15 @@ class FCAT_Tiles {
 	/** Tarea en segundo plano: hace (o descarta) la copia de una foto. */
 	public static function make( $attachment_id ) {
 		$attachment_id = absint( $attachment_id );
-		if ( ! $attachment_id || 'attachment' !== get_post_type( $attachment_id ) || ! wp_attachment_is_image( $attachment_id ) ) {
+		if ( ! $attachment_id || 'attachment' !== get_post_type( $attachment_id ) ) {
+			return;
+		}
+		// Cualquier fallo se guarda como «foto tal cual» para no volver a encargarla en cada visita.
+		$fail = static function () use ( $attachment_id ) {
+			update_post_meta( $attachment_id, self::META, array( 'v' => self::ALGO, 'sig' => self::signature( $attachment_id ), 'type' => 'photo' ) );
+		};
+		if ( ! wp_attachment_is_image( $attachment_id ) ) {
+			$fail();
 			return;
 		}
 		$sig = self::signature( $attachment_id );
@@ -182,6 +195,7 @@ class FCAT_Tiles {
 		}
 		$path = self::source_path( $attachment_id );
 		if ( ! $path ) {
+			$fail();
 			return;
 		}
 		wp_raise_memory_limit( 'image' );
@@ -194,12 +208,14 @@ class FCAT_Tiles {
 			$dir = trailingslashit( $up['basedir'] ) . self::DIR;
 			if ( ! wp_mkdir_p( $dir ) ) {
 				imagedestroy( $result['img'] );
+				$fail();
 				return;
 			}
 			$name = $attachment_id . '-' . substr( $sig, 0, 8 ) . '.webp';
 			$ok   = imagewebp( $result['img'], trailingslashit( $dir ) . $name, 82 );
 			imagedestroy( $result['img'] );
 			if ( ! $ok ) {
+				$fail();
 				return;
 			}
 			update_post_meta(
@@ -215,10 +231,6 @@ class FCAT_Tiles {
 					'light' => $result['light'] ? 1 : 0,
 				)
 			);
-		}
-		// Los cuadritos de color guardan la foto de cada variación: se refrescan.
-		if ( class_exists( 'FCAT_Swatches' ) ) {
-			FCAT_Swatches::flush_all();
 		}
 	}
 
@@ -367,10 +379,9 @@ class FCAT_Tiles {
 		$m             = get_post_meta( $attachment_id, self::META, true );
 		if ( is_array( $m ) && ! empty( $m['file'] ) ) {
 			$up   = wp_get_upload_dir();
-			$file = wp_normalize_path( trailingslashit( $up['basedir'] ) . $m['file'] );
-			$dir  = wp_normalize_path( trailingslashit( $up['basedir'] ) . self::DIR . '/' );
-			// Solo dentro de la carpeta de las copias.
-			if ( 0 === strpos( $file, $dir ) && file_exists( $file ) ) {
+			// Solo dentro de la carpeta de las copias, sea cual sea la ruta guardada.
+			$file = wp_normalize_path( trailingslashit( $up['basedir'] ) . self::DIR . '/' . basename( (string) $m['file'] ) );
+			if ( '.webp' === substr( $file, -5 ) && file_exists( $file ) ) {
 				wp_delete_file( $file );
 			}
 		}
@@ -379,9 +390,10 @@ class FCAT_Tiles {
 		}
 	}
 
-	/** Si se edita o regenera la foto, la firma cambia y la copia se rehace sola; aquí solo se borra la vieja. */
+	/** Si se cambia el archivo de la foto (editar, sustituir), se borra la copia y se rehace sola. Regenerar miniaturas no la toca. */
 	public static function source_changed( $data, $attachment_id ) {
-		if ( get_post_meta( $attachment_id, self::META, true ) ) {
+		$m = get_post_meta( $attachment_id, self::META, true );
+		if ( is_array( $m ) && ( $m['sig'] ?? '' ) !== self::signature( $attachment_id ) ) {
 			self::delete_files( $attachment_id );
 		}
 		return $data;
@@ -433,12 +445,16 @@ class FCAT_Tiles {
 
 	/** Fotos que usa el listado: la principal y la primera de la galería de cada producto, y las de sus variaciones. */
 	private static function catalog_attachments() {
+		$cached = get_transient( 'fcat_tiles_list' );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
 		$ids = array();
 		$q   = new WP_Query(
 			array(
 				'post_type'      => 'product',
 				'post_status'    => 'publish',
-				'posts_per_page' => 2000,
+				'posts_per_page' => -1,
 				'fields'         => 'ids',
 				'no_found_rows'  => true,
 			)
@@ -459,7 +475,9 @@ class FCAT_Tiles {
 				}
 			}
 		}
-		return array_values( array_unique( array_filter( $ids ) ) );
+		$ids = array_values( array_unique( array_filter( $ids ) ) );
+		set_transient( 'fcat_tiles_list', $ids, 10 * MINUTE_IN_SECONDS );
+		return $ids;
 	}
 
 	/** Estado en los ajustes y botón para hacerlas todas ya. */
@@ -499,6 +517,7 @@ class FCAT_Tiles {
 		foreach ( self::catalog_attachments() as $id ) {
 			$m = get_post_meta( $id, self::META, true );
 			if ( ! is_array( $m ) || (int) ( $m['v'] ?? 0 ) !== self::ALGO || ( $m['sig'] ?? '' ) !== self::signature( $id ) ) {
+				delete_post_meta( $id, self::META );
 				self::queue( $id );
 			}
 		}

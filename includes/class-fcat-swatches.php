@@ -211,6 +211,8 @@ class FCAT_Swatches {
 					$row['srcset'] = '';
 					$row['sizes']  = '';
 					$row['tile']   = 1;
+					// Prenda clara: se ve sobre el color blanco aunque la tarjeta tenga otro.
+					$row['bg']     = empty( $tile['light'] ) ? '' : FCAT_Settings::tones()[3];
 				}
 			}
 			$html .= sprintf(
@@ -224,7 +226,7 @@ class FCAT_Swatches {
 				$style ? '' : esc_html( $row['name'] ),
 				$row['sizes'] ? ' data-sizes="' . esc_attr( $row['sizes'] ) . '"' : '',
 				esc_attr( isset( $row['slug'] ) ? $row['slug'] : '' ),
-				empty( $row['tile'] ) ? '' : ' data-tile="1"'
+				( empty( $row['tile'] ) ? '' : ' data-tile="1"' ) . ( empty( $row['bg'] ) ? '' : ' data-bg="' . esc_attr( $row['bg'] ) . '"' )
 			);
 		}
 		if ( $total > $max ) {

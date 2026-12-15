@@ -2,6 +2,8 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 delete_option( 'fcat_settings' );
 delete_option( 'fcat_sw_ver' );
+delete_option( 'fcat_scope_ver' );
+delete_transient( 'fcat_tiles_list' );
 global $wpdb;
 // Caché de «Colores en el listado».
 foreach ( array( 'fcat\\_sw\\_', 'fcat\\_sw2\\_', 'fcat\\_qa\\_', 'fcat\\_scope\\_' ) as $prefix ) {

@@ -41,13 +41,17 @@
 		doc.documentElement.classList.remove('fcat-noscroll');
 		setExpanded(false);
 		var done = false;
-		var finish = function () {
-			if (done) { return; }
+		var box = panel.querySelector('.fcat-filters__panel');
+		var finish = function (e) {
+			if (done || (e && e.target !== box)) { return; }
 			done = true;
+			box.removeEventListener('transitionend', finish);
+			// Si se ha vuelto a abrir mientras se cerraba, no se oculta.
+			if (panel.classList.contains('is-open')) { return; }
 			panel.hidden = true;
 			if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
 		};
-		panel.querySelector('.fcat-filters__panel').addEventListener('transitionend', finish, { once: true });
+		box.addEventListener('transitionend', finish);
 		setTimeout(finish, 350);
 	}
 

@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 class FCAT_Layout {
 
 	/** Parámetros de la URL que forman parte de un listado filtrado (el resto se ignora al construir enlaces). */
-	const KEEP = array( 'orderby', 's', 'post_type', 'fcat_tag', 'fcat_sale', 'fcat_stock' );
+	const KEEP = array( 'orderby', 's', 'post_type', 'fcat_tag', 'fcat_sale', 'fcat_stock', 'min_price', 'max_price', 'rating_filter' );
 
 	/** @var bool|null */
 	private static $active = null;
@@ -22,14 +22,40 @@ class FCAT_Layout {
 	/** @var int Posición de la foto en la página (para alternar los fondos). */
 	private static $index = 0;
 
+	/** @var string|null Valor real de «Ocultar productos agotados» (antes de que «Solo con stock» lo fuerce). */
+	private static $hide_oos = null;
+
 	public static function init() {
 		if ( 'off' === FCAT_Settings::get( 'layout' ) ) {
 			return;
 		}
-		// Antes de que WooCommerce lea los filtros: convierte filter_color[]=a&filter_color[]=b en filter_color=a,b.
-		add_action( 'init', array( __CLASS__, 'normalize_request' ), 0 );
+		// Después de que WooCommerce registre los atributos (init 5) y antes de que lea los filtros (pre_get_posts):
+		// convierte filter_color[]=a&filter_color[]=b en filter_color=a,b.
+		add_action( 'init', array( __CLASS__, 'normalize_request' ), 20 );
 		add_action( 'woocommerce_product_query', array( __CLASS__, 'product_query' ) );
 		add_action( 'wp', array( __CLASS__, 'setup' ) );
+		// Los valores que ofrece el panel dependen de los productos: se refrescan al cambiar cualquiera.
+		foreach ( array( 'woocommerce_update_product', 'woocommerce_new_product', 'woocommerce_delete_product', 'woocommerce_trash_product', 'woocommerce_product_set_stock_status', 'woocommerce_variation_set_stock_status', 'woocommerce_update_product_variation' ) as $hook ) {
+			add_action( $hook, array( __CLASS__, 'flush_scope' ) );
+		}
+	}
+
+	/** ¿Lo ve este usuario? (todos, o solo quien gestiona la tienda en la vista previa). */
+	public static function for_user() {
+		$mode = FCAT_Settings::get( 'layout' );
+		return ( 'all' === $mode ) || ( 'admins' === $mode && current_user_can( 'manage_woocommerce' ) );
+	}
+
+	/** Valor real de «Ocultar productos agotados» (sin el «Solo con stock» de esta visita). */
+	private static function hide_oos() {
+		if ( null === self::$hide_oos ) {
+			self::$hide_oos = (string) get_option( 'woocommerce_hide_out_of_stock_items' );
+		}
+		return self::$hide_oos;
+	}
+
+	public static function flush_scope() {
+		update_option( 'fcat_scope_ver', absint( get_option( 'fcat_scope_ver', 1 ) ) + 1, false );
 	}
 
 	/** ¿Se aplica el diseño en esta página? Solo listados de productos y según la opción (todos o solo gestores). */
@@ -37,9 +63,7 @@ class FCAT_Layout {
 		if ( null !== self::$active ) {
 			return self::$active;
 		}
-		$mode = FCAT_Settings::get( 'layout' );
-		$on   = ( 'all' === $mode ) || ( 'admins' === $mode && current_user_can( 'manage_woocommerce' ) );
-		if ( ! $on || is_admin() || wp_doing_ajax() || ! did_action( 'wp' ) ) {
+		if ( ! self::for_user() || is_admin() || wp_doing_ajax() || ! did_action( 'wp' ) ) {
 			return false; // Sin guardar: antes de «wp» aún no se sabe qué página es.
 		}
 		self::$active = function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) && ! is_product();
@@ -54,10 +78,36 @@ class FCAT_Layout {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ), 30 );
 		add_action( 'woocommerce_before_shop_loop', array( __CLASS__, 'render_bar' ), 1 );
 		add_action( 'woocommerce_no_products_found', array( __CLASS__, 'render_bar' ), 1 );
-		add_filter( 'woocommerce_product_get_image', array( __CLASS__, 'card_image' ), 20, 5 );
+		// Solo dentro del listado principal (no en el minicarrito, widgets ni otros bloques de productos).
+		add_action( 'woocommerce_before_shop_loop', array( __CLASS__, 'loop_start' ), 0 );
+		add_action( 'woocommerce_after_shop_loop', array( __CLASS__, 'loop_end' ), 999 );
 		if ( FCAT_Settings::get( 'filters' ) ) {
 			add_action( 'wp_footer', array( __CLASS__, 'render_panel' ), 5 );
 		}
+	}
+
+	public static function loop_start() {
+		add_filter( 'woocommerce_product_get_image', array( __CLASS__, 'card_image' ), 20, 5 );
+		// Datos de las fotos del listado en una sola consulta.
+		if ( FCAT_Settings::get( 'tiles' ) && ! empty( $GLOBALS['wp_query']->posts ) ) {
+			$ids = array();
+			foreach ( $GLOBALS['wp_query']->posts as $post ) {
+				$pid   = is_object( $post ) ? (int) $post->ID : (int) $post;
+				$ids[] = (int) get_post_thumbnail_id( $pid );
+				$g     = array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( $pid, '_product_image_gallery', true ) ) ) );
+				if ( $g ) {
+					$ids[] = (int) reset( $g );
+				}
+			}
+			$ids = array_values( array_unique( array_filter( $ids ) ) );
+			if ( $ids ) {
+				update_meta_cache( 'post', $ids );
+			}
+		}
+	}
+
+	public static function loop_end() {
+		remove_filter( 'woocommerce_product_get_image', array( __CLASS__, 'card_image' ), 20 );
 	}
 
 	public static function body_class( $classes ) {
@@ -103,13 +153,17 @@ class FCAT_Layout {
 	 * WooCommerce espera «a,b»: se convierte antes de que lo lea. Solo se tocan nuestros parámetros.
 	 */
 	public static function normalize_request() {
+		self::hide_oos(); // Se lee antes de que «Solo con stock» lo fuerce.
+		if ( ! self::for_user() || is_admin() ) {
+			return;
+		}
 		$keys = array( 'fcat_tag' );
 		foreach ( self::filter_taxonomies() as $tax ) {
 			$keys[] = self::params( $tax )[0];
 		}
 		foreach ( $keys as $k ) {
 			if ( isset( $_GET[ $k ] ) && is_array( $_GET[ $k ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-				$vals    = array_filter( array_map( 'sanitize_title', array_map( 'strval', wp_unslash( $_GET[ $k ] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+				$vals    = array_filter( array_map( 'sanitize_title', array_map( 'strval', array_filter( wp_unslash( $_GET[ $k ] ), 'is_scalar' ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
 				$joined  = implode( ',', array_unique( $vals ) );
 				if ( '' === $joined ) {
 					unset( $_GET[ $k ], $_REQUEST[ $k ] );
@@ -140,6 +194,9 @@ class FCAT_Layout {
 
 	/** Etiquetas (colección) y «En oferta» sobre la consulta principal de productos. */
 	public static function product_query( $q ) {
+		if ( ! self::for_user() ) {
+			return;
+		}
 		if ( FCAT_Settings::get( 'filter_tags' ) ) {
 			$tags = self::chosen( 'fcat_tag' );
 			if ( $tags ) {
@@ -393,10 +450,14 @@ class FCAT_Layout {
 				);
 			}
 		}
-		foreach ( array(
-			'fcat_sale'  => __( 'On sale', 'frucomedia-catalogo-moderno' ),
-			'fcat_stock' => __( 'In stock only', 'frucomedia-catalogo-moderno' ),
-		) as $k => $label ) {
+		$flags = array();
+		if ( FCAT_Settings::get( 'filter_sale' ) ) {
+			$flags['fcat_sale'] = __( 'On sale', 'frucomedia-catalogo-moderno' );
+		}
+		if ( 'yes' !== self::hide_oos() ) {
+			$flags['fcat_stock'] = __( 'In stock only', 'frucomedia-catalogo-moderno' );
+		}
+		foreach ( $flags as $k => $label ) {
 			if ( ! empty( $args[ $k ] ) ) {
 				$a = $args;
 				unset( $a[ $k ] );
@@ -419,11 +480,6 @@ class FCAT_Layout {
 		$obj  = get_queried_object();
 		$term = ( is_product_taxonomy() && $obj instanceof WP_Term ) ? $obj : null;
 		$s    = is_search() ? get_search_query( false ) : '';
-		$key  = 'fcat_scope_' . absint( get_option( 'fcat_sw_ver', 1 ) ) . '_' . md5( ( $term ? $term->taxonomy . ':' . $term->term_id : 'shop' ) . '|' . $s . '|' . get_option( 'woocommerce_hide_out_of_stock_items' ) );
-		$ids  = get_transient( $key );
-		if ( is_array( $ids ) ) {
-			return $ids;
-		}
 		$tax_query = array(
 			array(
 				'taxonomy' => 'product_visibility',
@@ -452,7 +508,7 @@ class FCAT_Layout {
 			array(
 				'post_type'           => 'product',
 				'post_status'         => 'publish',
-				'posts_per_page'      => 2000,
+				'posts_per_page'      => -1,
 				'fields'              => 'ids',
 				'no_found_rows'       => true,
 				'ignore_sticky_posts' => true,
@@ -461,9 +517,37 @@ class FCAT_Layout {
 				'tax_query'           => $tax_query, // phpcs:ignore WordPress.DB.SlowDBQuery
 			)
 		);
-		$ids = array_map( 'absint', $q->posts );
-		set_transient( $key, $ids, DAY_IN_SECONDS );
-		return $ids;
+		return array_map( 'absint', $q->posts );
+	}
+
+	/**
+	 * Valores de cada filtro que existen en el listado actual: [ taxonomía => [WP_Term] ].
+	 * En caché hasta que cambie cualquier producto; las búsquedas no se guardan (cada una es distinta).
+	 */
+	private static function scope() {
+		$obj  = get_queried_object();
+		$term = ( is_product_taxonomy() && $obj instanceof WP_Term ) ? $obj : null;
+		$taxs = self::filter_taxonomies();
+		if ( FCAT_Settings::get( 'filter_tags' ) ) {
+			$taxs[] = 'product_tag';
+		}
+		$key = '';
+		if ( ! is_search() ) {
+			$key = 'fcat_scope_' . absint( get_option( 'fcat_scope_ver', 1 ) ) . '_' . md5( ( $term ? $term->taxonomy . ':' . $term->term_id : 'shop' ) . '|' . self::hide_oos() . '|' . implode( ',', $taxs ) );
+			$c   = get_transient( $key );
+			if ( is_array( $c ) ) {
+				return $c;
+			}
+		}
+		$ids = self::scope_ids();
+		$out = array();
+		foreach ( $taxs as $tax ) {
+			$out[ $tax ] = self::scope_terms( $tax, $ids );
+		}
+		if ( $key ) {
+			set_transient( $key, $out, DAY_IN_SECONDS );
+		}
+		return $out;
 	}
 
 	/** Términos de una taxonomía presentes en el listado, en el orden de WooCommerce. */
@@ -486,7 +570,7 @@ class FCAT_Layout {
 	}
 
 	public static function render_panel() {
-		$ids   = self::scope_ids();
+		$scope = self::scope();
 		$args  = self::current_args();
 		$ctax  = (string) FCAT_Settings::get( 'swatches_attr' );
 		$stax  = (string) FCAT_Settings::get( 'size_attr' );
@@ -509,7 +593,7 @@ class FCAT_Layout {
 							}
 						}
 						$avail = array();
-						if ( 'yes' !== get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
+						if ( 'yes' !== self::hide_oos() ) {
 							$avail['fcat_stock'] = __( 'In stock only', 'frucomedia-catalogo-moderno' );
 						}
 						if ( FCAT_Settings::get( 'filter_sale' ) ) {
@@ -523,7 +607,7 @@ class FCAT_Layout {
 							echo '</fieldset>';
 						}
 						foreach ( self::filter_taxonomies() as $tax ) {
-							$terms = self::scope_terms( $tax, $ids );
+							$terms = isset( $scope[ $tax ] ) ? $scope[ $tax ] : array();
 							if ( ! $terms ) {
 								continue;
 							}
@@ -559,7 +643,7 @@ class FCAT_Layout {
 							echo '</div></fieldset>';
 						}
 						if ( FCAT_Settings::get( 'filter_tags' ) ) {
-							$terms = self::scope_terms( 'product_tag', $ids );
+							$terms = isset( $scope['product_tag'] ) ? $scope['product_tag'] : array();
 							if ( $terms ) {
 								$sel = self::chosen( 'fcat_tag' );
 								printf( '<fieldset class="fcat-fs"><legend>%s</legend><div class="fcat-opts fcat-opts--chips">', esc_html( $label ) );
@@ -588,10 +672,8 @@ class FCAT_Layout {
 	 * foto de la galería, que aparece al pasar el ratón.
 	 */
 	public static function card_image( $html, $product, $size = 'woocommerce_thumbnail', $attr = array(), $placeholder = true ) {
-		if ( ! $product instanceof WC_Product || $product->is_type( 'variation' ) || 'woocommerce_thumbnail' !== $size || ! self::is_active() ) {
-			return $html;
-		}
-		if ( doing_action( 'wp_head' ) || doing_action( 'wp_footer' ) ) {
+		$sizes = array( 'woocommerce_thumbnail', 'shop_catalog', apply_filters( 'single_product_archive_thumbnail_size', 'woocommerce_thumbnail' ) );
+		if ( ! $product instanceof WC_Product || $product->is_type( 'variation' ) || ! is_string( $size ) || ! in_array( $size, $sizes, true ) || ! self::is_active() ) {
 			return $html;
 		}
 		$main_id = (int) $product->get_image_id();
@@ -606,7 +688,7 @@ class FCAT_Layout {
 			$tile = FCAT_Tiles::get( $main_id );
 			if ( $tile && 'tile' === $tile['type'] ) {
 				$tone = FCAT_Tiles::tone_for( $setting, $pos, ! empty( $tile['light'] ) );
-				$html = FCAT_Tiles::img_html( $tile, $main_id, $tone, 'attachment-woocommerce_thumbnail size-woocommerce_thumbnail fcat-tile', $pos < 4 );
+				$html = FCAT_Tiles::img_html( $tile, $main_id, $tone, 'attachment-woocommerce_thumbnail size-woocommerce_thumbnail fcat-tile', $pos < 4, false, $product->get_name() );
 			}
 		}
 		$gallery = $product->get_gallery_image_ids();

@@ -11,9 +11,10 @@ body.fcat-layout.fcat-title .title_outer.with_image .title .title_subtitle_holde
 
 /* Ancho completo: sin columna lateral ni márgenes. */
 body.fcat-layout .content .container_inner.default_template_holder{width:100%!important;max-width:none!important;padding:0!important}
-body.fcat-layout .content .woocommerce_with_sidebar>.column1{display:none!important}
-body.fcat-layout .content .woocommerce_with_sidebar>.column2{width:100%!important;float:none!important;margin:0!important}
-body.fcat-layout .content .woocommerce_with_sidebar>.column2>.column_inner{padding:0!important}
+/* La columna con la barra lateral (a la izquierda o a la derecha) se oculta y la de los productos ocupa todo. */
+body.fcat-layout .content .woocommerce_with_sidebar>[class*="column"]{width:100%!important;float:none!important;margin:0!important}
+body.fcat-layout .content .woocommerce_with_sidebar>[class*="column"]>.column_inner{padding:0!important}
+body.fcat-layout .content .woocommerce_with_sidebar>[class*="column"]:has(aside.sidebar){display:none!important}
 body.fcat-layout .woocommerce-result-count,body.fcat-layout form.woocommerce-ordering,body.fcat-layout .woof_products_top_panel,body.fcat-layout .woof_products_top_panel_content{display:none!important}
 
 /* El tema recorta el contenido con overflow:hidden, que impide que la barra se quede fija: «clip» recorta igual sin romperla. */
@@ -64,11 +65,13 @@ body.fcat-layout ul.products::before,body.fcat-layout ul.products::after{display
 body.fcat-layout ul.products li.product{float:none!important;width:auto!important;margin:0!important;padding:0!important;clear:none!important;background:#fff;display:flex;flex-direction:column;text-align:left}
 body.fcat-layout ul.products li.product .top-product-section{position:relative;margin:0;padding:0}
 body.fcat-layout ul.products li.product .top-product-section>a.product-category{display:block}
-body.fcat-layout ul.products li.product .image-wrapper{position:relative;display:block!important;aspect-ratio:4/5;overflow:hidden;background:var(--fcat-tone,#fff);margin:0!important}
+body.fcat-layout ul.products li.product .image-wrapper{position:relative;display:block!important;aspect-ratio:4/5;overflow:hidden;background:#fff;margin:0!important}
 body.fcat-layout ul.products li.product .image-wrapper img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;margin:0!important;transition:opacity .35s ease}
 body.fcat-layout ul.products li.product .image-wrapper img.fcat-tile{object-fit:contain}
 body.fcat-layout ul.products li.product .image-wrapper img.fcat-alt{opacity:0}
 @media (hover:hover){body.fcat-layout ul.products li.product:hover .image-wrapper img.fcat-alt{opacity:1}}
+/* Al pasar por un color manda la foto de ese color. */
+body.fcat-layout ul.products li.product:has(.fcat-swatch.is-active) .image-wrapper img.fcat-alt{opacity:0!important}
 body.fcat-layout ul.products li.product .image-wrapper::after,body.fcat-layout ul.products li.product .image-wrapper::before{display:none!important}
 body.fcat-layout ul.products li.product .add-to-cart-button-outer{display:none!important}
 body.fcat-layout ul.products li.product .onsale,body.fcat-layout ul.products li.product .out-of-stock-button,body.fcat-layout ul.products li.product .qode_product_label{position:absolute!important;top:12px!important;left:12px!important;right:auto!important;z-index:2;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:5px 8px!important;border-radius:2px!important;background:var(--fcat-ink)!important;color:#fff!important;font-size:11px!important;line-height:1.2!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase}
