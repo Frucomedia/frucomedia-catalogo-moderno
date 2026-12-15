@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.3.3
+- Añadir rápido también en productos que solo varían por talla (sin color), como los calcetines: el + muestra las tallas y añade la elegida al carrito.
+- Al actualizar el plugin se rehace la caché de colores y tallas, para que los cambios se vean sin tener que guardar los ajustes.
+
 ## 1.3.2
 - Ficha de producto: la franja de título de Bridge se quita del HTML de la ficha (Bridge no hacía caso del ajuste por página en las fichas), así que solo queda el H1 del nombre del producto.
 

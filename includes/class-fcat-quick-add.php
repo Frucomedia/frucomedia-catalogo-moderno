@@ -2,7 +2,7 @@
 /**
  * Frucomedia Catálogo Moderno · Añadir rápido desde el listado (tipo Shopify / Nude Project).
  *
- * En los productos variables con atributo de color y de talla, al pasar el ratón por la tarjeta aparecen las
+ * En los productos variables con atributo de color y de talla (o solo de talla), al pasar el ratón por la tarjeta aparecen las
  * tallas encima de la foto; al pulsar una se añade al carrito la variación de ese color y esa talla, sin
  * entrar en la ficha. El color es el del cuadrito por el que se ha pasado (o el primero disponible).
  * En pantallas táctiles se abre con un botón «+» sobre la foto.
@@ -73,7 +73,7 @@ class FCAT_Quick_Add {
 			return array();
 		}
 		list( $ctax, $stax ) = self::taxonomies();
-		if ( ! $ctax || ! $stax ) {
+		if ( ! $stax ) {
 			return array();
 		}
 		$key    = self::key( $product->get_id() );
@@ -83,8 +83,11 @@ class FCAT_Quick_Add {
 		}
 
 		$vattrs_all = $product->get_variation_attributes();
-		// Solo productos que varían exactamente por color y talla (con un tercer atributo no se sabría qué variación añadir).
-		if ( 2 !== count( $vattrs_all ) || empty( $vattrs_all[ $ctax ] ) || empty( $vattrs_all[ $stax ] ) ) {
+		// Productos que varían exactamente por color y talla, o solo por talla (con otro atributo más no se sabría
+		// qué variación añadir). Sin color, todas las tallas van en un solo grupo («_») y el panel no nombra color.
+		$by_color = $ctax && 2 === count( $vattrs_all ) && ! empty( $vattrs_all[ $ctax ] ) && ! empty( $vattrs_all[ $stax ] );
+		$by_size  = 1 === count( $vattrs_all ) && ! empty( $vattrs_all[ $stax ] );
+		if ( ! $by_color && ! $by_size ) {
 			set_transient( $key, array(), FCAT_Swatches::CACHE_TTL );
 			return array();
 		}
@@ -94,8 +97,12 @@ class FCAT_Quick_Add {
 			$sizes[ $t->slug ] = $t->name;
 		}
 		$colors = array();
-		foreach ( wc_get_product_terms( $product->get_id(), $ctax, array( 'fields' => 'all' ) ) as $t ) {
-			$colors[ $t->slug ] = $t->name;
+		if ( $by_color ) {
+			foreach ( wc_get_product_terms( $product->get_id(), $ctax, array( 'fields' => 'all' ) ) as $t ) {
+				$colors[ $t->slug ] = $t->name;
+			}
+		} else {
+			$colors['_'] = '';
 		}
 
 		$children = $product->get_children();
@@ -111,7 +118,7 @@ class FCAT_Quick_Add {
 				continue;
 			}
 			$a = $v->get_variation_attributes( true );
-			$c = isset( $a[ $ckey ] ) ? (string) $a[ $ckey ] : '';
+			$c = $by_color ? ( isset( $a[ $ckey ] ) ? (string) $a[ $ckey ] : '' ) : '_';
 			$s = isset( $a[ $skey ] ) ? (string) $a[ $skey ] : '';
 			// Variaciones «cualquier color / cualquier talla»: no se pueden añadir sin elegir; se ignoran.
 			if ( '' === $c || '' === $s || ! isset( $colors[ $c ] ) || ! isset( $sizes[ $s ] ) ) {
@@ -141,7 +148,7 @@ class FCAT_Quick_Add {
 		// Color inicial: el predeterminado del producto si tiene stock; si no, el primero con alguna talla disponible.
 		$default  = '';
 		$defaults = $product->get_default_attributes();
-		if ( ! empty( $defaults[ $ctax ] ) && isset( $out[ $defaults[ $ctax ] ] ) ) {
+		if ( $by_color && ! empty( $defaults[ $ctax ] ) && isset( $out[ $defaults[ $ctax ] ] ) ) {
 			$default = $defaults[ $ctax ];
 		}
 		if ( '' === $default || ! self::has_stock( $out[ $default ] ) ) {
