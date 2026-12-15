@@ -158,7 +158,11 @@
 		if (tg) {
 			e.preventDefault();
 			var qa = tg.closest('.fcat-qa');
-			setup(cardOf(qa));
+			var card = cardOf(qa);
+			setup(card);
+			// Tallas del color elegido en la tarjeta (en móvil, el color se elige con un toque).
+			var act = card && card.querySelector('.fcat-swatch.is-active[data-slug]');
+			if (act) { render(qa, act.getAttribute('data-slug')); }
 			toggle(qa, !qa.classList.contains('is-open'));
 			return;
 		}

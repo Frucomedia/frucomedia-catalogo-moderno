@@ -2,6 +2,7 @@
 
 ## 1.2.2
 - Móvil: al tocar un color en la tienda o en una categoría cambia la foto del producto a ese color. Un segundo toque en el mismo color abre la ficha con ese color elegido.
+- Añadir rápido (+) muestra siempre las tallas del color elegido en la tarjeta, también en móvil: color y talla añaden esa variación al carrito sin salir del listado.
 - Si una visita llega justo mientras WordPress actualiza el plugin (con la carpeta a medio copiar), el plugin se salta esa petición en lugar de dar un error fatal.
 
 ## 1.2.1
