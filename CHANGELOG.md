@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.4.3
+- Mega menú en formato editorial cuando un elemento tiene de 1 a 3 fotos (por ejemplo El Proyecto): los subelementos en grande a la izquierda y las fotos, todas del mismo tamaño (4:5), a la derecha.
+- Las fotos pueden llevar un segundo texto debajo (el campo "Segundo texto" del elemento del menú).
+
 ## 1.4.2
 - Mega menú: en el móvil ya no cambia el menú del tema (vuelve a ser la lista de texto de siempre). Se puede activar con la casilla "También en el menú móvil".
 

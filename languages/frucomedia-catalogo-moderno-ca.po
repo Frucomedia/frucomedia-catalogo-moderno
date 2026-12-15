@@ -391,8 +391,8 @@ msgid "Highlighted button"
 msgstr "Botó destacat"
 
 #: includes/class-fcat-megamenu.php
-msgid "Second text of the button (optional):"
-msgstr "Segon text del botó (opcional):"
+msgid "Second text, under the photo or in the button (optional):"
+msgstr "Segon text, sota la foto o al botó (opcional):"
 
 #: includes/class-fcat-megamenu.php
 msgid "Mega menu photo"

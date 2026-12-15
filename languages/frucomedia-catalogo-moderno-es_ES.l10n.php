@@ -96,11 +96,11 @@ return array(
 		'Automatic (photo if it has one, otherwise text)' => 'Automático (foto si tiene, si no texto)',
 		'Text link' => 'Enlace de texto',
 		'Highlighted button' => 'Botón destacado',
-		'Second text of the button (optional):' => 'Segundo texto del botón (opcional):',
 		'Mega menu photo' => 'Foto del mega menú',
 		'More from the collection' => 'Más de la colección',
 		'Full photo' => 'Foto a sangre',
 		'Set it up in Appearance → Menus: tick "Open as a mega menu" in a main item and choose a photo, or "Highlighted button", in its sub-items. By default the mobile menu of the theme is not changed.' => 'Se configura en Apariencia → Menús: marca "Abrir como mega menú" en un elemento principal y elige una foto, o "Botón destacado", en sus subelementos. Por defecto, el menú móvil del tema no cambia.',
 		'Also in the mobile menu (photos sliding sideways and the highlighted button)' => 'También en el menú móvil (fotos que se deslizan en horizontal y el botón destacado)',
+		'Second text, under the photo or in the button (optional):' => 'Segundo texto, debajo de la foto o en el botón (opcional):',
 	),
 );
