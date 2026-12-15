@@ -7,6 +7,7 @@
   - Descripción del producto en los datos estructurados sin saltos de línea sueltos, y estado "nuevo" en la oferta.
   - Open Graph de producto para Facebook e Instagram: og:type product, precio, moneda, disponibilidad, estado y marca.
   - Google Merchant Center: fecha de disponibilidad para los productos en reserva (hoy + los días de fabricación del ajuste, 15 por defecto), que Google exige, y "sin identificador" para las prendas sin GTIN ni MPN.
+- **Mega menú** (opción nueva, con vista previa solo para gestores): un elemento principal del menú se abre como un panel a todo el ancho con fotos de las categorías, enlaces de texto y un botón destacado. Se configura en Apariencia → Menús (casilla "Abrir como mega menú", y foto, tipo y texto del botón en cada subelemento). En el menú móvil, las fotos se deslizan en horizontal y el botón destacado va al final. El menú del tema se mantiene en el HTML, así que los buscadores siguen leyendo los mismos enlaces.
 - La versión guardada del plugin se carga con las opciones de WordPress (una consulta menos en cada página).
 
 ## 1.3.3

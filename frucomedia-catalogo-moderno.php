@@ -112,6 +112,7 @@ add_action(
 			'includes/class-fcat-layout.php',
 			'includes/class-fcat-product.php',
 			'includes/class-fcat-seo.php',
+			'includes/class-fcat-megamenu.php',
 		);
 		if ( ! fcat_files_ready( $classes ) ) {
 			return;
@@ -126,6 +127,7 @@ add_action(
 		FCAT_Layout::init();
 		FCAT_Product::init();
 		FCAT_SEO::init();
+		FCAT_Megamenu::init();
 		// Tras actualizar el plugin, los datos guardados en caché (colores, tallas) se rehacen con el código nuevo.
 		if ( get_option( 'fcat_version' ) !== FCAT_VERSION ) {
 			FCAT_Swatches::flush_all();

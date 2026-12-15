@@ -298,3 +298,70 @@ msgstr ""
 #: includes/class-fcat-settings.php
 msgid "Days until products on backorder are available:"
 msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Mega menu"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Full-width panel with photos:"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid ""
+"Set it up in Appearance → Menus: tick \"Open as a mega menu\" in a main item"
+" and choose a photo, or \"Highlighted button\", in its sub-items. On mobile,"
+" the photos slide sideways inside the menu."
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Open as a mega menu (full width, with the photos of the sub-items)"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Choose photo"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Remove"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Photo:"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Garment on white background (shown on the background colour)"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Show as:"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Automatic (photo if it has one, otherwise text)"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Text link"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Highlighted button"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Second text of the button (optional):"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Mega menu photo"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "More from the collection"
+msgstr ""
+
+#: includes/class-fcat-megamenu.php
+msgid "Full photo"
+msgstr ""

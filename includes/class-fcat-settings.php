@@ -31,6 +31,7 @@ class FCAT_Settings {
 			'filter_sale'      => 1,
 			'tiles'            => 0,
 			'product_head'     => 0,
+			'megamenu'         => 'off',
 			'seo'              => 0,
 			'seo_brand'        => '',
 			'seo_backorder_days' => 15,
@@ -118,6 +119,8 @@ class FCAT_Settings {
 		foreach ( array( 'filters', 'filter_tags', 'filter_sale', 'tiles', 'product_head', 'seo' ) as $b ) {
 			$out[ $b ] = empty( $input[ $b ] ) ? 0 : 1;
 		}
+		$mm              = isset( $input['megamenu'] ) ? (string) $input['megamenu'] : 'off';
+		$out['megamenu'] = in_array( $mm, array( 'off', 'admins', 'all' ), true ) ? $mm : 'off';
 		$layout        = isset( $input['layout'] ) ? (string) $input['layout'] : 'off';
 		$out['layout'] = in_array( $layout, array( 'off', 'admins', 'all' ), true ) ? $layout : 'off';
 		$out['title_h'] = isset( $input['title_h'] ) ? max( 0, min( 600, absint( $input['title_h'] ) ) ) : 0;
@@ -240,6 +243,18 @@ class FCAT_Settings {
 						<th scope="row"><?php esc_html_e( 'Product page', 'frucomedia-catalogo-moderno' ); ?></th>
 						<td>
 							<?php self::checkbox( 'product_head', __( 'Product name as the only title, with the breadcrumbs inside the product', 'frucomedia-catalogo-moderno' ), __( 'Removes the theme title band ("Shop") from product pages, so the page has a single H1 with the product name, and shows the breadcrumbs above the product. Works with the Bridge theme.', 'frucomedia-catalogo-moderno' ) ); ?>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Mega menu', 'frucomedia-catalogo-moderno' ); ?></th>
+						<td>
+							<label for="fcat-mm"><?php esc_html_e( 'Full-width panel with photos:', 'frucomedia-catalogo-moderno' ); ?></label>
+							<select id="fcat-mm" name="<?php echo esc_attr( $o ); ?>[megamenu]">
+								<option value="off" <?php selected( self::get( 'megamenu' ), 'off' ); ?>><?php esc_html_e( 'Off', 'frucomedia-catalogo-moderno' ); ?></option>
+								<option value="admins" <?php selected( self::get( 'megamenu' ), 'admins' ); ?>><?php esc_html_e( 'Preview: shop managers only', 'frucomedia-catalogo-moderno' ); ?></option>
+								<option value="all" <?php selected( self::get( 'megamenu' ), 'all' ); ?>><?php esc_html_e( 'On for everyone', 'frucomedia-catalogo-moderno' ); ?></option>
+							</select>
+							<p class="description"><?php esc_html_e( 'Set it up in Appearance → Menus: tick "Open as a mega menu" in a main item and choose a photo, or "Highlighted button", in its sub-items. On mobile, the photos slide sideways inside the menu.', 'frucomedia-catalogo-moderno' ); ?></p>
 						</td>
 					</tr>
 					<tr>
