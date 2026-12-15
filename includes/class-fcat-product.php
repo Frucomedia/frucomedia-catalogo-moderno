@@ -2,9 +2,9 @@
 /**
  * Ficha de producto: un solo H1 (el nombre del producto) y las migas de pan dentro de la ficha.
  *
- * El tema Bridge pinta en las fichas la franja de título de la página de la tienda («Tienda»), con otro H1.
- * Con la opción activada se le dice al tema que no muestre esa franja (su ajuste «qode_show-page-title»)
- * solo en las fichas, y se ponen las migas de WooCommerce encima del producto.
+ * El tema Bridge pinta en las fichas la franja de título de la página de la tienda («Tienda»), con otro H1,
+ * y no tiene ajuste para quitarla solo ahí. Con la opción activada, en las fichas se quita del HTML el bloque
+ * de esa franja (<div class="title_outer">…</div>) y se ponen las migas de WooCommerce encima del producto.
  *
  * @package Frucomedia_Catalogo_Moderno
  */
@@ -17,7 +17,7 @@ class FCAT_Product {
 		if ( ! FCAT_Settings::get( 'product_head' ) ) {
 			return;
 		}
-		add_filter( 'get_post_metadata', array( __CLASS__, 'hide_theme_title' ), 10, 4 );
+		add_action( 'template_redirect', array( __CLASS__, 'start_buffer' ), 1 );
 		add_action( 'woocommerce_before_single_product', array( __CLASS__, 'breadcrumbs' ), 5 );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ), 20 );
@@ -27,12 +27,38 @@ class FCAT_Product {
 		return ! is_admin() && did_action( 'wp' ) && function_exists( 'is_product' ) && is_product();
 	}
 
-	/** Bridge lee «qode_show-page-title» (de la ficha o de la página de la tienda): en las fichas, «no». */
-	public static function hide_theme_title( $value, $object_id, $meta_key, $single ) {
-		if ( 'qode_show-page-title' !== $meta_key || ! self::on_product() ) {
-			return $value;
+	public static function start_buffer() {
+		if ( self::on_product() ) {
+			ob_start( array( __CLASS__, 'remove_theme_title' ) );
 		}
-		return $single ? 'no' : array( 'no' );
+	}
+
+	/**
+	 * Quita el primer <div class="title_outer…">…</div> del HTML (cuenta los <div> abiertos y cerrados para
+	 * encontrar su final). Si algo no cuadra, devuelve la página tal cual.
+	 *
+	 * @param string $html HTML de la página.
+	 */
+	public static function remove_theme_title( $html ) {
+		if ( ! is_string( $html ) || '' === $html ) {
+			return $html;
+		}
+		if ( ! preg_match( '/<div\s+class="title_outer[\s"]/', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+			return $html;
+		}
+		$start = $m[0][1];
+		if ( ! preg_match_all( '/<div\b|<\/div\s*>/i', $html, $tags, PREG_OFFSET_CAPTURE, $start ) ) {
+			return $html;
+		}
+		$depth = 0;
+		foreach ( $tags[0] as $tag ) {
+			$depth += ( 0 === stripos( $tag[0], '<div' ) ) ? 1 : -1;
+			if ( 0 === $depth ) {
+				$end = $tag[1] + strlen( $tag[0] );
+				return substr( $html, 0, $start ) . substr( $html, $end );
+			}
+		}
+		return $html;
 	}
 
 	public static function breadcrumbs() {
