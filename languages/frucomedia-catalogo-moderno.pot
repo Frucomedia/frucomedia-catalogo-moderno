@@ -308,13 +308,6 @@ msgid "Full-width panel with photos:"
 msgstr ""
 
 #: includes/class-fcat-megamenu.php
-msgid ""
-"Set it up in Appearance → Menus: tick \"Open as a mega menu\" in a main item"
-" and choose a photo, or \"Highlighted button\", in its sub-items. On mobile,"
-" the photos slide sideways inside the menu."
-msgstr ""
-
-#: includes/class-fcat-megamenu.php
 msgid "Open as a mega menu (full width, with the photos of the sub-items)"
 msgstr ""
 
@@ -364,4 +357,16 @@ msgstr ""
 
 #: includes/class-fcat-megamenu.php
 msgid "Full photo"
+msgstr ""
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Set it up in Appearance → Menus: tick \"Open as a mega menu\" in a main item"
+" and choose a photo, or \"Highlighted button\", in its sub-items. By default"
+" the mobile menu of the theme is not changed."
+msgstr ""
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Also in the mobile menu (photos sliding sideways and the highlighted button)"
 msgstr ""

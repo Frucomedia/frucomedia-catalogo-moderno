@@ -297,29 +297,32 @@ class FCAT_Megamenu {
 			}
 			echo '</div></div>';
 
-			// Menú móvil: fila de fotos y botón (los enlaces de texto ya están en el menú del tema).
-			printf( '<div class="fcat-mmm" data-fcat-mmm="%d">', (int) $parent->ID );
-			if ( $cards ) {
-				echo '<div class="fcat-mmm__cards">';
-				foreach ( $cards as $i => $card ) {
-					echo self::card( $card[0], $card[1], $i, 'fcat-mmm__card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en card().
+			// Menú móvil (opcional): fila de fotos y botón; si no, el menú móvil del tema queda tal cual.
+			if ( FCAT_Settings::get( 'megamenu_mobile' ) ) {
+				// Menú móvil: fila de fotos y botón (los enlaces de texto ya están en el menú del tema).
+				printf( '<div class="fcat-mmm" data-fcat-mmm="%d">', (int) $parent->ID );
+				if ( $cards ) {
+					echo '<div class="fcat-mmm__cards">';
+					foreach ( $cards as $i => $card ) {
+						echo self::card( $card[0], $card[1], $i, 'fcat-mmm__card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en card().
+					}
+					echo '</div>';
+				}
+				foreach ( $buttons as $item ) {
+					echo self::button( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en button().
 				}
 				echo '</div>';
-			}
-			foreach ( $buttons as $item ) {
-				echo self::button( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en button().
-			}
-			echo '</div>';
 
-			// Subelementos que el menú móvil del tema ya no debe repetir (fotos y botones).
-			$hide = array();
-			foreach ( $cards as $card ) {
-				$hide[] = (int) $card[0]->ID;
+				// Subelementos que el menú móvil del tema ya no debe repetir (fotos y botones).
+				$hide = array();
+				foreach ( $cards as $card ) {
+					$hide[] = (int) $card[0]->ID;
+				}
+				foreach ( $buttons as $item ) {
+					$hide[] = (int) $item->ID;
+				}
+				printf( '<span data-fcat-mm-hide="%1$d" data-ids="%2$s"></span>', (int) $parent->ID, esc_attr( implode( ',', $hide ) ) );
 			}
-			foreach ( $buttons as $item ) {
-				$hide[] = (int) $item->ID;
-			}
-			printf( '<span data-fcat-mm-hide="%1$d" data-ids="%2$s"></span>', (int) $parent->ID, esc_attr( implode( ',', $hide ) ) );
 		}
 		echo '</div>';
 	}

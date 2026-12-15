@@ -354,16 +354,6 @@ msgid "Full-width panel with photos:"
 msgstr "Panell a tota l'amplada amb fotos:"
 
 #: includes/class-fcat-megamenu.php
-msgid ""
-"Set it up in Appearance → Menus: tick \"Open as a mega menu\" in a main item"
-" and choose a photo, or \"Highlighted button\", in its sub-items. On mobile,"
-" the photos slide sideways inside the menu."
-msgstr ""
-"Es configura a Aparença → Menús: marca \"Obrir com a mega menú\" en un "
-"element principal i tria una foto, o \"Botó destacat\", als seus "
-"subelements. Al mòbil, les fotos llisquen en horitzontal dins del menú."
-
-#: includes/class-fcat-megamenu.php
 msgid "Open as a mega menu (full width, with the photos of the sub-items)"
 msgstr ""
 "Obrir com a mega menú (a tota l'amplada, amb les fotos dels subelements)"
@@ -415,3 +405,19 @@ msgstr "Més de la col·lecció"
 #: includes/class-fcat-megamenu.php
 msgid "Full photo"
 msgstr "Foto a sang"
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Set it up in Appearance → Menus: tick \"Open as a mega menu\" in a main item"
+" and choose a photo, or \"Highlighted button\", in its sub-items. By default"
+" the mobile menu of the theme is not changed."
+msgstr ""
+"Es configura a Aparença → Menús: marca \"Obrir com a mega menú\" en un "
+"element principal i tria una foto, o \"Botó destacat\", als seus "
+"subelements. Per defecte, el menú mòbil del tema no canvia."
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Also in the mobile menu (photos sliding sideways and the highlighted button)"
+msgstr ""
+"També al menú mòbil (fotos que llisquen en horitzontal i el botó destacat)"

@@ -32,6 +32,7 @@ class FCAT_Settings {
 			'tiles'            => 0,
 			'product_head'     => 0,
 			'megamenu'         => 'off',
+			'megamenu_mobile'  => 0,
 			'seo'              => 0,
 			'seo_brand'        => '',
 			'seo_backorder_days' => 15,
@@ -116,7 +117,7 @@ class FCAT_Settings {
 		$out['swatches_align'] = ( isset( $input['swatches_align'] ) && 'center' === $input['swatches_align'] ) ? 'center' : 'left';
 		$size                  = isset( $input['size_attr'] ) ? (string) wp_unslash( $input['size_attr'] ) : '';
 		$out['size_attr']      = array_key_exists( $size, self::attribute_taxonomies() ) ? $size : '';
-		foreach ( array( 'filters', 'filter_tags', 'filter_sale', 'tiles', 'product_head', 'seo' ) as $b ) {
+		foreach ( array( 'filters', 'filter_tags', 'filter_sale', 'tiles', 'product_head', 'seo', 'megamenu_mobile' ) as $b ) {
 			$out[ $b ] = empty( $input[ $b ] ) ? 0 : 1;
 		}
 		$mm              = isset( $input['megamenu'] ) ? (string) $input['megamenu'] : 'off';
@@ -254,7 +255,8 @@ class FCAT_Settings {
 								<option value="admins" <?php selected( self::get( 'megamenu' ), 'admins' ); ?>><?php esc_html_e( 'Preview: shop managers only', 'frucomedia-catalogo-moderno' ); ?></option>
 								<option value="all" <?php selected( self::get( 'megamenu' ), 'all' ); ?>><?php esc_html_e( 'On for everyone', 'frucomedia-catalogo-moderno' ); ?></option>
 							</select>
-							<p class="description"><?php esc_html_e( 'Set it up in Appearance → Menus: tick "Open as a mega menu" in a main item and choose a photo, or "Highlighted button", in its sub-items. On mobile, the photos slide sideways inside the menu.', 'frucomedia-catalogo-moderno' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Set it up in Appearance → Menus: tick "Open as a mega menu" in a main item and choose a photo, or "Highlighted button", in its sub-items. By default the mobile menu of the theme is not changed.', 'frucomedia-catalogo-moderno' ); ?></p>
+							<p style="margin-top:10px"><?php self::checkbox( 'megamenu_mobile', __( 'Also in the mobile menu (photos sliding sideways and the highlighted button)', 'frucomedia-catalogo-moderno' ) ); ?></p>
 						</td>
 					</tr>
 					<tr>

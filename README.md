@@ -75,4 +75,4 @@ Para que Merchant Center reciba los cambios, el producto tiene que volver a sinc
    - **Mostrar como**: automático (foto si tiene, si no texto), enlace de texto o botón destacado.
    - **Segundo texto del botón**: opcional, por ejemplo "Ver rebajas".
 
-En ordenador, el panel sustituye al desplegable del tema. En el móvil, las fotos van en una fila que se desliza en horizontal dentro del menú, y el botón destacado va al final; los enlaces de texto son los del menú del tema.
+En ordenador, el panel sustituye al desplegable del tema. En el móvil, por defecto se mantiene el menú del tema. Con la casilla "También en el menú móvil", las fotos van en una fila que se desliza en horizontal y el botón destacado va al final.
