@@ -400,9 +400,10 @@ class FCAT_Megamenu {
 		. '.fcat-mm__btn-n{font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none}'
 		// Formato editorial (pocas fotos).
 		. '.fcat-mm--ed .fcat-mm__in{grid-template-columns:minmax(0,1fr) auto}'
-		. '.fcat-mm--ed .fcat-mm__cards{grid-template-columns:repeat(var(--fcat-mm-n,2),240px);gap:24px}'
-		. '.fcat-mm .fcat-mm__side--ed{border-left:0;padding-left:0;max-width:520px}'
-		. '.fcat-mm .fcat-mm__links--big a{padding:16px 0!important;font-size:26px!important;line-height:1.2!important;font-weight:600!important;letter-spacing:-.01em!important}'
+		// Las fotos miden lo mismo que en un panel de 5 fotos (columna de 250 px, separación de 48 y 16 px), así todos los paneles tienen la misma altura.
+		. 'li.fcat-mm-on>.fcat-mm{container-type:inline-size}'
+		. '.fcat-mm--ed .fcat-mm__cards{grid-template-columns:repeat(var(--fcat-mm-n,2),240px);grid-template-columns:repeat(var(--fcat-mm-n,2),calc((100cqw - 442px) / 5));gap:16px}'
+		. '.fcat-mm .fcat-mm__side--ed{border-left:0;padding-left:0;max-width:360px}'
 		. '.fcat-mm__card__note{display:block;margin-top:6px;font-family:Raleway,sans-serif;font-size:14px;line-height:1.35;font-weight:500;letter-spacing:0;text-transform:none;color:#555b61}'
 		. '.fcat-mm-ov{position:fixed;left:0;right:0;bottom:0;top:var(--fcat-mm-top,90px);z-index:1090;background:rgba(29,33,37,.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}'
 		. 'li.fcat-mm-on.fcat-mm-open>.fcat-mm-ov{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}'
