@@ -85,6 +85,18 @@ body.fcat-layout ul.products li.product .fcat-swatches{justify-content:flex-star
 body.fcat-layout ul.products li.product>:last-child{margin-bottom:22px}
 body.fcat-layout ul.products li.product .fcat-qa{margin-bottom:0}
 
+/* Marcado estándar de WooCommerce (Elementor Pro, Hello, Storefront…): mismas líneas finas y márgenes interiores que con el tema. */
+body.fcat-layout ul.products.elementor-grid{gap:1px!important;margin:0!important}
+body.fcat-layout ul.products li.product:has(>a.woocommerce-LoopProduct-link){padding-bottom:var(--fcat-card-pb,22px)!important}
+body.fcat-layout ul.products li.product>a.woocommerce-LoopProduct-link{display:block;margin:0!important;text-decoration:none}
+body.fcat-layout ul.products li.product>a.woocommerce-LoopProduct-link img{display:block;width:100%!important;margin:0!important}
+body.fcat-layout ul.products li.product>a.woocommerce-LoopProduct-link .woocommerce-loop-product__title{margin:0!important;padding:14px var(--fcat-card-x,18px) 0!important;line-height:1.45!important}
+body.fcat-layout ul.products li.product>a.woocommerce-LoopProduct-link .price{display:block;margin:0!important;padding:6px var(--fcat-card-x,18px) 0!important;line-height:1.4!important}
+@media (max-width:767px){
+	body.fcat-layout{--fcat-card-x:12px;--fcat-card-pb:18px}
+	body.fcat-layout ul.products li.product>a.woocommerce-LoopProduct-link .woocommerce-loop-product__title{padding-top:10px!important}
+}
+
 /* Paginación. */
 body.fcat-layout nav.woocommerce-pagination{padding:36px var(--fcat-pad) 56px;margin:0!important;text-align:center}
 
@@ -94,6 +106,8 @@ body.fcat-layout nav.woocommerce-pagination{padding:36px var(--fcat-pad) 56px;ma
 body.admin-bar .fcat-filters{top:32px}
 @media (max-width:782px){body.admin-bar .fcat-filters{top:46px}}
 .fcat-filters__shade{all:unset;position:absolute;inset:0;background:rgba(29,33,37,.45);cursor:pointer}
+/* Los estilos globales de botón de algunos temas y de Elementor pintaban el fondo de un color opaco. */
+.fcat-filters button.fcat-filters__shade{background:rgba(29,33,37,.45)!important;border:0!important;box-shadow:none!important}
 .fcat-filters__panel{position:absolute;top:0;left:0;bottom:0;width:420px;max-width:100%;display:flex;flex-direction:column;background:#fff;box-shadow:8px 0 40px rgba(0,0,0,.12);transform:translateX(-100%);transition:transform .25s ease}
 .fcat-filters.is-open .fcat-filters__panel{transform:none}
 .fcat-filters__head{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 14px 32px;border-bottom:1px solid var(--fcat-line)}

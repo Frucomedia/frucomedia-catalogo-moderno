@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.2.5
+- Diseño del listado compatible con el marcado estándar de WooCommerce (Elementor Pro, Hello, Storefront): líneas finas entre productos y márgenes interiores del nombre y el precio, como con el tema de Pataliebres.
+- Panel de filtros: el fondo oscuro semitransparente ya no lo tapan los estilos globales de botón de Elementor o del tema.
+
 ## 1.2.4
 - Móvil: «Añadir rápido» (+) muestra y añade de verdad las tallas del color elegido. En la 1.2.2 el navegador simulaba «salir de la tarjeta» tras el toque y volvía al color por defecto, así que se añadía al carrito el color equivocado.
 
