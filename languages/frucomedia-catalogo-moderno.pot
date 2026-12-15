@@ -98,3 +98,162 @@ msgstr ""
 #, php-format
 msgid "Quick add: choose a size of %s"
 msgstr ""
+
+msgid ""
+"A copy of each photo is made with the white background removed (shadows are "
+"kept); the original files are not changed. Photos with their own background "
+"(models, scenes) fill the whole box. Light garments always go on the last "
+"colour. In each product you can choose another colour or \"Full photo\"."
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Automatic (alternating)"
+msgstr ""
+
+msgid "Availability"
+msgstr ""
+
+#, php-format
+msgid "Background colour %d"
+msgstr ""
+
+msgid "Background colour 1"
+msgstr ""
+
+msgid "Background colour 2"
+msgstr ""
+
+msgid "Background colour 3"
+msgstr ""
+
+msgid "Background colour 4"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear all"
+msgstr ""
+
+msgid "Close filters"
+msgstr ""
+
+msgid "Collection"
+msgstr ""
+
+msgid ""
+"Colour and size always; tick other attributes below. Uses the WooCommerce "
+"filters, so it respects stock and the \"Hide out of stock items\" option."
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "Filter \"On sale\""
+msgstr ""
+
+msgid "Filter by product tags"
+msgstr ""
+
+msgid "Filters"
+msgstr ""
+
+msgid "Full photo, no background"
+msgstr ""
+
+msgid ""
+"Full-width grid with vertical photos, a bar with Filter, the categories and "
+"Sort, and the second photo of the gallery when hovering a product. The "
+"sidebar of the shop is hidden. Use the preview to check it while customers "
+"keep seeing the current shop."
+msgstr ""
+
+msgid "Height of the page title with image (px, 0 = theme default):"
+msgstr ""
+
+msgid "In stock only"
+msgstr ""
+
+msgid "More categories"
+msgstr ""
+
+msgid "New layout:"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "On for everyone"
+msgstr ""
+
+msgid "On sale"
+msgstr ""
+
+msgid ""
+"Only for photos with a white background. \"Full photo\" shows the photo "
+"filling the whole box, as it is."
+msgstr ""
+
+msgid "Other attributes:"
+msgstr ""
+
+msgid "Photo background in the shop"
+msgstr ""
+
+#, php-format
+msgid ""
+"Photos ready: %1$d of %2$d (%3$d with the white background removed, the rest"
+" are shown as they are)."
+msgstr ""
+
+msgid "Prepare all photos now"
+msgstr ""
+
+msgid "Preview: shop managers only"
+msgstr ""
+
+msgid "Product categories"
+msgstr ""
+
+#, php-format
+msgid "Remove filter: %s"
+msgstr ""
+
+msgid "See products"
+msgstr ""
+
+msgid "Shop and category layout"
+msgstr ""
+
+msgid "Show the Filter button and panel"
+msgstr ""
+
+msgid ""
+"Show the photos with a white background whole and centred, on a background "
+"colour that alternates"
+msgstr ""
+
+msgid "Sort"
+msgstr ""
+
+msgid ""
+"They are made in the background a few at a time; reload this page in a few "
+"minutes to see the progress."
+msgstr ""
+
+msgid "Title:"
+msgstr ""
+
+msgid "Vertical photos with background"
+msgstr ""
+
+msgid "You are not allowed to do this."
+msgstr ""
+
+#, php-format
+msgid "Sort %s product"
+msgid_plural "Sort %s products"
+msgstr[0] ""
+msgstr[1] ""

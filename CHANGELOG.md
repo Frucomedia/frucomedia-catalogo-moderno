@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.2.0
+- **Diseño del listado** (WooCommerce → Catálogo moderno → Diseño de la tienda y las categorías). Opciones: desactivado, vista previa solo para gestores de la tienda o activado para todos. En la tienda, las categorías, las etiquetas y las búsquedas:
+  - Rejilla a ancho completo (4 columnas en ordenador, 3 en tableta, 2 en móvil) con fotos verticales 4:5 y líneas finas entre productos. Se oculta la columna lateral del tema.
+  - Barra fija con Filtrar, las categorías principales (en móvil se deslizan, con flecha) y "Ordenar (N)" con las opciones de orden de WooCommerce.
+  - Tarjeta nueva: nombre y precio en la misma línea y los colores debajo. Al pasar el ratón sale la segunda foto de la galería.
+  - Altura del título de la página opcional (por defecto, la del tema).
+- **Filtros propios**: panel lateral en ordenador y desde abajo en móvil, con color (muestras de Variation Swatches), talla, otros atributos a elegir, etiquetas (colección) y "En oferta". Usan los filtros nativos de WooCommerce (`filter_color=a,b`), así que respetan el stock y "Ocultar productos agotados". Solo se ofrecen los valores que existen en la categoría que se está viendo. Filtros activos con botón para quitarlos.
+- **Fotos verticales con fondo de color**: de cada foto con fondo blanco se hace una copia WebP sin el fondo (las sombras se mantienen) en `uploads/fcat-fotos/`, en segundo plano. Se muestra entera y centrada sobre un color que se va alternando (4 colores editables). Las fotos con fondo propio van a sangre y las prendas claras siempre sobre blanco. En cada producto se puede fijar el color o "Foto a sangre". Los originales no se tocan. La foto de cada color al pasar por los cuadritos también usa la copia.
+- Al desinstalar se borran también las copias de las fotos y sus datos.
+
 ## 1.1.2
 - Añadir rápido: tallas en una sola línea, como texto (sin cajas), repartidas a lo ancho; subrayado al pasar el ratón y tachadas si están agotadas. Tamaños de letra protegidos frente a los estilos del tema.
 

@@ -1,0 +1,165 @@
+/* Frucomedia Catálogo Moderno · Diseño del listado (tienda y categorías).
+   Todo va bajo body.fcat-layout: con la opción apagada no se aplica nada. */
+body.fcat-layout{--fcat-ink:#1d2125;--fcat-muted:#5b6168;--fcat-line:#e7e5e1;--fcat-accent:#23969a;--fcat-pad:40px}
+
+/* Altura del título de la página, solo si se ha puesto en los ajustes (la cabecera del tema no se toca). */
+body.fcat-layout.fcat-title .title_outer.with_image .title{height:var(--fcat-title-h,auto)!important;overflow:hidden}
+body.fcat-layout.fcat-title .title_outer.with_image .title .image,body.fcat-layout.fcat-title .title_outer.with_image .title .image img{height:100%!important;width:100%!important;object-fit:cover;object-position:center bottom}
+body.fcat-layout.fcat-title .title_outer.with_image .title .title_holder{position:absolute;inset:0;display:flex;align-items:flex-end}
+body.fcat-layout.fcat-title .title_outer.with_image .title .title_holder>.container{width:100%;background:none}
+body.fcat-layout.fcat-title .title_outer.with_image .title .title_subtitle_holder{padding-top:0!important;padding-bottom:var(--fcat-title-pb,34px)}
+
+/* Ancho completo: sin columna lateral ni márgenes. */
+body.fcat-layout .content .container_inner.default_template_holder{width:100%!important;max-width:none!important;padding:0!important}
+body.fcat-layout .content .woocommerce_with_sidebar>.column1{display:none!important}
+body.fcat-layout .content .woocommerce_with_sidebar>.column2{width:100%!important;float:none!important;margin:0!important}
+body.fcat-layout .content .woocommerce_with_sidebar>.column2>.column_inner{padding:0!important}
+body.fcat-layout .woocommerce-result-count,body.fcat-layout form.woocommerce-ordering,body.fcat-layout .woof_products_top_panel,body.fcat-layout .woof_products_top_panel_content{display:none!important}
+
+/* El tema recorta el contenido con overflow:hidden, que impide que la barra se quede fija: «clip» recorta igual sin romperla. */
+body.fcat-layout .wrapper_inner{overflow:clip!important}
+
+/* Barra: Filtrar, categorías y Ordenar. */
+.fcat-bar{position:sticky;top:var(--fcat-sticky-top,0px);z-index:40;background:#fff;border-bottom:1px solid var(--fcat-line);font-family:inherit;color:var(--fcat-ink)}
+.fcat-bar__inner{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 var(--fcat-pad);box-sizing:border-box}
+.fcat-bar button{font-family:inherit}
+.fcat-bar .fcat-bar__filter{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px;background:var(--fcat-ink);color:#fff;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;flex:none}
+.fcat-bar .fcat-bar__filter:hover,.fcat-bar .fcat-bar__filter:focus{background:#000;color:#fff}
+.fcat-bar .fcat-bar__filter:focus-visible{outline:2px solid var(--fcat-accent);outline-offset:2px}
+.fcat-bar__filter svg{width:16px;height:16px;flex:none}
+.fcat-bar__num{font-weight:500;opacity:.8}
+.fcat-cats-wrap{position:relative;flex:1 1 auto;min-width:0}
+.fcat-cats{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:0 2px}
+.fcat-cats::-webkit-scrollbar{display:none}
+.fcat-cats a{flex:none;display:inline-flex;align-items:center;height:44px;font-size:13px;font-weight:500;letter-spacing:.02em;color:#4a5057;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -2px 0 transparent;transition:color .15s,box-shadow .15s}
+.fcat-cats a:hover,.fcat-cats a:focus-visible{color:var(--fcat-ink)}
+.fcat-cats a.is-active{font-weight:700;color:var(--fcat-ink);box-shadow:inset 0 -2px 0 var(--fcat-accent)}
+.fcat-cats-wrap .fcat-cats__more{all:unset;box-sizing:border-box;position:absolute;top:50%;right:-6px;transform:translateY(-50%);width:44px;height:44px;display:none;align-items:center;justify-content:flex-end;cursor:pointer;color:var(--fcat-ink);background:linear-gradient(90deg,rgba(255,255,255,0),#fff 45%)}
+.fcat-cats-wrap .fcat-cats__more span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid #d9d6d1;background:#fff}
+.fcat-cats-wrap.has-more .fcat-cats__more{display:flex}
+.fcat-cats-wrap.has-more .fcat-cats{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
+.fcat-sort{position:relative;flex:none}
+.fcat-bar .fcat-sort__btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 4px;font-size:13px;font-weight:600;color:var(--fcat-ink);cursor:pointer;white-space:nowrap}
+.fcat-bar .fcat-sort__btn:focus-visible{outline:2px solid var(--fcat-accent);outline-offset:2px}
+.fcat-sort__btn .fcat-sort__num{font-weight:500;color:var(--fcat-muted)}
+.fcat-sort__btn svg{width:12px;height:12px;transition:transform .15s}
+.fcat-sort.is-open .fcat-sort__btn svg{transform:rotate(180deg)}
+.fcat-sort__menu{position:absolute;right:0;top:calc(100% + 6px);min-width:240px;margin:0!important;padding:6px 0!important;list-style:none!important;background:#fff;border:1px solid var(--fcat-line);box-shadow:0 12px 32px rgba(0,0,0,.08);z-index:5}
+.fcat-sort__menu[hidden]{display:none}
+.fcat-sort__menu li{margin:0!important;padding:0!important;list-style:none!important}
+.fcat-sort__menu a{display:block;padding:10px 18px;font-size:13px;color:var(--fcat-ink);text-decoration:none}
+.fcat-sort__menu a:hover,.fcat-sort__menu a:focus-visible{background:#f6f5f2}
+.fcat-sort__menu a[aria-current]{font-weight:700}
+
+/* Filtros activos. */
+.fcat-active{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px var(--fcat-pad);border-bottom:1px solid var(--fcat-line)}
+.fcat-active a{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid #d9d6d1;border-radius:2px;font-size:12px;color:var(--fcat-ink);text-decoration:none}
+.fcat-active a:hover{border-color:var(--fcat-ink)}
+.fcat-active a.fcat-active__clear{border:0;text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+.fcat-active svg{width:10px;height:10px}
+
+/* Rejilla a sangre con líneas finas. */
+body.fcat-layout ul.products{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0!important;padding:0!important;background:var(--fcat-line);border-bottom:1px solid var(--fcat-line);width:auto!important}
+body.fcat-layout ul.products::before,body.fcat-layout ul.products::after{display:none!important}
+body.fcat-layout ul.products li.product{float:none!important;width:auto!important;margin:0!important;padding:0!important;clear:none!important;background:#fff;display:flex;flex-direction:column;text-align:left}
+body.fcat-layout ul.products li.product .top-product-section{position:relative;margin:0;padding:0}
+body.fcat-layout ul.products li.product .top-product-section>a.product-category{display:block}
+body.fcat-layout ul.products li.product .image-wrapper{position:relative;display:block!important;aspect-ratio:4/5;overflow:hidden;background:var(--fcat-tone,#fff);margin:0!important}
+body.fcat-layout ul.products li.product .image-wrapper img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;margin:0!important;transition:opacity .35s ease}
+body.fcat-layout ul.products li.product .image-wrapper img.fcat-tile{object-fit:contain}
+body.fcat-layout ul.products li.product .image-wrapper img.fcat-alt{opacity:0}
+@media (hover:hover){body.fcat-layout ul.products li.product:hover .image-wrapper img.fcat-alt{opacity:1}}
+body.fcat-layout ul.products li.product .image-wrapper::after,body.fcat-layout ul.products li.product .image-wrapper::before{display:none!important}
+body.fcat-layout ul.products li.product .add-to-cart-button-outer{display:none!important}
+body.fcat-layout ul.products li.product .onsale,body.fcat-layout ul.products li.product .out-of-stock-button,body.fcat-layout ul.products li.product .qode_product_label{position:absolute!important;top:12px!important;left:12px!important;right:auto!important;z-index:2;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:5px 8px!important;border-radius:2px!important;background:var(--fcat-ink)!important;color:#fff!important;font-size:11px!important;line-height:1.2!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase}
+body.fcat-layout ul.products li.product a.product-info{display:flex!important;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 18px 0!important;margin:0!important;text-align:left!important;text-decoration:none}
+body.fcat-layout ul.products li.product a.product-info h6{flex:1 1 auto;margin:0!important;padding:0!important;font-size:15px!important;line-height:1.35!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--fcat-ink)!important;text-align:left!important;text-wrap:pretty}
+body.fcat-layout ul.products li.product a.product-info .price{flex:none;display:block!important;margin:0!important;padding:0!important;font-size:15px!important;line-height:1.35!important;font-weight:500!important;color:var(--fcat-ink)!important;white-space:nowrap;text-align:right}
+body.fcat-layout ul.products li.product a.product-info .price del{display:block;font-size:12px;opacity:.6}
+body.fcat-layout ul.products li.product a.product-info .price ins{text-decoration:none}
+@media (hover:hover){body.fcat-layout ul.products li.product:hover a.product-info h6{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
+body.fcat-layout ul.products li.product .fcat-swatches{justify-content:flex-start;gap:6px;margin:0;padding:10px 18px 0;--fcat-sw-size:14px}
+body.fcat-layout ul.products li.product>:last-child{margin-bottom:22px}
+body.fcat-layout ul.products li.product .fcat-qa{margin-bottom:0}
+
+/* Paginación. */
+body.fcat-layout nav.woocommerce-pagination{padding:36px var(--fcat-pad) 56px;margin:0!important;text-align:center}
+
+/* Panel de filtros. */
+.fcat-filters{position:fixed;inset:0;z-index:100010;font-family:inherit;color:var(--fcat-ink)}
+.fcat-filters[hidden]{display:none}
+body.admin-bar .fcat-filters{top:32px}
+@media (max-width:782px){body.admin-bar .fcat-filters{top:46px}}
+.fcat-filters__shade{all:unset;position:absolute;inset:0;background:rgba(29,33,37,.45);cursor:pointer}
+.fcat-filters__panel{position:absolute;top:0;left:0;bottom:0;width:420px;max-width:100%;display:flex;flex-direction:column;background:#fff;box-shadow:8px 0 40px rgba(0,0,0,.12);transform:translateX(-100%);transition:transform .25s ease}
+.fcat-filters.is-open .fcat-filters__panel{transform:none}
+.fcat-filters__head{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 14px 32px;border-bottom:1px solid var(--fcat-line)}
+.fcat-filters__head h2{margin:0!important;font-size:14px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:.2em!important;text-transform:uppercase;color:var(--fcat-ink)!important}
+.fcat-filters button.fcat-filters__close{all:unset;box-sizing:border-box;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--fcat-ink)}
+.fcat-filters__close svg{width:18px;height:18px}
+.fcat-filters__body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:0 32px}
+.fcat-fs{margin:0;padding:22px 0;border:0;border-bottom:1px solid #efedea;min-width:0}
+.fcat-fs:last-child{border-bottom:0}
+.fcat-fs legend{float:left;width:100%;margin:0 0 14px;padding:0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fcat-ink)}
+.fcat-fs .fcat-opts,.fcat-fs .fcat-switch{clear:both}
+.fcat-opts{display:flex;flex-wrap:wrap;gap:8px}
+.fcat-opts--colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.fcat-opts--sizes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.fcat-opt{position:relative;display:inline-flex;margin:0;cursor:pointer}
+.fcat-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.fcat-opt__box{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #d9d6d1;border-radius:2px;background:#fff;font-size:13px;line-height:1.25;text-align:left;color:var(--fcat-ink);transition:border-color .15s,background .15s}
+.fcat-opts--sizes .fcat-opt__box{width:100%;min-height:44px;padding:0 4px;font-weight:600}
+.fcat-opts--sizes .fcat-opt{display:flex}
+.fcat-opt:hover .fcat-opt__box{border-color:var(--fcat-ink)}
+.fcat-opt input:checked+.fcat-opt__box{background:var(--fcat-ink);border-color:var(--fcat-ink);color:#fff}
+.fcat-opt input:focus-visible+.fcat-opt__box{outline:2px solid var(--fcat-accent);outline-offset:2px}
+.fcat-opts--colors .fcat-opt__box{justify-content:flex-start;gap:10px;min-height:36px;padding:0;border:0;background:none!important;color:var(--fcat-ink)!important}
+.fcat-opts--colors .fcat-opt input:checked+.fcat-opt__box{font-weight:700}
+.fcat-dot{flex:none;width:20px;height:20px;border-radius:2px;background:#eee center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.fcat-opts--colors .fcat-opt input:checked+.fcat-opt__box .fcat-dot{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px #fff,0 0 0 3px var(--fcat-ink)}
+.fcat-switch{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:36px;font-size:14px;cursor:pointer}
+.fcat-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.fcat-switch__ui{position:relative;flex:none;width:38px;height:22px;border-radius:11px;background:#d9d6d1;transition:background .15s}
+.fcat-switch__ui::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.fcat-switch input:checked+.fcat-switch__ui{background:var(--fcat-ink)}
+.fcat-switch input:checked+.fcat-switch__ui::after{transform:translateX(16px)}
+.fcat-switch input:focus-visible+.fcat-switch__ui{outline:2px solid var(--fcat-accent);outline-offset:2px}
+.fcat-filters__foot{display:flex;gap:12px;padding:16px 32px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--fcat-line)}
+.fcat-filters__foot a,.fcat-filters__foot button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:48px;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:center}
+.fcat-filters__foot a{flex:1;border:1px solid var(--fcat-ink);color:var(--fcat-ink)}
+.fcat-filters__foot button{flex:2;background:var(--fcat-ink);color:#fff}
+.fcat-filters__foot a:focus-visible,.fcat-filters__foot button:focus-visible{outline:2px solid var(--fcat-accent);outline-offset:2px}
+html.fcat-noscroll,html.fcat-noscroll body{overflow:hidden!important}
+/* Botones flotantes (WhatsApp, chat) fuera mientras el panel está abierto. */
+html.fcat-noscroll .ht-ctc,html.fcat-noscroll .ht_ctc_chat_greetings_box{display:none!important}
+
+/* Tabletas y móviles. */
+@media (max-width:1199px){body.fcat-layout ul.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){body.fcat-layout{--fcat-pad:24px}}
+@media (max-width:767px){
+	body.fcat-layout{--fcat-pad:16px}
+	body.fcat-layout ul.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+	.fcat-bar__inner{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"cats cats" "filter sort";gap:0;padding:0;min-height:0}
+	.fcat-cats-wrap{grid-area:cats;padding:4px 16px 0;border-bottom:1px solid var(--fcat-line)}
+	.fcat-cats-wrap .fcat-cats__more{right:6px}
+	.fcat-cats{gap:22px}
+	.fcat-bar .fcat-bar__filter{grid-area:filter;justify-content:center;height:48px;background:#fff;color:var(--fcat-ink);border-right:1px solid var(--fcat-line);border-radius:0;font-weight:700;letter-spacing:.1em}
+	.fcat-bar .fcat-bar__filter:hover,.fcat-bar .fcat-bar__filter:focus{background:#fff;color:var(--fcat-ink)}
+	.fcat-sort{grid-area:sort;display:flex}
+	.fcat-bar .fcat-sort__btn{flex:1;justify-content:center;height:48px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+	.fcat-sort__btn .fcat-sort__num{display:none}
+	.fcat-sort__menu{left:-1px;right:0;top:100%;min-width:0}
+	body.fcat-layout ul.products li.product a.product-info{display:block!important;padding:10px 12px 0!important}
+	body.fcat-layout ul.products li.product a.product-info h6{font-size:13px!important}
+	body.fcat-layout ul.products li.product a.product-info .price{text-align:left;margin-top:4px!important;font-size:13px!important}
+	body.fcat-layout ul.products li.product a.product-info .price del{display:inline;margin-right:6px}
+	body.fcat-layout ul.products li.product .fcat-swatches{padding:6px 12px 0;--fcat-sw-size:12px}
+	body.fcat-layout ul.products li.product>:last-child{margin-bottom:18px}
+	.fcat-filters__panel{top:auto;left:0;right:0;width:auto;max-height:calc(100% - 56px);border-radius:6px 6px 0 0;transform:translateY(100%)}
+	.fcat-filters__head{padding:10px 10px 10px 20px}
+	.fcat-filters__body{padding:0 20px}
+	.fcat-filters__foot{padding:14px 20px calc(14px + env(safe-area-inset-bottom))}
+	.fcat-opts--colors{grid-template-columns:repeat(3,minmax(0,1fr))}
+	.fcat-opts--colors .fcat-opt__box{font-size:12px;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.fcat-filters__panel,body.fcat-layout ul.products li.product .image-wrapper img{transition:none}}

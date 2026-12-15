@@ -17,6 +17,26 @@ Opción en **WooCommerce → Catálogo moderno** (desactivada por defecto). Deba
 
 No funciona con los bloques de WooCommerce «Product Collection» / «All Products» (no usan el listado clásico) ni con atributos propios de un solo producto (no globales).
 
+## Diseño del listado
+Opción en **WooCommerce → Catálogo moderno → Diseño de la tienda y las categorías**:
+- **Vista previa: solo gestores de la tienda**: lo ven quienes pueden gestionar WooCommerce; los clientes siguen viendo la tienda de siempre. Para revisarlo antes de activarlo.
+- **Activado para todos**.
+
+Qué cambia en la tienda, las categorías, las etiquetas y las búsquedas:
+- Rejilla a ancho completo con fotos verticales 4:5 (4/3/2 columnas) y sin la columna lateral del tema.
+- Barra fija con **Filtrar**, las categorías principales y **Ordenar (N)**. Se coloca debajo de la cabecera fija del tema.
+- Segunda foto de la galería al pasar el ratón (solo en ordenador).
+- Panel de filtros: color, talla, los atributos que marques, etiquetas de producto (con el título que pongas, p. ej. "Colección") y "En oferta". Usa los parámetros nativos de WooCommerce (`?filter_color=negro,azul-marino&query_type_color=or`), así que respeta el stock y la opción "Ocultar productos agotados". Solo salen los valores que hay en la categoría actual.
+- Pensado para el listado clásico de WooCommerce (probado con Bridge). Si el tema no usa `woocommerce_before_shop_loop` o `$product->get_image()` en el listado, la barra o las fotos no aparecerán.
+
+### Fotos verticales con fondo de color
+Con la opción activada, de cada foto con fondo blanco se hace en segundo plano (Action Scheduler) una copia WebP sin el blanco, con las sombras semitransparentes, en `wp-content/uploads/fcat-fotos/`. En el listado se ve entera y centrada sobre uno de los 4 colores de fondo:
+- Automático: se alternan los 3 primeros sin repetir al lado ni encima (4 y 2 columnas). Las prendas claras (camisetas blancas) van sobre el 4º.
+- Las fotos con fondo propio (modelos, ambiente) se muestran a sangre, tal cual.
+- En cada producto (pestaña General) se puede elegir uno de los 4 colores o "Foto a sangre, sin fondo".
+- Si se cambia o regenera una foto, su copia se rehace sola. El botón "Preparar todas las fotos ahora" de los ajustes las encarga todas de una vez.
+- Mientras una copia no está hecha, se ve la foto normal a sangre.
+
 ## Instalar en una web nueva
 1. Descarga `frucomedia-catalogo-moderno.zip` de la última versión en **Releases**.
 2. WordPress → Plugins → Añadir nuevo → Subir plugin → activar.

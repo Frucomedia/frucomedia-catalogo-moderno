@@ -154,6 +154,7 @@ class FCAT_Swatches {
 				'sizes'  => '',
 				'sw_img' => '',
 				'sw_col' => '',
+				'img_id' => 0,
 			);
 			if ( $img_id && $img_id !== (int) $product->get_image_id() ) {
 				$size          = apply_filters( 'single_product_archive_thumbnail_size', 'woocommerce_thumbnail' );
@@ -161,6 +162,7 @@ class FCAT_Swatches {
 				$row['img']    = $src ? $src[0] : '';
 				$row['srcset'] = (string) wp_get_attachment_image_srcset( $img_id, $size );
 				$row['sizes']  = (string) wp_get_attachment_image_sizes( $img_id, $size );
+				$row['img_id'] = (int) $img_id;
 			}
 			// Muestra del color: imagen del término (Variation Swatches y similares) o color hexadecimal.
 			$sw_img_id = absint( get_term_meta( $term->term_id, 'product_attribute_image', true ) );
@@ -186,6 +188,7 @@ class FCAT_Swatches {
 		}
 		$max   = max( 1, (int) FCAT_Settings::get( 'swatches_max' ) );
 		$total = count( $data );
+		$use_tiles = FCAT_Settings::get( 'tiles' ) && class_exists( 'FCAT_Layout' ) && class_exists( 'FCAT_Tiles' ) && FCAT_Layout::is_active();
 		$html  = '<div class="fcat-swatches" role="group" aria-label="' . esc_attr__( 'Available colours', 'frucomedia-catalogo-moderno' ) . '">';
 		$i     = 0;
 		foreach ( $data as $row ) {
@@ -200,8 +203,18 @@ class FCAT_Swatches {
 				$style = 'background-color:' . $row['sw_col'];
 			}
 			$class = 'fcat-swatch' . ( $style ? '' : ' fcat-swatch--text' );
+			// Con el diseño nuevo y las fotos con fondo, la foto del color también es la copia sin fondo blanco.
+			if ( $use_tiles && ! empty( $row['img_id'] ) ) {
+				$tile = FCAT_Tiles::get( $row['img_id'] );
+				if ( $tile && 'tile' === $tile['type'] ) {
+					$row['img']    = $tile['url'];
+					$row['srcset'] = '';
+					$row['sizes']  = '';
+					$row['tile']   = 1;
+				}
+			}
 			$html .= sprintf(
-				'<a class="%1$s" href="%2$s" title="%3$s" aria-label="%3$s" data-slug="%9$s"%4$s%5$s%6$s%8$s>%7$s</a>',
+				'<a class="%1$s" href="%2$s" title="%3$s" aria-label="%3$s" data-slug="%9$s"%4$s%5$s%6$s%8$s%10$s>%7$s</a>',
 				esc_attr( $class ),
 				esc_url( $row['url'] ),
 				esc_attr( $row['name'] ),
@@ -210,7 +223,8 @@ class FCAT_Swatches {
 				$row['srcset'] ? ' data-srcset="' . esc_attr( $row['srcset'] ) . '"' : '',
 				$style ? '' : esc_html( $row['name'] ),
 				$row['sizes'] ? ' data-sizes="' . esc_attr( $row['sizes'] ) . '"' : '',
-				esc_attr( isset( $row['slug'] ) ? $row['slug'] : '' )
+				esc_attr( isset( $row['slug'] ) ? $row['slug'] : '' ),
+				empty( $row['tile'] ) ? '' : ' data-tile="1"'
 			);
 		}
 		if ( $total > $max ) {

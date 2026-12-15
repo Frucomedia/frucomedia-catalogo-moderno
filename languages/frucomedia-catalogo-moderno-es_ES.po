@@ -115,3 +115,182 @@ msgstr ""
 #, php-format
 msgid "Quick add: choose a size of %s"
 msgstr "Añadir rápido: elige una talla de %s"
+
+msgid ""
+"A copy of each photo is made with the white background removed (shadows are "
+"kept); the original files are not changed. Photos with their own background "
+"(models, scenes) fill the whole box. Light garments always go on the last "
+"colour. In each product you can choose another colour or \"Full photo\"."
+msgstr ""
+"Se hace una copia de cada foto sin el fondo blanco (las sombras se "
+"mantienen); los archivos originales no se tocan. Las fotos con fondo propio "
+"(modelos, ambiente) ocupan toda la caja. Las prendas claras van siempre "
+"sobre el último color. En cada producto puedes elegir otro color o \"Foto a "
+"sangre\"."
+
+msgid "All"
+msgstr "Todo"
+
+msgid "Automatic (alternating)"
+msgstr "Automático (se van alternando)"
+
+msgid "Availability"
+msgstr "Disponibilidad"
+
+#, php-format
+msgid "Background colour %d"
+msgstr "Color de fondo %d"
+
+msgid "Background colour 1"
+msgstr "Color de fondo 1"
+
+msgid "Background colour 2"
+msgstr "Color de fondo 2"
+
+msgid "Background colour 3"
+msgstr "Color de fondo 3"
+
+msgid "Background colour 4"
+msgstr "Color de fondo 4"
+
+msgid "Clear"
+msgstr "Borrar"
+
+msgid "Clear all"
+msgstr "Borrar todo"
+
+msgid "Close filters"
+msgstr "Cerrar filtros"
+
+msgid "Collection"
+msgstr "Colección"
+
+msgid ""
+"Colour and size always; tick other attributes below. Uses the WooCommerce "
+"filters, so it respects stock and the \"Hide out of stock items\" option."
+msgstr ""
+"Color y talla siempre; marca otros atributos debajo. Usa los filtros de "
+"WooCommerce, así que respeta el stock y la opción \"Ocultar productos "
+"agotados\"."
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "Filter \"On sale\""
+msgstr "Filtro \"En oferta\""
+
+msgid "Filter by product tags"
+msgstr "Filtrar por etiquetas de producto"
+
+msgid "Filters"
+msgstr "Filtros"
+
+msgid "Full photo, no background"
+msgstr "Foto a sangre, sin fondo"
+
+msgid ""
+"Full-width grid with vertical photos, a bar with Filter, the categories and "
+"Sort, and the second photo of the gallery when hovering a product. The "
+"sidebar of the shop is hidden. Use the preview to check it while customers "
+"keep seeing the current shop."
+msgstr ""
+"Rejilla a ancho completo con fotos verticales, barra con Filtrar, las "
+"categorías y Ordenar, y la segunda foto de la galería al pasar el ratón. La "
+"columna lateral de la tienda se oculta. Usa la vista previa para revisarlo "
+"mientras los clientes siguen viendo la tienda actual."
+
+msgid "Height of the page title with image (px, 0 = theme default):"
+msgstr "Altura del título de la página con imagen (px, 0 = la del tema):"
+
+msgid "In stock only"
+msgstr "Solo con stock"
+
+msgid "More categories"
+msgstr "Más categorías"
+
+msgid "New layout:"
+msgstr "Diseño nuevo:"
+
+msgid "Off"
+msgstr "Desactivado"
+
+msgid "On for everyone"
+msgstr "Activado para todos"
+
+msgid "On sale"
+msgstr "En oferta"
+
+msgid ""
+"Only for photos with a white background. \"Full photo\" shows the photo "
+"filling the whole box, as it is."
+msgstr ""
+"Solo para fotos con fondo blanco. \"Foto a sangre\" muestra la foto ocupando"
+" toda la caja, tal cual."
+
+msgid "Other attributes:"
+msgstr "Otros atributos:"
+
+msgid "Photo background in the shop"
+msgstr "Fondo de la foto en la tienda"
+
+#, php-format
+msgid ""
+"Photos ready: %1$d of %2$d (%3$d with the white background removed, the rest"
+" are shown as they are)."
+msgstr ""
+"Fotos preparadas: %1$d de %2$d (%3$d sin el fondo blanco; el resto se "
+"muestran tal cual)."
+
+msgid "Prepare all photos now"
+msgstr "Preparar todas las fotos ahora"
+
+msgid "Preview: shop managers only"
+msgstr "Vista previa: solo gestores de la tienda"
+
+msgid "Product categories"
+msgstr "Categorías de producto"
+
+#, php-format
+msgid "Remove filter: %s"
+msgstr "Quitar filtro: %s"
+
+msgid "See products"
+msgstr "Ver productos"
+
+msgid "Shop and category layout"
+msgstr "Diseño de la tienda y las categorías"
+
+msgid "Show the Filter button and panel"
+msgstr "Mostrar el botón Filtrar y su panel"
+
+msgid ""
+"Show the photos with a white background whole and centred, on a background "
+"colour that alternates"
+msgstr ""
+"Mostrar las fotos con fondo blanco enteras y centradas, sobre un color de "
+"fondo que se va alternando"
+
+msgid "Sort"
+msgstr "Ordenar"
+
+msgid ""
+"They are made in the background a few at a time; reload this page in a few "
+"minutes to see the progress."
+msgstr ""
+"Se hacen en segundo plano poco a poco; recarga esta página en unos minutos "
+"para ver cómo va."
+
+msgid "Title:"
+msgstr "Título:"
+
+msgid "Vertical photos with background"
+msgstr "Fotos verticales con fondo"
+
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#, php-format
+msgid "Sort %s product"
+msgid_plural "Sort %s products"
+msgstr[0] "Ordenar %s producto"
+msgstr[1] "Ordenar %s productos"

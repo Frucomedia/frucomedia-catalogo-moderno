@@ -35,6 +35,7 @@
 		img.setAttribute('data-fcat-src', img.getAttribute('src') || '');
 		img.setAttribute('data-fcat-srcset', img.getAttribute('srcset') || '');
 		img.setAttribute('data-fcat-sizes', img.getAttribute('sizes') || '');
+		img.setAttribute('data-fcat-tile', img.classList.contains('fcat-tile') ? '1' : '');
 		var s = sources(img);
 		for (var i = 0; i < s.length; i++) { s[i].setAttribute('data-fcat-srcset', s[i].getAttribute('srcset') || ''); }
 	}
@@ -57,6 +58,7 @@
 		setAttr(img, 'srcset', img.getAttribute('data-fcat-srcset'));
 		setAttr(img, 'sizes', img.getAttribute('data-fcat-sizes'));
 		img.setAttribute('src', img.getAttribute('data-fcat-src'));
+		img.classList.toggle('fcat-tile', img.getAttribute('data-fcat-tile') === '1');
 	}
 
 	function swap(sw) {
@@ -72,6 +74,8 @@
 		setAttr(img, 'srcset', sw.getAttribute('data-srcset'));
 		setAttr(img, 'sizes', sw.getAttribute('data-sizes') || img.getAttribute('data-fcat-sizes'));
 		img.setAttribute('src', src);
+		// Diseño nuevo: foto sin fondo blanco (entera, sobre el color) o foto normal (a sangre).
+		img.classList.toggle('fcat-tile', sw.getAttribute('data-tile') === '1');
 		setActive(box, sw);
 	}
 
