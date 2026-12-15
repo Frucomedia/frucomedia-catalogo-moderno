@@ -3,7 +3,7 @@
  * Plugin Name:       Frucomedia Catálogo Moderno
  * Plugin URI:        https://github.com/Frucomedia/frucomedia-catalogo-moderno
  * Description:       Mejoras del catálogo de WooCommerce: colores disponibles de cada producto en la tienda y las categorías (con la foto de cada color al pasar el ratón) y añadir al carrito eligiendo la talla sobre la foto, sin entrar en la ficha.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Author:            Frucomedia
  * Author URI:        https://www.frucomedia.com
  * Requires at least: 6.0
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FCAT_VERSION', '1.1.1' );
+define( 'FCAT_VERSION', '1.1.2' );
 // Repositorio de GitHub del que se descargan las actualizaciones («usuario/repositorio»).
 if ( ! defined( 'FCAT_GITHUB_REPO' ) ) {
 	define( 'FCAT_GITHUB_REPO', 'Frucomedia/frucomedia-catalogo-moderno' );

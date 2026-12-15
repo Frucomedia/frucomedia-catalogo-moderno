@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.1.2
+- Añadir rápido: tallas en una sola línea, como texto (sin cajas), repartidas a lo ancho; subrayado al pasar el ratón y tachadas si están agotadas. Tamaños de letra protegidos frente a los estilos del tema.
+
 ## 1.1.1
 - Añadir rápido: el evento `added_to_cart` lleva el ID del producto, así Google Analytics for WooCommerce registra el `add_to_cart` (antes lo descartaba).
 - Título del panel en español y catalán: «Elige tu talla» / «Tria la teva talla».
