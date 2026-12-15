@@ -232,8 +232,12 @@ class FCAT_Megamenu {
 				'class'    => $full ? 'is-full' : 'is-product',
 			)
 		);
+		$format = 'fcat-mmm__card' === $class
+			// Móvil: sin <ul>/<li>, porque el tema oculta todas las listas anidadas de su menú móvil.
+			? '<a class="%1$s"%2$s><span class="%1$s__ph" style="background-color:%3$s">%4$s</span><span class="%1$s__lbl">%5$s</span></a>'
+			: '<li class="%1$s"><a%2$s><span class="%1$s__ph" style="background-color:%3$s">%4$s</span><span class="%1$s__lbl">%5$s</span></a></li>';
 		return sprintf(
-			'<li class="%1$s"><a%2$s><span class="%1$s__ph" style="background-color:%3$s">%4$s</span><span class="%1$s__lbl">%5$s</span></a></li>',
+			$format,
 			esc_attr( $class ),
 			self::link_attrs( $item ),
 			esc_attr( $tone ),
@@ -297,11 +301,11 @@ class FCAT_Megamenu {
 			// Menú móvil: fila de fotos y botón (los enlaces de texto ya están en el menú del tema).
 			printf( '<div class="fcat-mmm" data-fcat-mmm="%d">', (int) $parent->ID );
 			if ( $cards ) {
-				echo '<ul class="fcat-mmm__cards">';
+				echo '<div class="fcat-mmm__cards">';
 				foreach ( $cards as $i => $card ) {
 					echo self::card( $card[0], $card[1], $i, 'fcat-mmm__card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en card().
 				}
-				echo '</ul>';
+				echo '</div>';
 			}
 			foreach ( $buttons as $item ) {
 				echo self::button( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en button().
@@ -332,6 +336,9 @@ class FCAT_Megamenu {
 
 	private static function css() {
 		return '#fcat-mm-src{display:none}'
+		. '.fcat-mm__card__ph,.fcat-mmm__card__ph{display:block;aspect-ratio:4/5;overflow:hidden;position:relative}'
+		. '.fcat-mm__card__ph img,.fcat-mmm__card__ph img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}'
+		. '.fcat-mm__card__ph img.is-product,.fcat-mmm__card__ph img.is-product{object-fit:contain;mix-blend-mode:multiply}'
 		// Ordenador.
 		. '@media (min-width:1001px){'
 		. 'li.fcat-mm-on>.second{display:none!important}'
@@ -341,30 +348,29 @@ class FCAT_Megamenu {
 		. '.fcat-mm__in{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px;padding:32px 40px 36px;max-height:calc(100vh - var(--fcat-mm-top,90px));overflow:auto;box-sizing:border-box}'
 		. '.fcat-mm__in>:only-child{grid-column:1/-1}'
 		. '.fcat-mm__cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--fcat-mm-n,5),minmax(0,1fr));gap:16px}'
-		. '.fcat-mm__card,.fcat-mm__links li{margin:0;padding:0;list-style:none;float:none;height:auto;line-height:inherit;background:none}'
+		. '.fcat-mm .fcat-mm__card,.fcat-mm .fcat-mm__links li{display:block;position:static;float:none;width:auto;height:auto;margin:0;padding:0;list-style:none;line-height:inherit;background:none}'
 		. '.fcat-mm a{text-decoration:none}'
-		. '.fcat-mm__card a{display:block;padding:0;height:auto;line-height:inherit;color:#1d2125}'
-		. '.fcat-mm__card__ph,.fcat-mmm__card__ph{display:block;aspect-ratio:4/5;overflow:hidden;position:relative}'
-		. '.fcat-mm__card__ph img,.fcat-mmm__card__ph img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}'
-		. '.fcat-mm__card__ph img.is-product,.fcat-mmm__card__ph img.is-product{object-fit:contain;mix-blend-mode:multiply}'
+		// Los estilos del menú del tema (alto y interlineado fijos en los enlaces) no deben tocar el panel.
+		. '.fcat-mm .fcat-mm__links a,.fcat-mm .fcat-mm__card a,.fcat-mm .fcat-mm__btn{height:auto!important;line-height:1.4!important;float:none!important;position:static!important;margin-left:0!important;margin-right:0!important;border:0!important}'
+		. '.fcat-mm .fcat-mm__card a{display:block!important;padding:0!important;color:#1d2125!important;background:none!important}'
 		. '.fcat-mm__card__ph img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}'
 		. '.fcat-mm__card a:hover img,.fcat-mm__card a:focus-visible img{transform:scale(1.04)}'
 		. '.fcat-mm__card__lbl{display:block;margin-top:14px;font-family:Raleway,sans-serif;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#1d2125;transition:color .2s}'
-		. '.fcat-mm__card a:hover .fcat-mm__card__lbl{color:#1a7f82}'
+		. '.fcat-mm .fcat-mm__card a:hover .fcat-mm__card__lbl{color:#1a7f82}'
 		. '.fcat-mm__side{display:flex;flex-direction:column;border-left:1px solid #e7e5e1;padding-left:40px;min-height:100%}'
 		. '.fcat-mm__in>.fcat-mm__side:only-child{border-left:0;padding-left:0}'
 		. '.fcat-mm__kicker{margin:0 0 18px;font-family:Raleway,sans-serif;font-size:11px;line-height:1.4;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#7a8087}'
 		. '.fcat-mm__links{list-style:none;margin:0;padding:0}'
 		. '.fcat-mm__links li{border-bottom:1px solid #efedea}'
-		. '.fcat-mm__links a{display:block;padding:14px 0;height:auto;font-family:Raleway,sans-serif;font-size:15px;line-height:1.4;font-weight:500;letter-spacing:0;text-transform:none;color:#1d2125}'
-		. '.fcat-mm__links a:hover,.fcat-mm__links a:focus-visible{color:#1a7f82}'
-		. '.fcat-mm__btn{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:#23969a;color:#fff!important;font-family:Raleway,sans-serif;font-size:13px;line-height:1.3;font-weight:700;letter-spacing:.22em;text-transform:uppercase;transition:background .2s}'
+		. '.fcat-mm .fcat-mm__links a{display:block!important;padding:14px 0!important;height:auto;font-family:Raleway,sans-serif;font-size:15px;line-height:1.4;font-weight:500;letter-spacing:0;text-transform:none;color:#1d2125!important;background:none!important}'
+		. '.fcat-mm .fcat-mm__links a:hover,.fcat-mm .fcat-mm__links a:focus-visible{color:#1a7f82!important}'
+		. '.fcat-mm .fcat-mm__btn{margin-top:auto;display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px!important;background:#23969a;color:#fff!important;font-family:Raleway,sans-serif;font-size:13px;line-height:1.3;font-weight:700;letter-spacing:.22em;text-transform:uppercase;transition:background .2s}'
 		. '.fcat-mm__links{margin-bottom:24px}'
 		. '.fcat-mm__btn+.fcat-mm__btn{margin-top:10px}'
 		. '.fcat-mm__btn:hover,.fcat-mm__btn:focus-visible{background:#1b7c80}'
 		. '.fcat-mm__btn-n{font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none}'
 		. '.fcat-mm-ov{position:fixed;left:0;right:0;bottom:0;top:var(--fcat-mm-top,90px);z-index:1090;background:rgba(29,33,37,.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}'
-		. 'body.fcat-mm-body-open .fcat-mm-ov{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}'
+		. 'li.fcat-mm-on.fcat-mm-open>.fcat-mm-ov{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}'
 		. '.fcat-mmm{display:none}'
 		. '}'
 		// Móvil (menú del tema).
@@ -372,10 +378,9 @@ class FCAT_Megamenu {
 		. '.fcat-mm,.fcat-mm-ov{display:none!important}'
 		. 'li.fcat-mm-on .fcat-mm-hidden{display:none!important}'
 		. 'li.fcat-mmm-li{list-style:none;padding:0;margin:0;border:0}'
-		. '.fcat-mmm__cards{list-style:none;margin:0;padding:12px 0 14px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}'
+		. '.fcat-mmm .fcat-mmm__cards{margin:0;padding:12px 0 14px;display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}'
 		. '.fcat-mmm__cards::-webkit-scrollbar{display:none}'
-		. '.fcat-mmm__card{flex:0 0 128px;margin:0;padding:0;list-style:none;border:0;scroll-snap-align:start}'
-		. '.fcat-mmm__card a{display:block;padding:0!important;border:0!important;line-height:inherit!important;height:auto!important}'
+		. '.fcat-mmm .fcat-mmm__card{display:block!important;flex:0 0 128px;margin:0!important;padding:0!important;border:0!important;line-height:inherit!important;height:auto!important;scroll-snap-align:start;text-decoration:none}'
 		. '.fcat-mmm__card__lbl{display:block;margin-top:9px;font-family:Raleway,sans-serif;font-size:11px;line-height:1.3;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:normal}'
 		. '.fcat-mmm .fcat-mm__btn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 14px;padding:15px 18px!important;background:#23969a;color:#fff!important;border:0!important;line-height:1.3!important;height:auto!important;font-family:Raleway,sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}'
 		. '.fcat-mmm .fcat-mm__btn-n{font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none}'
@@ -390,7 +395,6 @@ class FCAT_Megamenu {
 		var src=document.getElementById('fcat-mm-src');
 		if(!src){return;}
 		var desktop=window.matchMedia('(min-width:1001px)');
-		var ov=null;
 		function header(li){
 			return li.closest('.header_bottom')||li.closest('header')||li.closest('nav')||li.parentNode;
 		}
@@ -402,12 +406,10 @@ class FCAT_Megamenu {
 			if(!desktop.matches){return;}
 			setTop(li);
 			li.classList.add('fcat-mm-open');
-			document.body.classList.add('fcat-mm-body-open');
 			var a=li.querySelector(':scope > a');if(a){a.setAttribute('aria-expanded','true');}
 		}
 		function close(li){
 			li.classList.remove('fcat-mm-open');
-			document.body.classList.remove('fcat-mm-body-open');
 			var a=li.querySelector(':scope > a');if(a){a.setAttribute('aria-expanded','false');}
 		}
 		Array.prototype.forEach.call(src.querySelectorAll('[data-fcat-mm]'),function(panel){
@@ -415,8 +417,10 @@ class FCAT_Megamenu {
 			var li=document.getElementById('nav-menu-item-'+id)||document.querySelector('.main_menu li.menu-item-'+id+', header li.menu-item-'+id);
 			if(!li){return;}
 			li.classList.add('fcat-mm-on');
+			// El fondo oscuro va dentro del mismo elemento que el panel, para que quede debajo de él.
+			var ov=document.createElement('div');ov.className='fcat-mm-ov';ov.setAttribute('aria-hidden','true');
+			li.appendChild(ov);
 			li.appendChild(panel);
-			if(!ov){ov=document.createElement('div');ov.className='fcat-mm-ov';ov.setAttribute('aria-hidden','true');document.body.appendChild(ov);}
 			var a=li.querySelector(':scope > a');if(a){a.setAttribute('aria-haspopup','true');a.setAttribute('aria-expanded','false');}
 			var t=null;
 			li.addEventListener('mouseenter',function(){clearTimeout(t);open(li);});
