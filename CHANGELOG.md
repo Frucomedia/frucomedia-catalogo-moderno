@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.2.1
+- La barra de Filtrar, categorías y Ordenar se coloca bien debajo de la cabecera fija del tema cuando esta entra o sale con animación (antes podía quedar tapada por la cabecera hasta volver a hacer scroll).
+- Móvil: el menú Ordenar ocupa todo el ancho.
+
 ## 1.2.0
 - **Diseño del listado** (WooCommerce → Catálogo moderno → Diseño de la tienda y las categorías). Opciones: desactivado, vista previa solo para gestores de la tienda o activado para todos. En la tienda, las categorías, las etiquetas y las búsquedas:
   - Rejilla a ancho completo (4 columnas en ordenador, 3 en tableta, 2 en móvil) con fotos verticales 4:5 y líneas finas entre productos. Se oculta la columna lateral del tema.
