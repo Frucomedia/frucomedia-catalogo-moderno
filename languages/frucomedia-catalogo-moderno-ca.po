@@ -312,3 +312,106 @@ msgstr ""
 
 msgid "Breadcrumbs"
 msgstr "Molles de pa"
+
+#: includes/class-fcat-settings.php
+msgid "SEO and product feeds"
+msgstr "SEO i feeds de producte"
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Improve the product data for Google, Merchant Center and social networks"
+msgstr ""
+"Millorar les dades dels productes per a Google, Merchant Center i les xarxes"
+" socials"
+
+#: includes/class-fcat-settings.php
+msgid ""
+"Adds the brand to the product structured data and to Google Merchant Center,"
+" removes the duplicated WooCommerce breadcrumbs when Yoast SEO is active, "
+"marks product pages as products when shared (price and availability) and "
+"gives Merchant Center an availability date for products on backorder."
+msgstr ""
+"Afegeix la marca a les dades estructurades del producte i a Google Merchant "
+"Center, treu les molles de pa duplicades de WooCommerce quan Yoast SEO és "
+"actiu, marca les fitxes com a producte en compartir-les (preu i "
+"disponibilitat) i dona a Merchant Center una data de disponibilitat per als "
+"productes en reserva."
+
+#: includes/class-fcat-settings.php
+msgid "Brand:"
+msgstr "Marca:"
+
+#: includes/class-fcat-settings.php
+msgid "Days until products on backorder are available:"
+msgstr "Dies fins que estan disponibles els productes en reserva:"
+
+#: includes/class-fcat-megamenu.php
+msgid "Mega menu"
+msgstr "Mega menú"
+
+#: includes/class-fcat-megamenu.php
+msgid "Full-width panel with photos:"
+msgstr "Panell a tota l'amplada amb fotos:"
+
+#: includes/class-fcat-megamenu.php
+msgid ""
+"Set it up in Appearance → Menus: tick \"Open as a mega menu\" in a main item"
+" and choose a photo, or \"Highlighted button\", in its sub-items. On mobile,"
+" the photos slide sideways inside the menu."
+msgstr ""
+"Es configura a Aparença → Menús: marca \"Obrir com a mega menú\" en un "
+"element principal i tria una foto, o \"Botó destacat\", als seus "
+"subelements. Al mòbil, les fotos llisquen en horitzontal dins del menú."
+
+#: includes/class-fcat-megamenu.php
+msgid "Open as a mega menu (full width, with the photos of the sub-items)"
+msgstr ""
+"Obrir com a mega menú (a tota l'amplada, amb les fotos dels subelements)"
+
+#: includes/class-fcat-megamenu.php
+msgid "Choose photo"
+msgstr "Triar foto"
+
+#: includes/class-fcat-megamenu.php
+msgid "Remove"
+msgstr "Treure"
+
+#: includes/class-fcat-megamenu.php
+msgid "Photo:"
+msgstr "Foto:"
+
+#: includes/class-fcat-megamenu.php
+msgid "Garment on white background (shown on the background colour)"
+msgstr "Peça amb fons blanc (es mostra sobre el color de fons)"
+
+#: includes/class-fcat-megamenu.php
+msgid "Show as:"
+msgstr "Mostrar com:"
+
+#: includes/class-fcat-megamenu.php
+msgid "Automatic (photo if it has one, otherwise text)"
+msgstr "Automàtic (foto si en té, si no text)"
+
+#: includes/class-fcat-megamenu.php
+msgid "Text link"
+msgstr "Enllaç de text"
+
+#: includes/class-fcat-megamenu.php
+msgid "Highlighted button"
+msgstr "Botó destacat"
+
+#: includes/class-fcat-megamenu.php
+msgid "Second text of the button (optional):"
+msgstr "Segon text del botó (opcional):"
+
+#: includes/class-fcat-megamenu.php
+msgid "Mega menu photo"
+msgstr "Foto del mega menú"
+
+#: includes/class-fcat-megamenu.php
+msgid "More from the collection"
+msgstr "Més de la col·lecció"
+
+#: includes/class-fcat-megamenu.php
+msgid "Full photo"
+msgstr "Foto a sang"

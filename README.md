@@ -54,3 +54,25 @@ Textos en inglés en el código, con traducciones de español (`es_ES`, vale par
 
 ## Ficha de producto
 Opción "El nombre del producto como único título": con el tema Bridge quita de las fichas la franja de título de la tienda (otro H1, "Tienda") y pone las migas de pan de WooCommerce encima del producto.
+
+## SEO y feeds de producto
+
+En WooCommerce → Catálogo moderno → SEO y feeds de producto:
+
+- **Marca**: se añade a los datos estructurados del producto (si WooCommerce no tiene ya una marca asignada) y al feed de Google for WooCommerce (si el producto no tiene marca propia). Vacío = el nombre del sitio.
+- **Migas de pan**: con Yoast SEO activo, se quitan las de WooCommerce de los datos estructurados para que solo quede un BreadcrumbList (las migas visibles no cambian).
+- **Open Graph**: en las fichas, `og:type` pasa a `product` y se añaden `product:price:amount`, `product:price:currency`, `product:availability`, `product:condition` y `product:brand` (necesita Yoast SEO).
+- **Merchant Center**: los productos en reserva necesitan una fecha de disponibilidad. Si el producto no la tiene puesta a mano en la pestaña de Google, se envía hoy + los días del ajuste. Los productos sin GTIN ni MPN se envían como "sin identificador".
+
+Para que Merchant Center reciba los cambios, el producto tiene que volver a sincronizarse (al guardarlo o en la siguiente sincronización de Google for WooCommerce).
+
+## Mega menú
+
+1. En WooCommerce → Catálogo moderno → Mega menú, elige "Vista previa: solo gestores de la tienda" para probarlo, o "Activado para todos".
+2. En Apariencia → Menús, abre el elemento principal (por ejemplo "Colección") y marca "Abrir como mega menú".
+3. En cada subelemento:
+   - **Foto**: se elige de la biblioteca de medios. "Prenda con fondo blanco" la muestra entera sobre el color de fondo (los mismos tonos de las fotos de la tienda); "Foto a sangre" la recorta para llenar la caja 4:5.
+   - **Mostrar como**: automático (foto si tiene, si no texto), enlace de texto o botón destacado.
+   - **Segundo texto del botón**: opcional, por ejemplo "Ver rebajas".
+
+En ordenador, el panel sustituye al desplegable del tema. En el móvil, las fotos van en una fila que se desliza en horizontal dentro del menú, y el botón destacado va al final; los enlaces de texto son los del menú del tema.
