@@ -83,6 +83,23 @@
 		setActive(box, sw);
 	}
 
+	// Móvil: los enlaces de la tarjeta a la ficha pasan a llevar el color elegido (tocar la foto o el nombre lo abre en ese color).
+	function relink(sw) {
+		var card = sw.closest(CARD);
+		var href = sw.getAttribute('href');
+		if (!card || !href) { return; }
+		var base = href.split('?')[0];
+		var links = card.querySelectorAll('a[href]');
+		for (var i = 0; i < links.length; i++) {
+			var a = links[i];
+			if (a.classList.contains('fcat-swatch') || a.closest('.fcat-qa')) { continue; }
+			var orig = a.getAttribute('data-fcat-href') || a.getAttribute('href');
+			if (orig.split('?')[0].split('#')[0] !== base) { continue; }
+			if (!a.hasAttribute('data-fcat-href')) { a.setAttribute('data-fcat-href', orig); }
+			a.setAttribute('href', href);
+		}
+	}
+
 	if (!canHover) {
 		document.addEventListener('click', function (e) {
 			var sw = e.target.closest && e.target.closest('.fcat-swatch');
@@ -92,6 +109,7 @@
 			if (!img || isPending(img)) { return; }
 			e.preventDefault();
 			swap(sw);
+			relink(sw);
 		});
 		return;
 	}

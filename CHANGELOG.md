@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.2.3
+- Móvil: después de tocar un color, tocar la foto o el nombre del producto abre la ficha con ese color (antes abría el color por defecto).
+
 ## 1.2.2
 - Móvil: al tocar un color en la tienda o en una categoría cambia la foto del producto a ese color. Un segundo toque en el mismo color abre la ficha con ese color elegido.
 - Añadir rápido (+) muestra siempre las tallas del color elegido en la tarjeta, también en móvil: color y talla añaden esa variación al carrito sin salir del listado.
