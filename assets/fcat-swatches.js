@@ -1,9 +1,10 @@
-/* Frucomedia Catálogo Moderno · Colores en el listado: cambia la foto del producto al pasar por un color. */
+/* Frucomedia Catálogo Moderno · Colores en el listado: cambia la foto del producto al pasar por un color (ratón) o al tocarlo (móvil). */
 (function () {
 	'use strict';
 
-	// Solo con ratón: en pantallas táctiles el toque va directo a la ficha con el color elegido.
-	if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) { return; }
+	// Con ratón la foto cambia al pasar por el color. En pantallas táctiles, el primer toque cambia la foto
+	// y el segundo toque en el mismo color abre la ficha con ese color.
+	var canHover = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
 
 	var CARD = 'li.product, .e-loop-item, .product';
 	// Por orden de preferencia: la imagen principal de la tarjeta, nunca un icono o una etiqueta.
@@ -80,6 +81,19 @@
 		img.classList.toggle('fcat-tile', sw.getAttribute('data-tile') === '1');
 		img.style.backgroundColor = sw.getAttribute('data-bg') || img.getAttribute('data-fcat-bg') || '';
 		setActive(box, sw);
+	}
+
+	if (!canHover) {
+		document.addEventListener('click', function (e) {
+			var sw = e.target.closest && e.target.closest('.fcat-swatch');
+			// Sin foto propia (o ya activo): el toque abre la ficha directamente.
+			if (!sw || sw.classList.contains('is-active') || !sw.getAttribute('data-img')) { return; }
+			var img = cardImage(sw);
+			if (!img || isPending(img)) { return; }
+			e.preventDefault();
+			swap(sw);
+		});
+		return;
 	}
 
 	document.addEventListener('mouseover', function (e) {
