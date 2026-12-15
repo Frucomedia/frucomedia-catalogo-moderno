@@ -86,7 +86,8 @@
 	if (!canHover) {
 		document.addEventListener('click', function (e) {
 			var sw = e.target.closest && e.target.closest('.fcat-swatch');
-			if (!sw || sw.classList.contains('is-active')) { return; }
+			// Sin foto propia (o ya activo): el toque abre la ficha directamente.
+			if (!sw || sw.classList.contains('is-active') || !sw.getAttribute('data-img')) { return; }
 			var img = cardImage(sw);
 			if (!img || isPending(img)) { return; }
 			e.preventDefault();
