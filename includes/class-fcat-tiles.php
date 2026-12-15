@@ -102,8 +102,8 @@ class FCAT_Tiles {
 	}
 
 	/**
-	 * Color de fondo de una tarjeta. En automático se alternan los 4 desplazando uno por fila: con 4 columnas (ordenador)
-	 * y 2 (móvil) nunca se repite el mismo color al lado ni encima. Las prendas claras van siempre sobre el 4º (blanco).
+	 * Color de fondo de una tarjeta: el elegido en el producto, el blanco (4º) para prendas claras, o vacío en automático
+	 * (el CSS alterna los 3 primeros según la columna, sin repetir al lado ni encima en 4, 3 y 2 columnas).
 	 */
 	public static function tone_for( $setting, $pos, $light ) {
 		$tones = FCAT_Settings::tones();
@@ -114,26 +114,25 @@ class FCAT_Tiles {
 		if ( is_int( $setting ) ) {
 			return $tones[ $setting ];
 		}
-		$pos = absint( $pos );
-		return $tones[ ( $pos + intdiv( $pos, 4 ) ) % 4 ];
+		return ''; // Automático: lo pone el CSS según la posición y las columnas (fcat-layout.css).
 	}
 
 	/** <img> de una copia, con el color de fondo detrás. */
-	public static function img_html( $tile, $attachment_id, $tone, $class, $eager = false, $decorative = false, $fallback_alt = '' ) {
+	public static function img_html( $tile, $attachment_id, $tone, $class, $eager = false, $decorative = false, $fallback_alt = '', $priority = false ) {
 		$alt = $decorative ? '' : trim( wp_strip_all_tags( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) );
 		if ( '' === $alt && ! $decorative ) {
 			$alt = (string) $fallback_alt;
 		}
 		return sprintf(
-			'<img src="%1$s" width="%2$d" height="%3$d" class="%4$s" alt="%5$s" decoding="async"%6$s%7$s style="background-color:%8$s">',
+			'<img src="%1$s" width="%2$d" height="%3$d" class="%4$s" alt="%5$s" decoding="async"%6$s%7$s%8$s>',
 			esc_url( $tile['url'] ),
 			(int) $tile['w'],
 			(int) $tile['h'],
 			esc_attr( $class . ( $eager ? ' skip-lazy' : '' ) ),
 			esc_attr( $alt ),
-			$eager ? ' data-no-lazy="1" fetchpriority="high"' : ' loading="lazy"',
+			$eager ? ' data-no-lazy="1"' . ( $priority ? ' fetchpriority="high"' : '' ) : ' loading="lazy"',
 			$decorative ? ' aria-hidden="true"' : '',
-			esc_attr( $tone )
+			$tone ? ' style="background-color:' . esc_attr( $tone ) . '"' : ''
 		);
 	}
 
@@ -480,6 +479,15 @@ class FCAT_Tiles {
 		return $ids;
 	}
 
+	/** La copia existe en disco (solo se comprueba en el administrador, no en la tienda). */
+	private static function file_ok( $m ) {
+		if ( 'tile' !== ( $m['type'] ?? '' ) ) {
+			return true;
+		}
+		$up = wp_get_upload_dir();
+		return ! empty( $m['file'] ) && file_exists( trailingslashit( $up['basedir'] ) . self::DIR . '/' . basename( (string) $m['file'] ) );
+	}
+
 	/** Estado en los ajustes y botón para hacerlas todas ya. */
 	public static function admin_status() {
 		if ( ! FCAT_Settings::get( 'tiles' ) ) {
@@ -490,7 +498,7 @@ class FCAT_Tiles {
 		$tiles = 0;
 		foreach ( $ids as $id ) {
 			$m = get_post_meta( $id, self::META, true );
-			if ( is_array( $m ) && (int) ( $m['v'] ?? 0 ) === self::ALGO ) {
+			if ( is_array( $m ) && (int) ( $m['v'] ?? 0 ) === self::ALGO && self::file_ok( $m ) ) {
 				++$done;
 				$tiles += ( 'tile' === $m['type'] ) ? 1 : 0;
 			}
@@ -516,7 +524,7 @@ class FCAT_Tiles {
 		check_admin_referer( 'fcat_tiles_all' );
 		foreach ( self::catalog_attachments() as $id ) {
 			$m = get_post_meta( $id, self::META, true );
-			if ( ! is_array( $m ) || (int) ( $m['v'] ?? 0 ) !== self::ALGO || ( $m['sig'] ?? '' ) !== self::signature( $id ) ) {
+			if ( ! is_array( $m ) || (int) ( $m['v'] ?? 0 ) !== self::ALGO || ( $m['sig'] ?? '' ) !== self::signature( $id ) || ! self::file_ok( $m ) ) {
 				delete_post_meta( $id, self::META );
 				self::queue( $id );
 			}

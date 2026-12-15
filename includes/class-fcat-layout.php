@@ -26,6 +26,12 @@ class FCAT_Layout {
 	private static $hide_oos = null;
 
 	public static function init() {
+		// Siempre (también con el diseño apagado): los valores que ofrece el panel dependen de los productos
+		// y se refrescan al cambiar cualquiera o los ajustes.
+		add_action( 'update_option_' . FCAT_Settings::OPTION, array( __CLASS__, 'flush_scope' ) );
+		foreach ( array( 'woocommerce_update_product', 'woocommerce_new_product', 'woocommerce_delete_product', 'woocommerce_trash_product', 'woocommerce_product_set_stock_status', 'woocommerce_variation_set_stock_status', 'woocommerce_update_product_variation' ) as $hook ) {
+			add_action( $hook, array( __CLASS__, 'flush_scope' ) );
+		}
 		if ( 'off' === FCAT_Settings::get( 'layout' ) ) {
 			return;
 		}
@@ -34,10 +40,6 @@ class FCAT_Layout {
 		add_action( 'init', array( __CLASS__, 'normalize_request' ), 20 );
 		add_action( 'woocommerce_product_query', array( __CLASS__, 'product_query' ) );
 		add_action( 'wp', array( __CLASS__, 'setup' ) );
-		// Los valores que ofrece el panel dependen de los productos: se refrescan al cambiar cualquiera.
-		foreach ( array( 'woocommerce_update_product', 'woocommerce_new_product', 'woocommerce_delete_product', 'woocommerce_trash_product', 'woocommerce_product_set_stock_status', 'woocommerce_variation_set_stock_status', 'woocommerce_update_product_variation' ) as $hook ) {
-			add_action( $hook, array( __CLASS__, 'flush_scope' ) );
-		}
 	}
 
 	/** ¿Lo ve este usuario? (todos, o solo quien gestiona la tienda en la vista previa). */
@@ -120,10 +122,15 @@ class FCAT_Layout {
 
 	public static function assets() {
 		wp_enqueue_style( 'fcat-layout', FCAT_URL . 'assets/fcat-layout.css', array(), FCAT_VERSION );
+		$vars = '';
+		foreach ( FCAT_Settings::tones() as $i => $c ) {
+			$vars .= '--fcat-t' . (int) $i . ':' . $c . ';'; // Colores ya validados como hexadecimales.
+		}
 		$h = (int) FCAT_Settings::get( 'title_h' );
 		if ( $h > 0 ) {
-			wp_add_inline_style( 'fcat-layout', 'body.fcat-layout{--fcat-title-h:' . $h . 'px}' );
+			$vars .= '--fcat-title-h:' . $h . 'px;';
 		}
+		wp_add_inline_style( 'fcat-layout', 'body.fcat-layout{' . $vars . '}' );
 		wp_enqueue_script( 'fcat-layout', FCAT_URL . 'assets/fcat-layout.js', array(), FCAT_VERSION, true );
 	}
 
@@ -488,7 +495,7 @@ class FCAT_Layout {
 				'operator' => 'NOT IN',
 			),
 		);
-		if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
+		if ( 'yes' === self::hide_oos() ) {
 			$tax_query[] = array(
 				'taxonomy' => 'product_visibility',
 				'field'    => 'name',
@@ -684,18 +691,20 @@ class FCAT_Layout {
 		$tiles   = FCAT_Settings::get( 'tiles' ) && class_exists( 'FCAT_Tiles' );
 		$setting = $tiles ? FCAT_Tiles::product_tone( $product ) : 'cover';
 		$tone    = '';
+		$is_tile = false;
 		if ( $tiles && 'cover' !== $setting ) {
 			$tile = FCAT_Tiles::get( $main_id );
 			if ( $tile && 'tile' === $tile['type'] ) {
-				$tone = FCAT_Tiles::tone_for( $setting, $pos, ! empty( $tile['light'] ) );
-				$html = FCAT_Tiles::img_html( $tile, $main_id, $tone, 'attachment-woocommerce_thumbnail size-woocommerce_thumbnail fcat-tile', $pos < 4, false, $product->get_name() );
+				$is_tile = true;
+				$tone    = FCAT_Tiles::tone_for( $setting, $pos, ! empty( $tile['light'] ) );
+				$html    = FCAT_Tiles::img_html( $tile, $main_id, $tone, 'attachment-woocommerce_thumbnail size-woocommerce_thumbnail fcat-tile', $pos < 4, false, $product->get_name(), $pos < 2 );
 			}
 		}
 		$gallery = $product->get_gallery_image_ids();
 		$alt_id  = $gallery ? (int) reset( $gallery ) : 0;
 		if ( $alt_id && $alt_id !== $main_id ) {
 			$alt = '';
-			if ( $tone ) {
+			if ( $is_tile ) {
 				$t = FCAT_Tiles::get( $alt_id );
 				if ( $t && 'tile' === $t['type'] ) {
 					$alt = FCAT_Tiles::img_html( $t, $alt_id, $tone, 'fcat-alt fcat-tile', false, true );
@@ -711,7 +720,6 @@ class FCAT_Layout {
 						'alt'         => '',
 						'loading'     => 'lazy',
 						'aria-hidden' => 'true',
-						'style'       => $tone ? 'background-color:' . $tone : '',
 					)
 				);
 			}

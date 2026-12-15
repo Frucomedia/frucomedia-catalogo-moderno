@@ -31,7 +31,7 @@ Qué cambia en la tienda, las categorías, las etiquetas y las búsquedas:
 
 ### Fotos verticales con fondo de color
 Con la opción activada, de cada foto con fondo blanco se hace en segundo plano (Action Scheduler) una copia WebP sin el blanco, con las sombras semitransparentes, en `wp-content/uploads/fcat-fotos/`. En el listado se ve entera y centrada sobre uno de los 4 colores de fondo:
-- Automático: se alternan los 4 colores desplazando uno por fila, sin repetir al lado ni encima (4 y 2 columnas). Las prendas claras (camisetas blancas) van siempre sobre el 4º (blanco).
+- Automático: se alternan los 3 primeros colores sin repetir al lado ni encima (con 4, 3 y 2 columnas; lo hace el CSS según la posición). Las prendas claras (camisetas blancas) van siempre sobre el 4º (blanco).
 - Las fotos con fondo propio (modelos, ambiente) se muestran a sangre, tal cual.
 - En cada producto (pestaña General) se puede elegir uno de los 4 colores o "Foto a sangre, sin fondo".
 - Si se cambia el archivo de una foto, su copia se rehace sola (regenerar miniaturas no la toca). El botón "Preparar todas las fotos ahora" de los ajustes las encarga todas de una vez.
