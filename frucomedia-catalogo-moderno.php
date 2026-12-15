@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Frucomedia Catálogo Moderno
  * Plugin URI:        https://github.com/Frucomedia/frucomedia-catalogo-moderno
- * Description:       Mejoras del catálogo de WooCommerce: colores disponibles de cada producto en la tienda y las categorías (con la foto de cada color al pasar el ratón) y añadir al carrito eligiendo la talla sobre la foto, sin entrar en la ficha.
- * Version:           1.1.2
+ * Description:       Mejoras del catálogo de WooCommerce: colores disponibles de cada producto en la tienda y las categorías (con la foto de cada color al pasar el ratón), añadir al carrito eligiendo la talla sobre la foto, y un diseño de listado a ancho completo con filtros propios y fotos verticales con fondo de color.
+ * Version:           1.2.0
  * Author:            Frucomedia
  * Author URI:        https://www.frucomedia.com
  * Requires at least: 6.0
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FCAT_VERSION', '1.1.2' );
+define( 'FCAT_VERSION', '1.2.0' );
 // Repositorio de GitHub del que se descargan las actualizaciones («usuario/repositorio»).
 if ( ! defined( 'FCAT_GITHUB_REPO' ) ) {
 	define( 'FCAT_GITHUB_REPO', 'Frucomedia/frucomedia-catalogo-moderno' );
@@ -89,9 +89,13 @@ add_action(
 		require_once FCAT_DIR . 'includes/class-fcat-settings.php';
 		require_once FCAT_DIR . 'includes/class-fcat-swatches.php';
 		require_once FCAT_DIR . 'includes/class-fcat-quick-add.php';
+		require_once FCAT_DIR . 'includes/class-fcat-tiles.php';
+		require_once FCAT_DIR . 'includes/class-fcat-layout.php';
 		FCAT_Settings::init();
 		FCAT_Swatches::init();
 		FCAT_Quick_Add::init();
+		FCAT_Tiles::init();
+		FCAT_Layout::init();
 	}
 );
 

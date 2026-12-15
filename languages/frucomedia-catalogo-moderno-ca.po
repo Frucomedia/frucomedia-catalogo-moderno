@@ -114,3 +114,181 @@ msgstr ""
 #, php-format
 msgid "Quick add: choose a size of %s"
 msgstr "Afegir ràpid: tria una talla de %s"
+
+msgid ""
+"A copy of each photo is made with the white background removed (shadows are "
+"kept); the original files are not changed. Photos with their own background "
+"(models, scenes) fill the whole box. Light garments always go on the last "
+"colour. In each product you can choose another colour or \"Full photo\"."
+msgstr ""
+"Es fa una còpia de cada foto sense el fons blanc (les ombres es mantenen); "
+"els fitxers originals no es toquen. Les fotos amb fons propi (models, "
+"ambient) ocupen tota la caixa. Les peces clares van sempre sobre l'últim "
+"color. A cada producte pots triar un altre color o \"Foto a sang\"."
+
+msgid "All"
+msgstr "Tot"
+
+msgid "Automatic (alternating)"
+msgstr "Automàtic (es van alternant)"
+
+msgid "Availability"
+msgstr "Disponibilitat"
+
+#, php-format
+msgid "Background colour %d"
+msgstr "Color de fons %d"
+
+msgid "Background colour 1"
+msgstr "Color de fons 1"
+
+msgid "Background colour 2"
+msgstr "Color de fons 2"
+
+msgid "Background colour 3"
+msgstr "Color de fons 3"
+
+msgid "Background colour 4"
+msgstr "Color de fons 4"
+
+msgid "Clear"
+msgstr "Esborrar"
+
+msgid "Clear all"
+msgstr "Esborrar-ho tot"
+
+msgid "Close filters"
+msgstr "Tancar filtres"
+
+msgid "Collection"
+msgstr "Col·lecció"
+
+msgid ""
+"Colour and size always; tick other attributes below. Uses the WooCommerce "
+"filters, so it respects stock and the \"Hide out of stock items\" option."
+msgstr ""
+"Color i talla sempre; marca altres atributs a sota. Fa servir els filtres de"
+" WooCommerce, així que respecta l'estoc i l'opció \"Amagar productes "
+"esgotats\"."
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "Filter \"On sale\""
+msgstr "Filtre \"En oferta\""
+
+msgid "Filter by product tags"
+msgstr "Filtrar per etiquetes de producte"
+
+msgid "Filters"
+msgstr "Filtres"
+
+msgid "Full photo, no background"
+msgstr "Foto a sang, sense fons"
+
+msgid ""
+"Full-width grid with vertical photos, a bar with Filter, the categories and "
+"Sort, and the second photo of the gallery when hovering a product. The "
+"sidebar of the shop is hidden. Use the preview to check it while customers "
+"keep seeing the current shop."
+msgstr ""
+"Graella a tota l'amplada amb fotos verticals, barra amb Filtrar, les "
+"categories i Ordenar, i la segona foto de la galeria en passar el ratolí. La"
+" columna lateral de la botiga s'amaga. Fes servir la vista prèvia per "
+"revisar-ho mentre els clients continuen veient la botiga actual."
+
+msgid "Height of the page title with image (px, 0 = theme default):"
+msgstr "Alçada del títol de la pàgina amb imatge (px, 0 = la del tema):"
+
+msgid "In stock only"
+msgstr "Només amb estoc"
+
+msgid "More categories"
+msgstr "Més categories"
+
+msgid "New layout:"
+msgstr "Disseny nou:"
+
+msgid "Off"
+msgstr "Desactivat"
+
+msgid "On for everyone"
+msgstr "Activat per a tothom"
+
+msgid "On sale"
+msgstr "En oferta"
+
+msgid ""
+"Only for photos with a white background. \"Full photo\" shows the photo "
+"filling the whole box, as it is."
+msgstr ""
+"Només per a fotos amb fons blanc. \"Foto a sang\" mostra la foto ocupant "
+"tota la caixa, tal qual."
+
+msgid "Other attributes:"
+msgstr "Altres atributs:"
+
+msgid "Photo background in the shop"
+msgstr "Fons de la foto a la botiga"
+
+#, php-format
+msgid ""
+"Photos ready: %1$d of %2$d (%3$d with the white background removed, the rest"
+" are shown as they are)."
+msgstr ""
+"Fotos preparades: %1$d de %2$d (%3$d sense el fons blanc; la resta es "
+"mostren tal qual)."
+
+msgid "Prepare all photos now"
+msgstr "Preparar totes les fotos ara"
+
+msgid "Preview: shop managers only"
+msgstr "Vista prèvia: només gestors de la botiga"
+
+msgid "Product categories"
+msgstr "Categories de producte"
+
+#, php-format
+msgid "Remove filter: %s"
+msgstr "Treure filtre: %s"
+
+msgid "See products"
+msgstr "Veure productes"
+
+msgid "Shop and category layout"
+msgstr "Disseny de la botiga i les categories"
+
+msgid "Show the Filter button and panel"
+msgstr "Mostrar el botó Filtrar i el seu panell"
+
+msgid ""
+"Show the photos with a white background whole and centred, on a background "
+"colour that alternates"
+msgstr ""
+"Mostrar les fotos amb fons blanc senceres i centrades, sobre un color de "
+"fons que es va alternant"
+
+msgid "Sort"
+msgstr "Ordenar"
+
+msgid ""
+"They are made in the background a few at a time; reload this page in a few "
+"minutes to see the progress."
+msgstr ""
+"Es fan en segon pla a poc a poc; recarrega aquesta pàgina d'aquí a uns "
+"minuts per veure com va."
+
+msgid "Title:"
+msgstr "Títol:"
+
+msgid "Vertical photos with background"
+msgstr "Fotos verticals amb fons"
+
+msgid "You are not allowed to do this."
+msgstr "No tens permís per fer això."
+
+#, php-format
+msgid "Sort %s product"
+msgid_plural "Sort %s products"
+msgstr[0] "Ordenar %s producte"
+msgstr[1] "Ordenar %s productes"

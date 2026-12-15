@@ -22,7 +22,32 @@ class FCAT_Settings {
 			'quick_add'      => 0,
 			'size_attr'      => 'pa_talla',
 			'hide_loop_button' => 0,
+			'layout'           => 'off',
+			'title_h'          => 0,
+			'filters'          => 1,
+			'filter_attrs'     => array(),
+			'filter_tags'      => 0,
+			'filter_tags_label' => '',
+			'filter_sale'      => 1,
+			'tiles'            => 0,
+			'tones'            => '#f2ede4,#ebebe9,#f7f4ee,#ffffff',
 		);
+	}
+
+	/** Colores de fondo de las fotos (4), en el orden en que se van alternando. */
+	public static function tones() {
+		$out = array();
+		foreach ( explode( ',', (string) self::get( 'tones' ) ) as $c ) {
+			$c = sanitize_hex_color( trim( $c ) );
+			if ( $c ) {
+				$out[] = $c;
+			}
+		}
+		$def = explode( ',', self::defaults()['tones'] );
+		for ( $i = count( $out ); $i < 4; $i++ ) {
+			$out[] = $def[ $i ];
+		}
+		return array_slice( $out, 0, 4 );
 	}
 
 	public static function get( $key = null ) {
@@ -86,7 +111,22 @@ class FCAT_Settings {
 		$out['swatches_align'] = ( isset( $input['swatches_align'] ) && 'center' === $input['swatches_align'] ) ? 'center' : 'left';
 		$size                  = isset( $input['size_attr'] ) ? (string) wp_unslash( $input['size_attr'] ) : '';
 		$out['size_attr']      = array_key_exists( $size, self::attribute_taxonomies() ) ? $size : '';
-		self::$cache          = null;
+		foreach ( array( 'filters', 'filter_tags', 'filter_sale', 'tiles' ) as $b ) {
+			$out[ $b ] = empty( $input[ $b ] ) ? 0 : 1;
+		}
+		$layout        = isset( $input['layout'] ) ? (string) $input['layout'] : 'off';
+		$out['layout'] = in_array( $layout, array( 'off', 'admins', 'all' ), true ) ? $layout : 'off';
+		$out['title_h'] = isset( $input['title_h'] ) ? max( 0, min( 600, absint( $input['title_h'] ) ) ) : 0;
+		$attrs          = isset( $input['filter_attrs'] ) && is_array( $input['filter_attrs'] ) ? array_map( 'strval', array_filter( wp_unslash( $input['filter_attrs'] ), 'is_scalar' ) ) : array();
+		$out['filter_attrs']      = array_values( array_intersect( $attrs, array_keys( self::attribute_taxonomies() ) ) );
+		$out['filter_tags_label'] = isset( $input['filter_tags_label'] ) ? sanitize_text_field( wp_unslash( $input['filter_tags_label'] ) ) : '';
+		$tones = array();
+		for ( $i = 0; $i < 4; $i++ ) {
+			$c       = isset( $input['tone'][ $i ] ) ? sanitize_hex_color( (string) wp_unslash( $input['tone'][ $i ] ) ) : '';
+			$tones[] = $c ? $c : explode( ',', self::defaults()['tones'] )[ $i ];
+		}
+		$out['tones'] = implode( ',', $tones );
+		self::$cache  = null;
 		return $out;
 	}
 
@@ -151,6 +191,57 @@ class FCAT_Settings {
 								</select>
 							</p>
 							<p style="margin-top:10px"><?php self::checkbox( 'hide_loop_button', __( 'Hide the "Select options" button of variable products in the product list', 'frucomedia-catalogo-moderno' ) ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Shop and category layout', 'frucomedia-catalogo-moderno' ); ?></th>
+						<td>
+							<label for="fcat-layout"><?php esc_html_e( 'New layout:', 'frucomedia-catalogo-moderno' ); ?></label>
+							<select id="fcat-layout" name="<?php echo esc_attr( $o ); ?>[layout]">
+								<option value="off" <?php selected( self::get( 'layout' ), 'off' ); ?>><?php esc_html_e( 'Off', 'frucomedia-catalogo-moderno' ); ?></option>
+								<option value="admins" <?php selected( self::get( 'layout' ), 'admins' ); ?>><?php esc_html_e( 'Preview: shop managers only', 'frucomedia-catalogo-moderno' ); ?></option>
+								<option value="all" <?php selected( self::get( 'layout' ), 'all' ); ?>><?php esc_html_e( 'On for everyone', 'frucomedia-catalogo-moderno' ); ?></option>
+							</select>
+							<p class="description"><?php esc_html_e( 'Full-width grid with vertical photos, a bar with Filter, the categories and Sort, and the second photo of the gallery when hovering a product. The sidebar of the shop is hidden. Use the preview to check it while customers keep seeing the current shop.', 'frucomedia-catalogo-moderno' ); ?></p>
+							<p style="margin-top:10px">
+								<label for="fcat-title-h"><?php esc_html_e( 'Height of the page title with image (px, 0 = theme default):', 'frucomedia-catalogo-moderno' ); ?></label>
+								<input type="number" min="0" max="600" id="fcat-title-h" class="small-text" name="<?php echo esc_attr( $o ); ?>[title_h]" value="<?php echo esc_attr( self::get( 'title_h' ) ); ?>">
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Filters', 'frucomedia-catalogo-moderno' ); ?></th>
+						<td>
+							<?php self::checkbox( 'filters', __( 'Show the Filter button and panel', 'frucomedia-catalogo-moderno' ), __( 'Colour and size always; tick other attributes below. Uses the WooCommerce filters, so it respects stock and the "Hide out of stock items" option.', 'frucomedia-catalogo-moderno' ) ); ?>
+							<p style="margin-top:10px"><?php esc_html_e( 'Other attributes:', 'frucomedia-catalogo-moderno' ); ?>
+							<?php
+							$chosen = (array) self::get( 'filter_attrs' );
+							foreach ( self::attribute_taxonomies() as $slug => $label ) {
+								if ( in_array( $slug, array( self::get( 'swatches_attr' ), self::get( 'size_attr' ) ), true ) ) {
+									continue;
+								}
+								printf( ' &nbsp;<label><input type="checkbox" name="%1$s[filter_attrs][]" value="%2$s" %3$s> %4$s</label>', esc_attr( $o ), esc_attr( $slug ), checked( in_array( $slug, $chosen, true ), true, false ), esc_html( $label ) );
+							}
+							?>
+							</p>
+							<p><?php self::checkbox( 'filter_tags', __( 'Filter by product tags', 'frucomedia-catalogo-moderno' ) ); ?>
+							&nbsp; <label for="fcat-tags-label"><?php esc_html_e( 'Title:', 'frucomedia-catalogo-moderno' ); ?></label>
+							<input type="text" id="fcat-tags-label" class="regular-text" style="width:14em" placeholder="<?php esc_attr_e( 'Collection', 'frucomedia-catalogo-moderno' ); ?>" name="<?php echo esc_attr( $o ); ?>[filter_tags_label]" value="<?php echo esc_attr( self::get( 'filter_tags_label' ) ); ?>"></p>
+							<p><?php self::checkbox( 'filter_sale', __( 'Filter "On sale"', 'frucomedia-catalogo-moderno' ) ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Vertical photos with background', 'frucomedia-catalogo-moderno' ); ?></th>
+						<td>
+							<?php self::checkbox( 'tiles', __( 'Show the photos with a white background whole and centred, on a background colour that alternates', 'frucomedia-catalogo-moderno' ), __( 'A copy of each photo is made with the white background removed (shadows are kept); the original files are not changed. Photos with their own background (models, scenes) fill the whole box. Light garments always go on the last colour. In each product you can choose another colour or "Full photo".', 'frucomedia-catalogo-moderno' ) ); ?>
+							<p style="margin-top:10px">
+							<?php
+							foreach ( self::tones() as $i => $c ) {
+								printf( '<input type="text" class="small-text" style="width:7em" name="%1$s[tone][%2$d]" value="%3$s" aria-label="%4$s"> <span style="display:inline-block;width:18px;height:18px;vertical-align:middle;border:1px solid #ccc;background:%3$s"></span> &nbsp; ', esc_attr( $o ), (int) $i, esc_attr( $c ), esc_attr( sprintf( /* translators: %d: number */ __( 'Background colour %d', 'frucomedia-catalogo-moderno' ), $i + 1 ) ) );
+							}
+							?>
+							</p>
+							<?php if ( class_exists( 'FCAT_Tiles' ) ) { FCAT_Tiles::admin_status(); } ?>
 						</td>
 					</tr>
 				</table>
